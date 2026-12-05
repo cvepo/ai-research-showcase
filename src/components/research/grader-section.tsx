@@ -61,7 +61,11 @@ export function GraderSection() {
         </div>
       </div>
       <div className="pg-table-scroll" role="region" aria-label="Grading example" tabIndex={0}>
-        <table role="table" className="pg-table" aria-describedby="grading-example-note">
+        <table
+          role="table"
+          className="pg-table pg-grading-table"
+          aria-describedby="grading-example-note"
+        >
           <caption>Grading example</caption>
           <thead role="rowgroup">
             <tr role="row">
