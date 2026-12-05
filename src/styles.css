@@ -763,10 +763,11 @@ caption {
   .pg-table-scroll {
     break-inside: avoid;
   }
-  .results-measured-figure {
+  .results-measured-figure:has(.results-case-table) {
     break-inside: auto;
   }
   .results-measured-figure > header {
+    break-inside: avoid;
     break-after: avoid;
   }
   figcaption,

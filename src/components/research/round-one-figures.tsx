@@ -26,7 +26,7 @@ function MeasuredFigure({ id, title, caption, children, featured = false }: Figu
         <h3 id={`${id}-title`}>{title}</h3>
       </header>
       {children}
-      <figcaption>{caption}</figcaption>
+      {caption != null && <figcaption>{caption}</figcaption>}
     </figure>
   );
 }
@@ -586,11 +586,7 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
       Number(b.pass_adjudicated) - Number(a.pass_adjudicated) || a.model.localeCompare(b.model),
   );
   return (
-    <MeasuredFigure
-      id="FIG-09"
-      title="Every model on mes"
-      caption="Raw transcripts for es-1a-048, ElevenLabs TTS, no hint. Case and punctuation are preserved. Soniox's transcript says “mess”; its adjudication is pending and it is counted as a failure."
-    >
+    <MeasuredFigure id="FIG-09" title="Every model on mes" caption={null}>
       <div
         className="results-table-scroll"
         tabIndex={0}
@@ -598,6 +594,11 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
         aria-label="All mes case transcripts"
       >
         <table className="results-data-table results-case-table">
+          <caption>
+            Raw transcripts for es-1a-048, ElevenLabs TTS, no hint. Case and punctuation are
+            preserved. Soniox's transcript says “mess”; its adjudication is pending and it is
+            counted as a failure.
+          </caption>
           <thead>
             <tr>
               <th scope="col">Model</th>
