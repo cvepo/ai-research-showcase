@@ -24,12 +24,10 @@ export function ModelSidebar({
   data,
   filters,
   onChange,
-  mobileOpen,
 }: {
   data: BenchmarkData;
   filters: Filters;
   onChange: (patch: Partial<Filters>) => void;
-  mobileOpen: boolean;
 }) {
   const [query, setQuery] = useState("");
   const selected = selectedModels(data, { ...filters, access: "all" }).map((model) => model.id);
@@ -40,125 +38,136 @@ export function ModelSidebar({
     });
   };
   return (
-    <aside
+    <section
       id="benchmark-filters"
-      className={`model-sidebar ${mobileOpen ? "mobile-open" : ""}`}
+      className="comparison-controls"
       aria-label="Model and coverage filters"
     >
-      <div className="sidebar-heading">
-        <h2>
-          Models{" "}
-          <span>
-            {selected.length} / {data.models.length}
-          </span>
-        </h2>
-        <Button
-          variant="ghost"
-          size="icon"
-          title="Reset all filters"
-          aria-label="Reset all filters"
-          onClick={() => {
-            setQuery("");
-            onChange(defaultFilters);
-          }}
-        >
-          <RotateCcw />
-        </Button>
-      </div>
-      <div className="model-search">
-        <Search />
-        <Input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Find models…"
-          aria-label="Search models"
-        />
-      </div>
-      <div className="model-list">
-        {data.models
-          .filter((model) => model.name.toLowerCase().includes(query.toLowerCase()))
-          .map((model) => (
-            <label className="model-option" key={model.id}>
-              <Checkbox
-                aria-label={model.name}
-                checked={selected.includes(model.id)}
-                onCheckedChange={() => toggle(model.id)}
-              />
-              <span>
-                {model.name}
-                <span className="provider">
-                  {model.access === "open_weight"
-                    ? "Open weight"
-                    : model.access === "proprietary"
-                      ? "Proprietary"
-                      : "Unknown access"}{" "}
-                  · fictional
+      <div className="model-controls">
+        <div className="sidebar-heading">
+          <h2>
+            Models{" "}
+            <span>
+              {selected.length} / {data.models.length}
+            </span>
+          </h2>
+          <Button
+            variant="ghost"
+            size="icon"
+            title="Reset all filters"
+            aria-label="Reset all filters"
+            onClick={() => {
+              setQuery("");
+              onChange(defaultFilters);
+            }}
+          >
+            <RotateCcw />
+          </Button>
+        </div>
+        <div className="model-search">
+          <Search />
+          <Input
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Find models…"
+            aria-label="Search models"
+          />
+        </div>
+        <div className="model-list">
+          {data.models
+            .filter((model) => model.name.toLowerCase().includes(query.toLowerCase()))
+            .map((model) => (
+              <label className="model-option" key={model.id}>
+                <Checkbox
+                  aria-label={model.name}
+                  checked={selected.includes(model.id)}
+                  onCheckedChange={() => toggle(model.id)}
+                />
+                <span>
+                  {model.name}
+                  <span className="provider">
+                    {model.access === "open_weight"
+                      ? "Open weight"
+                      : model.access === "proprietary"
+                        ? "Proprietary"
+                        : "Unknown access"}{" "}
+                    {data.metadata.isDemo && " · fictional"}
+                  </span>
                 </span>
-              </span>
-              <i className="model-color" data-color={data.models.indexOf(model) % 5} />
-            </label>
-          ))}
-        {!data.models.some((model) => model.name.toLowerCase().includes(query.toLowerCase())) && (
-          <p className="annotation py-5">No matching models.</p>
-        )}
+                <i className="model-color" data-color={data.models.indexOf(model) % 5} />
+              </label>
+            ))}
+          {!data.models.some((model) => model.name.toLowerCase().includes(query.toLowerCase())) && (
+            <p className="annotation py-5">No matching models.</p>
+          )}
+        </div>
+        <div className="sidebar-actions">
+          <Button variant="ghost" onClick={() => onChange({ models: "all" })}>
+            Select all
+          </Button>
+          <Button variant="ghost" onClick={() => onChange({ models: "none" })}>
+            Clear selection
+          </Button>
+        </div>
       </div>
-      <div className="sidebar-actions">
-        <Button variant="ghost" onClick={() => onChange({ models: "all" })}>
-          Select all
-        </Button>
-        <Button variant="ghost" onClick={() => onChange({ models: "none" })}>
-          Clear selection
-        </Button>
+      <div className="coverage-controls">
+        <h2>Coverage</h2>
+        <div className="coverage-selects">
+          <FilterSelect
+            label="Access type"
+            value={filters.access}
+            onChange={(access) => onChange({ access })}
+            options={[
+              { value: "open_weight", label: "Open weight" },
+              { value: "proprietary", label: "Proprietary" },
+              ...(data.models.some((model) => model.access === "unknown")
+                ? [{ value: "unknown", label: "Unknown" }]
+                : []),
+            ]}
+            all="All access types"
+          />
+          <FilterSelect
+            label="Language pair"
+            value={filters.pair}
+            onChange={(pair) => onChange({ pair })}
+            options={[...new Set(data.samples.map((sample) => sample.languagePair))].map(
+              (pair) => ({
+                value: pair,
+                label: pairLabel(pair),
+              }),
+            )}
+            all="All language pairs"
+          />
+          <FilterSelect
+            label="Switch pattern"
+            value={filters.type}
+            onChange={(type) => onChange({ type })}
+            options={[...new Set(data.samples.map((sample) => sample.switchType))].map((type) => ({
+              value: type,
+              label: switchLabels[type] ?? type,
+            }))}
+            all="All switch patterns"
+          />
+          <FilterSelect
+            label="Audio source"
+            value={filters.source}
+            onChange={(source) => onChange({ source })}
+            options={[...new Set(data.samples.map((sample) => sample.audioSource))].map(
+              (source) => ({
+                value: source,
+                label: sourceLabels[source] ?? source,
+              }),
+            )}
+            all="All available sources"
+          />
+        </div>
+        <p className="annotation">
+          {data.metadata.isDemo
+            ? "Fixture coverage only. Actual evaluated models and languages are not yet confirmed."
+            : "Selections are preserved in the page URL for sharing and refresh."}
+        </p>
       </div>
-      <FilterSelect
-        label="Access type"
-        value={filters.access}
-        onChange={(access) => onChange({ access })}
-        options={[
-          { value: "open_weight", label: "Open weight" },
-          { value: "proprietary", label: "Proprietary" },
-          ...(data.models.some((model) => model.access === "unknown")
-            ? [{ value: "unknown", label: "Unknown" }]
-            : []),
-        ]}
-        all="All access types"
-      />
-      <FilterSelect
-        label="Language pair"
-        value={filters.pair}
-        onChange={(pair) => onChange({ pair })}
-        options={[...new Set(data.samples.map((sample) => sample.languagePair))].map((pair) => ({
-          value: pair,
-          label: pairLabel(pair),
-        }))}
-        all="All language pairs"
-      />
-      <FilterSelect
-        label="Switch pattern"
-        value={filters.type}
-        onChange={(type) => onChange({ type })}
-        options={[...new Set(data.samples.map((sample) => sample.switchType))].map((type) => ({
-          value: type,
-          label: switchLabels[type] ?? type,
-        }))}
-        all="All switch patterns"
-      />
-      <FilterSelect
-        label="Audio source"
-        value={filters.source}
-        onChange={(source) => onChange({ source })}
-        options={[...new Set(data.samples.map((sample) => sample.audioSource))].map((source) => ({
-          value: source,
-          label: sourceLabels[source] ?? source,
-        }))}
-        all="All available sources"
-      />
-      <p className="annotation">
-        Fixture coverage only.
-        <br />
-        Actual evaluated models and languages are not yet confirmed.
-      </p>
-    </aside>
+    </section>
   );
 }
 export function FilterSelect({

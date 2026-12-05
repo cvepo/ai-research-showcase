@@ -1,6 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Download, SlidersHorizontal } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChevronDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DemoNotice } from "@/components/benchmark/demo-notice";
 import { ChartPanel } from "@/components/benchmark/chart-panel";
@@ -14,6 +13,7 @@ import {
   type Filters,
 } from "@/lib/benchmark-data";
 import { site } from "@/content/research";
+import "@/components/benchmark/benchmarks.css";
 
 type Search = {
   chart?: string;
@@ -64,7 +64,6 @@ export const Route = createFileRoute("/benchmarks")({
 function Benchmarks() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const data = benchmark.data;
   if (!data)
     return (
@@ -105,26 +104,30 @@ function Benchmarks() {
     URL.revokeObjectURL(url);
   };
   return (
-    <main className="dashboard">
-      <div className="dashboard-heading">
-        <div>
-          <h1>Results explorer</h1>
-          <p>Code-switching speech recognition · Companion figures and transcripts</p>
-        </div>
+    <main className="benchmarks-report">
+      <header className="benchmarks-intro">
+        <Link to="/" className="report-return">
+          Back to the report
+        </Link>
+        <h1>Results explorer</h1>
+        <p className="benchmarks-deck">
+          Compare recognition errors across models, language pairs and switch patterns, then inspect
+          the corresponding transcripts. These figures accompany the research report.
+        </p>
         {data.metadata.isDemo && <DemoNotice />}
-        <Button
-          variant="outline"
-          size="icon"
-          className="mobile-filter-toggle"
-          aria-label="Toggle model filters"
-          aria-expanded={mobileOpen}
-          aria-controls="benchmark-filters"
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
-          <SlidersHorizontal />
-        </Button>
-      </div>
-      <div className="metric-tabs" role="tablist" aria-label="Benchmark visualizations">
+      </header>
+      <details className="comparison-settings">
+        <summary>
+          <span>Comparison settings</span>
+          <span className="comparison-count">
+            {selectedModels(data, filters).length} models · {eligibleSamples(data, filters).length}{" "}
+            eligible examples
+          </span>
+          <ChevronDown size={15} aria-hidden="true" />
+        </summary>
+        <ModelSidebar data={data} filters={filters} onChange={(patch) => update(patch)} />
+      </details>
+      <nav className="metric-tabs" aria-label="Benchmark visualizations">
         {charts
           .filter(
             (item) =>
@@ -138,16 +141,15 @@ function Benchmarks() {
             <Button
               variant="ghost"
               key={item.id}
-              role="tab"
-              aria-selected={chart === item.id}
+              aria-pressed={chart === item.id}
               className="metric-tab"
               onClick={() => update({ chart: item.id })}
             >
               {item.label}
             </Button>
           ))}
-      </div>
-      <div className="explorer-body">
+      </nav>
+      <div className="benchmark-figure" aria-live="polite">
         {chart === "samples" ? (
           <SampleExplorer
             data={data}
@@ -158,13 +160,22 @@ function Benchmarks() {
         ) : (
           <ChartPanel data={data} filters={filters} chart={chart} />
         )}
-        <ModelSidebar
-          data={data}
-          filters={filters}
-          mobileOpen={mobileOpen}
-          onChange={(patch) => update(patch)}
-        />
       </div>
+      <section className="reading-notes" aria-labelledby="reading-notes-title">
+        <h2 id="reading-notes-title">Reading these comparisons</h2>
+        <div>
+          <p>
+            <strong>Error rates.</strong> WER counts word errors; CER counts character errors. Lower
+            values indicate fewer errors under the scorer’s definitions. Language-pair and
+            switch-pattern views compare WER within each group.
+          </p>
+          <p>
+            <strong>Coverage.</strong> Filters apply to figures, transcripts and downloads. Models
+            may have different scored coverage; failed, skipped and missing evaluations are shown
+            separately, never scored as zero. Open “Coverage &amp; values” for exact counts.
+          </p>
+        </div>
+      </section>
       <footer className="dashboard-footer">
         <span>
           {data.metadata.datasetVersion} · {data.metadata.runId ?? "Run unspecified"} ·{" "}
