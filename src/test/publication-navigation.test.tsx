@@ -25,6 +25,10 @@ describe("Publication navigation", () => {
     expect(links[0]).toHaveTextContent("CodeSwitch Bench");
     expect(links[0]).toHaveAttribute("href", "/#top");
     expect(within(header).queryByRole("navigation")).toBeNull();
-    expect(document.getElementById("top")).not.toBeNull();
+    const backToTop = screen.getByRole("link", { name: /Back to top/ });
+    for (const link of [links[0], backToTop]) {
+      const target = link.getAttribute("href")!.split("#")[1];
+      expect(document.getElementById(target)).toBe(header);
+    }
   });
 });
