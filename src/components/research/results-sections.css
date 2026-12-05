@@ -129,18 +129,24 @@
 
 .results-row-plot {
   display: block;
-  width: 100%;
+  width: calc(100% - 24px);
+  margin-inline: 12px;
   height: 18px;
   min-width: 0;
 }
 
 .results-rate-axis {
-  display: flex;
-  justify-content: space-between;
-  gap: 3px;
+  position: relative;
+  height: 16px;
+  margin-inline: 12px;
   font-size: 9px;
   font-weight: 400;
   color: var(--muted-foreground);
+}
+
+.results-rate-axis > span {
+  position: absolute;
+  transform: translateX(-50%);
 }
 
 .results-axis-title {
@@ -174,7 +180,7 @@
 .results-pair-plot {
   position: relative;
   height: 18px;
-  margin-inline: 4px;
+  margin-inline: 12px;
 }
 
 .results-pair-plot > i {
@@ -200,7 +206,7 @@
 
 .results-error-columns .results-rate-axis {
   margin-top: 6px;
-  margin-right: 58px;
+  margin-right: 70px;
 }
 
 .results-error-cell {

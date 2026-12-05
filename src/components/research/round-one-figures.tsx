@@ -44,7 +44,9 @@ function RateAxis() {
   return (
     <div className="results-rate-axis" aria-hidden="true">
       {[0, 0.25, 0.5, 0.75, 1].map((tick) => (
-        <span key={tick}>{percent(tick, 0)}</span>
+        <span key={tick} style={{ left: percent(tick) }}>
+          {percent(tick, 0)}
+        </span>
       ))}
     </div>
   );
