@@ -1,47 +1,49 @@
 import { describe, expect, it } from "vitest";
-import exportData from "@/data/round1-figure-data.json";
+import figureData from "@/data/final-figure-data.json";
+import leaderboard from "@/data/leaderboard-combined.json";
 import { fullCoverageResults, roundOneData, roundOneSchema } from "@/lib/round-one-data";
 
-describe("supplied Round 1 data", () => {
+const exportData = { figures: figureData, leaderboard };
+
+describe("supplied final benchmark data", () => {
   it("validates the real export without replacing pending human agreement", () => {
     const data = roundOneSchema.parse(exportData);
     expect(roundOneData).not.toBeNull();
-    expect(data.agreement.human.n).toBeNull();
-    expect(data.agreement.haiku_vs_opus.verdict_after_guard.agreement).toBe(0.94);
+    expect(data.figures.agreement.human_sample).toBeNull();
+    expect(data.figures.agreement.verdict_agreement).toBe(0.94);
   });
 
-  it("excludes partial models from the complete-cohort denominator", () => {
+  it("excludes partial systems and the dropped endpoint from the full cohort", () => {
     const data = roundOneSchema.parse(exportData);
     const rows = fullCoverageResults(data);
-    expect(rows).toHaveLength(21);
-    expect(rows.some((row) => ["soniox-stt-async", "wispr-flow"].includes(row.model))).toBe(false);
-    expect(rows.reduce((sum, row) => sum + row.n, 0)).toBe(data.overview.pooled_full.n);
+    expect(data.leaderboard).toHaveLength(22);
+    expect(rows).toHaveLength(20);
+    expect(rows.some((row) => ["soniox-stt-async", "wispr-flow"].includes(row.id))).toBe(false);
+    expect(data.leaderboard.map((row) => row.id)).not.toContain("groq-whisper-large-v3-turbo");
     const invalid = structuredClone(exportData);
-    invalid.full_coverage_models.push("wispr-flow");
+    invalid.figures.overview.full_coverage_systems += 1;
     expect(roundOneSchema.safeParse(invalid).success).toBe(false);
   });
 
-  it("rejects inconsistent rates, confidence bounds, and isolated-miss denominators", () => {
+  it("rejects inconsistent rates, confidence bounds, and coverage", () => {
     const invalidBounds = structuredClone(exportData);
-    invalidBounds.leaderboard[0]!.adjudicated_ci95 = [0.9, 0.8];
+    invalidBounds.leaderboard[0]!.el_strict = "74.0 (76.5–71.7)";
     expect(roundOneSchema.safeParse(invalidBounds).success).toBe(false);
     const invalidCount = structuredClone(exportData);
-    invalidCount.only_key_wrong.latin_failures = 26250;
+    invalidCount.figures.partial_coverage["soniox-stt-async"].openai_clips = 1250;
     expect(roundOneSchema.safeParse(invalidCount).success).toBe(false);
     const invalidDifference = structuredClone(exportData);
-    invalidDifference.hint_effect[0]!.diff = 0.3;
+    invalidDifference.figures.hints.overall.difference = 0.3;
     expect(roundOneSchema.safeParse(invalidDifference).success).toBe(false);
   });
 
-  it("preserves all raw mes transcripts and the pending Soniox verdict", () => {
+  it("preserves missing scores and the separate Wispr Flow human subset", () => {
     const data = roundOneSchema.parse(exportData);
-    expect(data.case_mes.filter((row) => row.pass_adjudicated)).toHaveLength(2);
-    expect(data.case_mes.filter((row) => row.fail_label === "translated")).toHaveLength(2);
-    expect(data.case_mes.find((row) => row.model === "soniox-stt-async")?.fail_label).toBe(
-      "unadjudicated",
-    );
-    expect(data.case_mes.find((row) => row.model === "omnilingual-ctc-300m")?.text).toBe(
-      "the vendor promised the shipment by the end of the mess",
-    );
+    expect(data.leaderboard.find(({ id }) => id === "soniox-stt-async")?.mini).toBeNull();
+    expect(data.leaderboard.find(({ id }) => id === "wispr-flow")?.human).toBeNull();
+    expect(data.figures.partial_coverage["wispr-flow"]).toMatchObject({
+      human_rate: 0.72,
+      human_clips: 101,
+    });
   });
 });

@@ -15,7 +15,6 @@ export const modelDisplayNames: Record<string, string> = {
   "soniox-stt-async": "Soniox stt-async-v6",
   "whisper-large-v3": "Whisper large-v3",
   "whisper-large-v3-turbo": "Whisper large-v3-turbo",
-  "groq-whisper-large-v3-turbo": "Whisper large-v3-turbo (Groq API)",
   "qwen3-asr-1.7b": "Qwen3-ASR 1.7B",
   "fun-asr-mlt-nano": "Fun-ASR-MLT-Nano",
   "qwen3-asr-0.6b": "Qwen3-ASR 0.6B",

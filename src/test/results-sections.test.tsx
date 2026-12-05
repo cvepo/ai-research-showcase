@@ -1,13 +1,11 @@
 import { cleanup, render, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ResultsSections } from "@/components/research/results-sections";
-import { modelName } from "@/lib/model-names";
-import { roundOneData } from "@/lib/round-one-data";
 
 afterEach(cleanup);
 
 describe("measured results sections", () => {
-  it("leads with the cross-model benchmark and uses one clip to illustrate its aggregate scores", () => {
+  it("leads with the full-cohort comparison and shows attributed transcript excerpts", () => {
     const { container, getByRole } = render(<ResultsSections />);
     const study = getByRole("region", { name: "7. Cross-model comparison" });
     const section = within(study);
@@ -15,73 +13,70 @@ describe("measured results sections", () => {
       "The primary goal of CodeSwitch Bench is to compare speech-to-text models on identical code-switched audio.",
     );
     expect(study).toHaveTextContent(
-      "Round 1 evaluated 23 models. For the 21 models evaluated on all 1,250 scripts, adjudicated pass rates ranged from 23.36% to 85.68%",
+      "Of the 22 systems evaluated, 20 had full coverage. Their adjudicated pass rates ranged from 23.4% to 85.7%",
     );
     const leaderboard = section.getByRole("link", { name: "model leaderboard (Figure 3)" });
     expect(leaderboard).toHaveAttribute("href", "#FIG-03-title");
     expect(container.querySelector("#FIG-03-title")).toHaveTextContent("Model leaderboard");
-    expect(section.getByRole("heading", { name: "Worked example" })).toBeInTheDocument();
-    expect(study).toHaveTextContent(
-      "ElevenLabs Scribe v3 had a higher adjudicated pass rate than AssemblyAI Universal 3.7 on the same set of scripts (85.68% vs. 74.32%). On this clip, however, Scribe translated the target as “month”, while AssemblyAI recovered mes.",
-    );
-    expect(study).toHaveTextContent("Both yield a mixed error rate (MER) of 9.09%");
-    expect(
-      section.getByRole("heading", { name: "Model outputs on the same clip" }),
-    ).toBeInTheDocument();
-    expect(section.getByRole("table").querySelector("caption")).toHaveTextContent(
-      "All models received the same ElevenLabs TTS clip (es-1a-048) without a language hint.",
-    );
+    const examples = section.getByRole("figure", { name: "Examples of phonetic substitutions" });
+    expect(examples).toHaveTextContent("Praise starts at three… (OpenAI gpt-4o-transcribe)");
+    expect(examples).toHaveTextContent("Outputs are from different clips");
   });
 
-  it("shows the full raw case, retaining the pending adjudication and exact transcripts", () => {
-    const { container } = render(<ResultsSections />);
-    const figure = container.querySelector('[data-figure-id="FIG-09"]')!;
-    const rows = Array.from(figure.querySelectorAll("tbody tr"));
-    expect(rows).toHaveLength(23);
-    for (const output of roundOneData!.case_mes) {
-      const row = rows.find(
-        (candidate) => candidate.querySelector("th")?.textContent === modelName(output.model),
-      )!;
-      expect(row.querySelectorAll("td")[0]!.textContent).toBe(output.text);
-    }
-    const pending = rows.find((row) => row.textContent?.includes("Soniox stt-async-v6"))!;
-    expect(pending.textContent).toContain("Pending (counted as fail)");
-    expect(pending.querySelector("mark")?.className).toContain("pending");
-    expect(container.querySelector("#case-study")?.textContent).toContain("21 of 23 models failed");
-    expect(
-      within(container.querySelector<HTMLElement>("#case-study")!).getByText(
-        "The phonetic substitution changes the target’s meaning. The translation preserves the meaning but not the spoken word.",
-      ).tagName,
-    ).toBe("FIGCAPTION");
-  });
-
-  it("orders Figure 05 from highest to lowest pass rate in the chart and table", () => {
+  it("preserves global rankings and lists the final scores by open and closed model", () => {
     const { getByRole } = render(<ResultsSections />);
-    const figure = getByRole("figure", { name: "Pass rate by switching pattern" });
-    const expected = ["Pattern 2b", "Pattern 3", "Pattern 2a", "Pattern 1b", "Pattern 1a"];
+    const figure = within(getByRole("figure", { name: "Model leaderboard" }));
+    const closed = within(figure.getByRole("rowgroup", { name: "Closed models" }));
+    const open = within(figure.getByRole("rowgroup", { name: "Open models" }));
+    expect(closed.getAllByRole("row")).toHaveLength(15);
+    expect(open.getAllByRole("row")).toHaveLength(9);
+    expect(closed.getByRole("row", { name: /ElevenLabs Scribe v3/ })).toHaveTextContent(
+      /85\.7%.*65\.3%.*75%.*92%.*0\.22/,
+    );
+    expect(open.getAllByRole("row")[1]).toHaveTextContent("7.Whisper large-v3");
+    expect(closed.getByRole("row", { name: /Wispr Flow/ })).toHaveTextContent(/72%.*†/);
+    expect(figure.queryByText(/Groq API/)).not.toBeInTheDocument();
+  });
 
-    expect(
-      Array.from(figure.querySelectorAll(".results-row-label"), (label) => label.textContent),
-    ).toEqual(expected);
-    expect(Array.from(figure.querySelectorAll("tbody th"), (label) => label.textContent)).toEqual(
+  it("orders Figure 05 from highest to lowest among the reported pattern rates", () => {
+    const { getByRole } = render(<ResultsSections />);
+    const figure = getByRole("figure", { name: "Pass rate by switch pattern" });
+    const expected = ["Pattern 2b", "Pattern 2a", "Pattern 1b", "Pattern 1a"];
+    expect(Array.from(figure.querySelectorAll("dt"), (label) => label.textContent)).toEqual(
       expected,
     );
+    expect(figure).toHaveTextContent("does not give the overall rate for Pattern 3");
   });
 
-  it("distinguishes the measured screening figures from unfinished final human results", () => {
+  it("reports the updated cohort, keeping agreement separate from the final leaderboard", () => {
     const { container } = render(<ResultsSections />);
-    const round = container.querySelector("#round1")!;
-    expect(round.textContent).toContain("86.7%");
-    expect(round.querySelector('[data-figure-id="FIG-04b"] figcaption')).toHaveTextContent(
-      "In 86.7% of failed Spanish and Indonesian transcripts (2,555 of 2,946), the error was confined to the switched word.",
+    const round = container.querySelector<HTMLElement>("#round1")!;
+    expect(round).toHaveTextContent("78,953 graded transcripts");
+    expect(round).toHaveTextContent("68%");
+    expect(within(round).getByRole("link", { name: "Figure 11" })).toHaveAttribute(
+      "href",
+      "#FIG-11-title",
     );
-    expect(round.textContent).toContain("26,250");
     expect(round.querySelector('[data-figure-id="FIG-13"]')).not.toBeNull();
-    expect(round.querySelector("a[download]")).not.toBeNull();
+    expect(round.querySelectorAll("a[download]")).toHaveLength(2);
     const final = container.querySelector<HTMLElement>("#final")!;
-    expect(within(final).getByText(/^Under construction/)).toBeInTheDocument();
-    expect(final.querySelector(".results-measured-figure")).toBeNull();
     expect(final.textContent).not.toContain("94%");
     expect(round.textContent).toContain("Human agreement is still pending");
+  });
+
+  it("renders real FIG-10 human rankings and FIG-11 failure shares", () => {
+    const { getByRole } = render(<ResultsSections />);
+    const final = within(getByRole("region", { name: "8. Final benchmark" }));
+    const leaderboard = final.getByRole("figure", {
+      name: "Final leaderboard: human and synthetic speech",
+    });
+    expect(leaderboard).toHaveAttribute("data-figure-id", "FIG-10");
+    expect(within(leaderboard).getAllByRole("row")[1]).toHaveTextContent(
+      /OpenAI gpt-4o-transcribe.*78%.*84\.9%.*59\.8%/,
+    );
+    expect(leaderboard).toHaveTextContent("are not paired with the human scores");
+    const failures = final.getByRole("figure", { name: "How models fail" });
+    expect(failures).toHaveAttribute("data-figure-id", "FIG-11");
+    expect(failures).toHaveTextContent(/78%.*7%.*6%.*7,998 failed keys/);
   });
 });

@@ -25,7 +25,7 @@ NITRO_PRESET=vercel bun run build
 - `/` is the single-page research report, with a project-name-only header, numbered sections, static transcript comparisons, completed methods, Round 1 results, limitations and team credits. Section URLs remain shareable.
 - `/benchmarks` redirects to `/#round1`; `/dataset` redirects to `/#patterns`. The old fictional-model explorer is no longer public.
 - Introductory narrative and labels live in `src/content/research.ts`. Companion sections keep copy in their own content modules. Confirmed team names live in `src/content/team.ts`.
-- Numerical results are kept separately in `src/data/round1-figure-data.json` and validated by `src/lib/round-one-data.ts`. Invalid data is unavailable, never replaced with synthetic results. The main cohort excludes partial-coverage models; charts retain denominators, confidence intervals and source labels.
+- Numerical results come from `src/data/leaderboard-combined.json` (the team-supplied leaderboard) and `src/data/final-figure-data.json` (aggregates from the team’s final results summary). Both are validated by `src/lib/round-one-data.ts`. Invalid data is unavailable, never replaced with synthetic results. Main-condition aggregates exclude partial-coverage systems.
 - Shared publication components live in `src/components/research/research-primitives.tsx`. Missing figures and audio remain explicit placeholders. Stage 2, human-label agreement and semantic grading are not presented as finished.
 - Current Chinese examples use a small self-hosted Noto Sans SC subset under its included OFL license. New CJK characters require updating the subset and CSS Unicode range, not just the text.
 

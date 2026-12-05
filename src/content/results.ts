@@ -1,25 +1,6 @@
-// Static copy from the team spec; Round 1 numerical records live in the separate
-// validated round1-figure-data.json export, not in this narrative module.
-
-export const finalBenchmarkSteps = [
-  "Final leaderboard: adjudicated / strict / lenient pass rate per model, TTS vs. human",
-  "Failure-mode breakdown: meaning lost vs. translated vs. omitted, per model",
-  "Comparison of model rankings on TTS and human audio",
-  "Agreement between LLM judgments and human annotations",
-] as const;
+// Static copy from the team spec; numerical records live in the validated figure exports.
 
 export const finalBenchmarkFigures = [
-  {
-    id: "FIG-10",
-    title: "Final leaderboard, TTS vs. human",
-    caption: "Model performance on paired synthetic and human recordings of the same scripts.",
-  },
-  {
-    id: "FIG-11",
-    title: "How models fail",
-    caption:
-      "Failure modes distinguish changes in target recovery that receive the same WER penalty.",
-  },
   {
     id: "FIG-12",
     title: "Judge vs. human agreement",

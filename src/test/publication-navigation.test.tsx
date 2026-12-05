@@ -24,7 +24,7 @@ describe("Publication content", () => {
 });
 
 describe("Publication navigation", () => {
-  it("lists the three highest full-coverage Round 1 pass rates in the abstract", () => {
+  it("lists the four highest full-coverage pass rates in the abstract", () => {
     render(<Showcase />);
     const abstract = screen.getByRole("heading", { name: "Abstract" }).parentElement!;
     expect(abstract).toHaveTextContent("adjudicated pass rates");
@@ -33,9 +33,10 @@ describe("Publication navigation", () => {
         .getAllByRole("listitem")
         .map((item) => item.textContent),
     ).toEqual([
-      "ElevenLabs Scribe v3: 85.68%",
-      "Azure MAI-Transcribe-2: 85.28%",
-      "OpenAI gpt-4o-transcribe: 84.88%",
+      "ElevenLabs Scribe v3: 85.7%",
+      "Azure MAI-Transcribe-2: 85.3%",
+      "OpenAI gpt-4o-transcribe: 84.9%",
+      "Gemini 3.5 Transcribe: 83.3%",
     ]);
     expect(abstract).not.toHaveTextContent("86.7%");
   });

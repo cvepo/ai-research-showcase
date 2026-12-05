@@ -31,13 +31,7 @@ export const Route = createFileRoute("/")({
 });
 
 export function Showcase() {
-  const topModels = roundOneData
-    ? fullCoverageResults(roundOneData)
-        .sort((a, b) => b.adjudicated - a.adjudicated)
-        .slice(0, 3)
-    : [];
-  const mesOutputs = roundOneData?.case_mes;
-  const mesFailures = mesOutputs?.filter((row) => !row.pass_adjudicated).length;
+  const topModels = roundOneData ? fullCoverageResults(roundOneData).slice(0, 4) : [];
   return (
     <main className="showcase-page">
       <section className="showcase-hero" aria-labelledby="page-title">
@@ -48,20 +42,19 @@ export function Showcase() {
           <h2 className="abstract-title">Abstract</h2>
           <p className="hero-intro">
             CodeSwitch Bench compares speech-to-text models on their ability to recover switched
-            words and phrases, separately from overall transcription accuracy. Round 1 uses
-            synthesized speech; evaluation on human recordings and semantic grading remain in
-            progress.
+            words and phrases separately from overall transcription accuracy. The evaluation covers
+            two synthetic voices and human recordings.
           </p>
           {topModels.length > 0 && (
             <>
               <p className="hero-intro abstract-results">
-                Among models with full coverage, the three highest adjudicated pass rates in the
-                main Round 1 condition (ElevenLabs TTS without a language hint) were:
+                The four highest adjudicated pass rates in the main condition (ElevenLabs synthetic
+                voice without a language hint) had overlapping confidence intervals:
               </p>
               <ol className="hero-intro abstract-ranking">
-                {topModels.map(({ model, adjudicated }) => (
-                  <li key={model}>
-                    {modelName(model)}: {percent(adjudicated, 2)}
+                {topModels.map(({ id, el_adj }) => (
+                  <li key={id}>
+                    {modelName(id)}: {percent(el_adj)}
                   </li>
                 ))}
               </ol>
@@ -73,7 +66,7 @@ export function Showcase() {
             GitHub repo <ArrowUpRight size={15} aria-hidden="true" />
           </a>
         </div>
-        <TranscriptDiff />
+        <TranscriptDiff caption="Illustrative example: a phonetic substitution and a translation can each count as one word error, although neither preserves the switched word." />
       </section>
       <section className="showcase-section" id="problem" aria-labelledby="problem-title">
         <h2 id="problem-title">1. Problem</h2>
@@ -84,26 +77,18 @@ export function Showcase() {
           <>
             <dl className="problem-stats">
               <div>
-                <dt>{count(roundOneData.overview.scripts)}</dt>
+                <dt>{count(roundOneData.figures.overview.scripts)}</dt>
                 <dd>scripts, across five languages and five patterns</dd>
               </div>
               <div>
-                <dt>{roundOneData.overview.models}</dt>
-                <dd>models evaluated, two with partial coverage</dd>
+                <dt>{roundOneData.figures.overview.systems}</dt>
+                <dd>systems evaluated</dd>
               </div>
               <div>
-                <dt>
-                  {mesFailures}/{mesOutputs?.length}
-                </dt>
-                <dd>
-                  models failed the <em lang="es">mes</em> case
-                </dd>
+                <dt>{roundOneData.figures.overview.full_coverage_systems}</dt>
+                <dd>models with full coverage</dd>
               </div>
             </dl>
-            <p className="small-note">
-              Round 1 uses TTS audio only. For the <em lang="es">mes</em> case, the failure count
-              includes one output pending adjudication.
-            </p>
           </>
         ) : (
           <p className="small-note">
