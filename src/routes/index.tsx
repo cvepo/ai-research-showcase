@@ -57,7 +57,7 @@ function Index() {
         </nav>
 
         <section className="report-section" id="introduction">
-          <h2>1. Introduction</h2>
+          <h2 id="problem">1. Introduction</h2>
           {research.introduction.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
@@ -131,7 +131,7 @@ function Index() {
         </section>
 
         <section className="report-section" id="discussion">
-          <h2>5. Discussion and limitations</h2>
+          <h2 id="findings">5. Discussion and limitations</h2>
           {research.discussion.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
