@@ -3,6 +3,7 @@ import { ChevronDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DemoNotice } from "@/components/benchmark/demo-notice";
 import { ChartPanel } from "@/components/benchmark/chart-panel";
+import { AccuracyChart } from "@/components/benchmark/accuracy-chart";
 import { ModelSidebar } from "@/components/benchmark/model-sidebar";
 import { SampleExplorer } from "@/components/benchmark/sample-explorer";
 import {
@@ -13,6 +14,7 @@ import {
   type Filters,
 } from "@/lib/benchmark-data";
 import { site } from "@/content/research";
+import { inputIdeas } from "@/content/input-ideas";
 import "@/components/benchmark/benchmarks.css";
 
 type Search = {
@@ -23,8 +25,11 @@ type Search = {
   access?: string;
   models?: string;
   sample?: string;
+  idea?: string;
+  sort?: string;
 };
 const charts = [
+  { id: "accuracy", label: "Accuracy" },
   { id: "wer", label: "Word error rate" },
   { id: "cer", label: "Character error rate" },
   { id: "languages", label: "Language pairs" },
@@ -34,11 +39,29 @@ const charts = [
 export const Route = createFileRoute("/benchmarks")({
   validateSearch: (input: Record<string, unknown>): Search => {
     const result: Search = {};
-    for (const key of ["chart", "pair", "type", "source", "access", "models", "sample"] as const) {
+    for (const key of [
+      "chart",
+      "pair",
+      "type",
+      "source",
+      "access",
+      "models",
+      "sample",
+      "idea",
+      "sort",
+    ] as const) {
       const value = input[key];
       if (typeof value === "string") result[key] = value;
     }
-    if (result.chart && !charts.some((chart) => chart.id === result.chart)) result.chart = "wer";
+    if (result.chart && !charts.some((chart) => chart.id === result.chart))
+      result.chart = "accuracy";
+    if (
+      result.sort &&
+      !["accuracy", "name", "access", ...inputIdeas.map((idea) => `idea:${idea.id}`)].includes(
+        result.sort,
+      )
+    )
+      result.sort = "accuracy";
     return result;
   },
   head: () => ({
@@ -78,8 +101,9 @@ function Benchmarks() {
     source: search.source ?? "all",
     access: search.access ?? "all",
     models: search.models ?? "all",
+    idea: search.idea ?? "all",
   };
-  const chart = search.chart ?? "wer";
+  const chart = search.chart ?? "accuracy";
   const update = (patch: Partial<Search>) => {
     void navigate({
       search: (previous) => ({ ...previous, ...patch }),
@@ -157,6 +181,13 @@ function Benchmarks() {
             sampleId={search.sample ?? ""}
             onSampleChange={(sample) => update({ sample })}
           />
+        ) : chart === "accuracy" ? (
+          <AccuracyChart
+            data={data}
+            filters={filters}
+            sort={search.sort ?? "accuracy"}
+            onSortChange={(sort) => update({ sort })}
+          />
         ) : (
           <ChartPanel data={data} filters={filters} chart={chart} />
         )}
@@ -165,9 +196,10 @@ function Benchmarks() {
         <h2 id="reading-notes-title">Reading these comparisons</h2>
         <div>
           <p>
-            <strong>Error rates.</strong> WER counts word errors; CER counts character errors. Lower
-            values indicate fewer errors under the scorer’s definitions. Language-pair and
-            switch-pattern views compare WER within each group.
+            <strong>Metrics.</strong> The accuracy scoring definition is shown with its figure. WER
+            counts word errors; CER counts character errors. Lower values indicate fewer errors
+            under the scorer’s definitions. Language-pair and switch-pattern views compare WER
+            within each group.
           </p>
           <p>
             <strong>Coverage.</strong> Filters apply to figures, transcripts and downloads. Models

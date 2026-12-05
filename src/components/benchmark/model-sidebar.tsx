@@ -89,7 +89,7 @@ export function ModelSidebar({
                     {model.access === "open_weight"
                       ? "Open weight"
                       : model.access === "proprietary"
-                        ? "Proprietary"
+                        ? "Closed source"
                         : "Unknown access"}{" "}
                     {data.metadata.isDemo && " · fictional"}
                   </span>
@@ -119,12 +119,24 @@ export function ModelSidebar({
             onChange={(access) => onChange({ access })}
             options={[
               { value: "open_weight", label: "Open weight" },
-              { value: "proprietary", label: "Proprietary" },
+              { value: "proprietary", label: "Closed source" },
               ...(data.models.some((model) => model.access === "unknown")
                 ? [{ value: "unknown", label: "Unknown" }]
                 : []),
             ]}
             all="All access types"
+          />
+          <FilterSelect
+            label="Input idea"
+            value={filters.idea ?? "all"}
+            onChange={(idea) => onChange({ idea })}
+            options={[...new Set(data.samples.map((sample) => sample.inputIdea ?? "unassigned"))]
+              .sort()
+              .map((idea) => ({
+                value: idea,
+                label: idea === "unassigned" ? "Unassigned input idea" : `Input idea ${idea}`,
+              }))}
+            all="All input ideas"
           />
           <FilterSelect
             label="Language pair"

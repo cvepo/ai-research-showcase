@@ -26,6 +26,7 @@ export const benchmarkSchema = z
       z.object({
         id: z.string(),
         languagePair: z.string(),
+        inputIdea: z.string().optional(),
         switchType: z.enum([
           "english_to_foreign_word",
           "foreign_to_english_word",
@@ -47,6 +48,7 @@ export const benchmarkSchema = z
         errorCode: z.string().optional(),
         metrics: z
           .object({
+            accuracy: z.number().finite().min(0).max(1).optional(),
             wer: nonnegative.optional(),
             cer: nonnegative.optional(),
             switchAccuracy: z.number().finite().min(0).max(1).optional(),
@@ -103,6 +105,7 @@ export type Filters = {
   source: string;
   access: string;
   models: string;
+  idea?: string;
 };
 export const defaultFilters: Filters = {
   pair: "all",
@@ -110,6 +113,7 @@ export const defaultFilters: Filters = {
   source: "all",
   access: "all",
   models: "all",
+  idea: "all",
 };
 export const switchLabels: Record<string, string> = {
   english_to_foreign_word: "English → non-English word",
@@ -149,6 +153,9 @@ export function eligibleSamples(data: BenchmarkData, filters: Filters) {
     (sample) =>
       (filters.pair === "all" || sample.languagePair === filters.pair) &&
       (filters.type === "all" || sample.switchType === filters.type) &&
+      (!filters.idea ||
+        filters.idea === "all" ||
+        (sample.inputIdea ?? "unassigned") === filters.idea) &&
       (filters.source === "all" || sample.audioSource === filters.source),
   );
 }
