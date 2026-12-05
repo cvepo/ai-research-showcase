@@ -138,9 +138,22 @@
   padding-block: 8px;
   color: var(--primary);
 }
+.benchmarks-report .research-table {
+  min-width: 560px;
+}
+.benchmarks-report .research-table th,
+.benchmarks-report .research-table td {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
 .reading-notes {
   border-top: 1px solid var(--border);
   padding: 26px 0 30px;
+}
+@media (max-width: 480px) {
+  .coverage-selects {
+    grid-template-columns: 1fr;
+  }
 }
 .reading-notes h2 {
   font: 400 19px/1.4 var(--font-prose);
