@@ -117,28 +117,58 @@ export function Showcase() {
           Each test consists of one sentence with one language switch. The evaluation covers five
           patterns across five languages: Indonesian, Mandarin, Japanese, Spanish and Korean.
         </p>
-        <div className="pattern-grid wide-content">
-          {patterns.map((pattern) => (
-            <article key={pattern.id} className="pattern-card">
-              <span className="pattern-id">{pattern.id}</span>
-              <h3>{pattern.name}</h3>
-              <p>{pattern.description}</p>
-              <blockquote lang={"sentenceLang" in pattern ? pattern.sentenceLang : "en"}>
-                {pattern.before}
-                {"pending" in pattern ? (
-                  <PlaceholderChip todo={pattern.pending} label={pattern.target} />
-                ) : (
-                  <span className="target-word" lang={pattern.lang}>
-                    {pattern.target}
-                  </span>
-                )}
-                {pattern.after}
-              </blockquote>
-              <span className="small-note">
-                {pattern.real ? "Round 1 test case" : "Illustrative example"}
-              </span>
-            </article>
-          ))}
+        <div className="pattern-table-wrap" role="region" aria-label="Switch patterns">
+          <table role="table" className="pattern-table">
+            <caption>Switch patterns with one example sentence each</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">
+                  ID
+                </th>
+                <th role="columnheader" scope="col">
+                  Pattern
+                </th>
+                <th role="columnheader" scope="col">
+                  Example
+                </th>
+                <th role="columnheader" scope="col">
+                  Source
+                </th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              {patterns.map((pattern) => (
+                <tr role="row" key={pattern.id}>
+                  <th role="rowheader" scope="row" className="pattern-id" data-label="ID">
+                    {pattern.id}
+                  </th>
+                  <td role="cell" data-label="Pattern">
+                    <span className="pattern-name">{pattern.name}</span>
+                    <span className="pattern-description">{pattern.description}</span>
+                  </td>
+                  <td
+                    role="cell"
+                    className="pattern-example"
+                    data-label="Example"
+                    lang={"sentenceLang" in pattern ? pattern.sentenceLang : "en"}
+                  >
+                    {pattern.before}
+                    {"pending" in pattern ? (
+                      <PlaceholderChip todo={pattern.pending} label={pattern.target} />
+                    ) : (
+                      <span className="target-word" lang={pattern.lang}>
+                        {pattern.target}
+                      </span>
+                    )}
+                    {pattern.after}
+                  </td>
+                  <td role="cell" className="pattern-source" data-label="Source">
+                    {pattern.real ? "Round 1 test case" : "Illustrative"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
         <p className="small-note">
           Examples identified as illustrative will be replaced with cases from the benchmark.{" "}
@@ -185,11 +215,6 @@ export function Showcase() {
       <ResultsSections />
       <section className="showcase-section team-section" id="team" aria-labelledby="team-title">
         <h2 id="team-title">11. Team</h2>
-        <p>
-          {site.event}
-          <br />
-          {site.date}
-        </p>
         <ul className="team-list">
           {teamMembers.map(({ name }) => (
             <li key={name}>{name}</li>
@@ -197,7 +222,16 @@ export function Showcase() {
         </ul>
       </section>
       <footer className="showcase-footer">
-        <span>CodeSwitch Bench · Work in progress</span>
+        <div>
+          <p>CodeSwitch Bench · Work in progress</p>
+          <ul className="footer-repositories" role="list">
+            {copy.repositories.map(({ label, href, description }) => (
+              <li key={href}>
+                <a href={href}>{label}</a>: {description}
+              </li>
+            ))}
+          </ul>
+        </div>
         <a href="#top">Back to top ↑</a>
       </footer>
     </main>
