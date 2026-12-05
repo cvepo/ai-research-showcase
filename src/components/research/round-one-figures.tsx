@@ -195,9 +195,10 @@ export function IsolatedMissFigure({ data }: { data: RoundOneData }) {
       title="Isolated switched-word failures"
       caption={
         <>
-          Among failed Spanish and Indonesian transcripts, most errors were confined to the switched
-          word. The analysis includes {result.latin_failures.toLocaleString("en-US")} failed model ×
-          clip evaluations across {result.n_models} full-coverage models. Each recording can
+          In {percent(result.share)} of failed Spanish and Indonesian transcripts (
+          {result.latin_failures_only_key_wrong.toLocaleString("en-US")} of{" "}
+          {result.latin_failures.toLocaleString("en-US")}), the error was confined to the switched
+          word. The analysis covers {result.n_models} full-coverage models. Each recording can
           contribute a failure for each model. Case and punctuation are normalized.
         </>
       }
@@ -595,18 +596,18 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
       modelName(a.model).localeCompare(modelName(b.model)),
   );
   return (
-    <MeasuredFigure id="FIG-09" title="Model outputs for the mes case" caption={null}>
+    <MeasuredFigure id="FIG-09" title="Model outputs on the same clip" caption={null}>
       <div
         className="results-table-scroll"
         tabIndex={0}
         role="region"
-        aria-label="All mes case transcripts"
+        aria-label="Transcripts by model for the worked example"
       >
         <table role="table" className="results-data-table results-case-table">
           <caption>
-            Raw transcripts for case es-1a-048 under the ElevenLabs TTS condition without a language
-            hint. Original case and punctuation are preserved. Soniox stt-async-v6 produced “mess”;
-            the output is counted as a failure pending adjudication.
+            All models received the same ElevenLabs TTS clip (es-1a-048) without a language hint.
+            Transcripts preserve original capitalization and punctuation. Soniox stt-async-v6
+            produced “mess”; the output is counted as a failure pending adjudication.
           </caption>
           <thead role="rowgroup">
             <tr role="row">
