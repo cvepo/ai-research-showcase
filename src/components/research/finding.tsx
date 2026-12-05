@@ -17,9 +17,13 @@ export function Finding({ finding }: { finding: FindingData }) {
             <span lang={example.lang}>{example.target}</span>
             {example.after}”
           </span>{" "}
-          was transcribed as “{example.outputBefore}
-          <strong>{example.output}</strong>
-          {example.outputAfter}”{example.model ? ` (${example.model})` : ""}.
+          was transcribed as{" "}
+          <span lang={example.sentenceLang ?? "en"}>
+            “{example.outputBefore}
+            <strong>{example.output}</strong>
+            {example.outputAfter}”
+          </span>
+          {example.model ? ` (${example.model})` : ""}.
         </>
       )}
     </p>
