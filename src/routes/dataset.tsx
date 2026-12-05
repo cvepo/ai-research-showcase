@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { dataset } from "@/content/dataset";
 import { site } from "@/content/research";
 
 export const Route = createFileRoute("/dataset")({
@@ -18,69 +17,79 @@ export const Route = createFileRoute("/dataset")({
         content: "Explore the proposed dataset design and current publication status.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Dataset,
 });
 function Dataset() {
   return (
-    <main className="dataset-page">
-      <div className="section-eyebrow">
-        <span className="number">DATA /</span> Collection in progress
-      </div>
-      <h1 className="section-heading">Dataset and coverage</h1>
-      <p className="editorial-text">
-        The benchmark dataset is being assembled and evaluated. The final language pairs, model
-        coverage and sample counts have not been confirmed.
-      </p>
-      <div className="draft-note">
-        The explorer currently uses an illustrative fixture, not the research dataset. Example
-        language pairs and transcripts do not imply confirmed evaluation coverage.
-      </div>
-      <h2 className="mt-14 mb-5 text-xl">Proposed dataset dimensions</h2>
-      <table className="research-table">
-        <thead>
-          <tr>
-            <th>Dimension</th>
-            <th>Proposed coverage</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {[
-            ["Languages", "Multilingual language pairs", "Pending"],
-            ["Switch patterns", "Word-level and phrase/clause-level", "Proposed"],
-            ["Audio sources", "Human recordings and/or synthetic speech", "Pending"],
-            ["Scoring", "WER, optional CER and a team-defined switch metric", "Pending"],
-            [
-              "Public artifacts",
-              "Consented audio, reference text and evaluation exports",
-              "Awaiting approval",
-            ],
-          ].map(([label, value, status]) => (
-            <tr key={label}>
-              <td>{label}</td>
-              <td>{value}</td>
-              <td>
-                <span className="dataset-status">{status}</span>
-              </td>
-            </tr>
+    <main className="report-page">
+      <article aria-labelledby="dataset-title">
+        <header className="report-header">
+          <p className="report-kicker">{site.event} · Dataset notes</p>
+          <h1 id="dataset-title">{dataset.title}</h1>
+          <p className="report-byline">
+            {site.name} <span aria-hidden="true">·</span> {site.date}
+          </p>
+          <p className="report-status">Working draft · Collection in progress</p>
+        </header>
+
+        <section className="report-abstract" aria-labelledby="dataset-status-title">
+          <h2 id="dataset-status-title">Current status</h2>
+          <p>{dataset.summary}</p>
+        </section>
+
+        <section className="report-section" aria-labelledby="dataset-coverage-title">
+          <h2 id="dataset-coverage-title">1. Proposed coverage</h2>
+          <p>{dataset.coverage}</p>
+          <table className="research-table report-table">
+            <caption>Table 1. Proposed dataset dimensions; coverage is not yet confirmed.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dimension</th>
+                <th scope="col">Proposed coverage</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dataset.dimensions.map((dimension) => (
+                <tr key={dimension.name}>
+                  <td style={{ width: "25%" }}>{dimension.name}</td>
+                  <td>{dimension.description}</td>
+                  <td style={{ width: "24%" }}>{dimension.status}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>{dataset.fixtureNote}</p>
+        </section>
+
+        <section className="report-section" aria-labelledby="dataset-provenance-title">
+          <h2 id="dataset-provenance-title">2. Documentation and provenance</h2>
+          {dataset.provenance.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
           ))}
-        </tbody>
-      </table>
-      <h2 className="mt-14 mb-5 text-xl">Publication & provenance</h2>
-      <p className="editorial-text">
-        Only approved, publishable recordings and sanitized evaluation outputs will be shared.
-        Dataset documentation will include versions, source provenance, normalization conventions
-        and coverage. Downloads and repository links will be added when those artifacts are
-        available.
-      </p>
-      <Button asChild variant="outline" className="mt-8">
-        <Link to="/benchmarks">
-          Open illustrative benchmarks <ArrowRight />
-        </Link>
-      </Button>
+        </section>
+
+        <section className="report-section" aria-labelledby="dataset-publication-title">
+          <h2 id="dataset-publication-title">3. Publication and access</h2>
+          <p>{dataset.publication}</p>
+          <p className="report-resource">
+            <Link to="/benchmarks">Explore illustrative results →</Link>
+          </p>
+          <p className="report-resource">
+            <Link to="/">Read the research report →</Link>
+          </p>
+        </section>
+
+        <footer className="report-footer">
+          <span>
+            {site.name} · Dataset notes
+          </span>
+          <span>Working draft · {site.date}</span>
+        </footer>
+      </article>
     </main>
   );
 }
