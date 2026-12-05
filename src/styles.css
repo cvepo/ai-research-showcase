@@ -614,6 +614,11 @@ caption {
 .showcase-footer a {
   color: var(--primary);
 }
+.footer-repositories {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
 @media (max-width: 1000px) {
   .header-inner {
     gap: 25px;
