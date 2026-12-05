@@ -85,7 +85,9 @@ export function AccuracyChart({
               <span>Accuracy</span>
               <div>
                 {[0, 25, 50, 75, 100].map((tick) => (
-                  <span key={tick}>{tick}%</span>
+                  <span key={tick} style={{ left: `${tick}%` }}>
+                    {tick}%
+                  </span>
                 ))}
               </div>
             </div>

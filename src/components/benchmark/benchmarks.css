@@ -229,11 +229,22 @@
   font: 10px var(--font-mono);
   color: var(--muted-foreground);
   padding: 0 22px 12px 122px;
+  overflow-y: hidden;
+  scrollbar-gutter: stable;
 }
 .accuracy-scale > div {
-  display: flex;
-  justify-content: space-between;
+  position: relative;
+  height: 14px;
   margin-top: 12px;
+}
+.accuracy-scale > div > span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+@media (max-width: 480px) {
+  .accuracy-scale > div > span:nth-child(even) {
+    display: none;
+  }
 }
 .accuracy-scroller {
   max-height: 620px;
