@@ -178,6 +178,34 @@
 }
 
 /* A normal document flow, with comfortable measure for the written report. */
+.report-shell {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 740px);
+  justify-content: center;
+  gap: 56px;
+  max-width: 1160px;
+  margin: auto;
+  padding: 64px 40px 40px;
+}
+.report-shell > .report-page {
+  min-width: 0;
+  padding: 0;
+}
+.report-outline .report-contents {
+  position: sticky;
+  top: 28px;
+  margin: 0;
+}
+.report-outline .report-contents ol {
+  columns: 1;
+  line-height: 1.7;
+}
+.report-outline .report-contents li {
+  margin-bottom: 10px;
+}
+.report-inline-contents {
+  display: none;
+}
 .report-page {
   max-width: 800px;
   margin: auto;
@@ -237,6 +265,16 @@
   break-inside: avoid;
   padding-left: 5px;
 }
+.report-contents-extras {
+  margin-top: 14px;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.report-contents .report-contents-extras li {
+  padding-left: 0;
+}
 .report-contents a {
   color: var(--muted-foreground);
 }
@@ -277,6 +315,54 @@
   color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.report-question {
+  border-left: 2px solid var(--primary);
+  padding-left: 20px;
+  margin: 28px 0;
+  font: 18px/1.8 var(--font-prose);
+}
+.report-metric-definitions {
+  margin: 28px 0;
+  border-top: 1px solid var(--border);
+}
+.report-metric-definitions > div,
+.report-materials > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+}
+.report-metric-definitions dt,
+.report-materials dt {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+.report-metric-definitions dd {
+  font: 14px/1.8 var(--font-prose);
+}
+.report-metric-definitions strong {
+  display: block;
+  margin-bottom: 4px;
+  font: 500 13px/1.8 var(--font-sans);
+}
+.report-section > .report-references {
+  font: 13px/1.9 var(--font-sans);
+  list-style: decimal;
+}
+.report-references a,
+.report-materials a,
+.report-footer a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.report-materials dd {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  line-height: 1.8;
 }
 .report-section > .report-resource {
   font: 13px/1.8 var(--font-sans);
@@ -355,6 +441,14 @@ figcaption,
 }
 .report-table td:first-child {
   width: 42%;
+}
+.report-table tbody th {
+  width: 32%;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  font-weight: 400;
+  vertical-align: top;
 }
 
 .results-preview {
@@ -770,6 +864,19 @@ figcaption,
   display: none;
 }
 
+@media (max-width: 1120px) {
+  .report-shell {
+    display: block;
+    max-width: 800px;
+  }
+  .report-outline {
+    display: none;
+  }
+  .report-inline-contents {
+    display: block;
+  }
+}
+
 @media (max-width: 760px) {
   .header-inner {
     height: 60px;
@@ -784,7 +891,8 @@ figcaption,
     display: none;
   }
   .report-page,
-  .dataset-page {
+  .dataset-page,
+  .report-shell {
     padding: 42px 24px;
   }
   .report-header h1 {
@@ -804,6 +912,14 @@ figcaption,
   .report-footer {
     flex-direction: column;
     gap: 4px;
+  }
+  .report-metric-definitions > div,
+  .report-materials > div {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .report-question {
+    font-size: 17px;
   }
   .transcript-figure dl > div {
     grid-template-columns: 1fr;
@@ -885,6 +1001,29 @@ figcaption,
   }
   .sample-prediction .model-name {
     grid-column: 1 / -1;
+  }
+}
+@media print {
+  .site-header,
+  .skip-link,
+  .report-outline,
+  .report-footer a {
+    display: none;
+  }
+  .report-shell {
+    display: block;
+    padding: 0;
+  }
+  .report-inline-contents {
+    display: block;
+  }
+  .report-section h2,
+  .report-section h3 {
+    break-after: avoid;
+  }
+  figure,
+  .report-metric-definitions > div {
+    break-inside: avoid;
   }
 }
 @media (prefers-reduced-motion: reduce) {

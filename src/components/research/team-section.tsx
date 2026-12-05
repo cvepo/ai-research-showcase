@@ -5,7 +5,7 @@ import "./team-section.css";
 export function TeamSection() {
   return (
     <section className="report-section team-section" id="team" aria-labelledby="team-title">
-      <h2 id="team-title">7. Team</h2>
+      <h2 id="team-title">Team</h2>
       <p>
         {site.name} · {site.event}
       </p>

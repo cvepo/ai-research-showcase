@@ -20,17 +20,44 @@ export const Route = createFileRoute("/")({
 const sections = [
   ["introduction", "Introduction"],
   ["related-work", "Related work"],
-  ["methodology", "Evaluation design"],
+  ["dataset-design", "Dataset construction"],
+  ["methodology", "Evaluation methodology"],
   ["results", "Results"],
   ["discussion", "Discussion"],
-  ["references", "References"],
-  ["team", "Team"],
+  ["limitations", "Limitations and ethics"],
+  ["conclusion", "Conclusion"],
 ] as const;
+
+function ReportContents({ className }: { className: string }) {
+  return (
+    <nav className={`report-contents ${className}`} aria-label="Report contents">
+      <h2>Contents</h2>
+      <ol>
+        {sections.map(([id, label]) => (
+          <li key={id}>
+            <a href={`#${id}`}>{label}</a>
+          </li>
+        ))}
+      </ol>
+      <ul className="report-contents-extras">
+        <li>
+          <a href="#references">References and materials</a>
+        </li>
+        <li>
+          <a href="#team">Team</a>
+        </li>
+      </ul>
+    </nav>
+  );
+}
 
 function Index() {
   return (
-    <main className="report-page">
-      <article aria-labelledby="report-title">
+    <main className="report-shell">
+      <aside className="report-outline">
+        <ReportContents className="report-desktop-contents" />
+      </aside>
+      <article className="report-page" aria-labelledby="report-title">
         <header className="report-header">
           <p className="report-kicker">{site.event} · Research report</p>
           <h1 id="report-title">{research.title}</h1>
@@ -47,96 +74,107 @@ function Index() {
           <p>{research.abstract}</p>
         </section>
 
-        <nav className="report-contents" aria-label="Report contents">
-          <h2>Contents</h2>
-          <ol>
-            {sections.map(([id, label]) => (
-              <li key={id}>
-                <a href={`#${id}`}>{label}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <ReportContents className="report-inline-contents" />
 
-        <section className="report-section" id="introduction">
+        <section className="report-section" id="introduction" aria-labelledby="problem">
           <h2 id="problem">1. Introduction</h2>
           {research.introduction.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <figure className="transcript-figure">
-            <dl>
-              <div>
-                <dt>Reference</dt>
-                <dd>
-                  I really want to get <span lang="vi">phở</span> for dinner.
-                </dd>
-              </div>
-              <div>
-                <dt>Hypothetical output</dt>
-                <dd>
-                  I really want to get <span className="error-word">fur</span> for dinner.
-                </dd>
-              </div>
-            </dl>
-            <figcaption>
-              Example 1. An illustrative word substitution at an English–Vietnamese switch. Not an
-              observed model failure.
-            </figcaption>
-          </figure>
+          <blockquote className="report-question">{research.question}</blockquote>
+          {/* Paired-recording figure slot: integrate the animated-figures PR here. */}
         </section>
 
-        <section className="report-section" id="related-work">
-          <h2>2. Related work</h2>
+        <section className="report-section" id="related-work" aria-labelledby="related-title">
+          <h2 id="related-title">2. Related work</h2>
           {research.related.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </section>
 
-        <section className="report-section" id="methodology">
-          <h2>3. Evaluation design</h2>
-          {research.methodology.paragraphs.map((paragraph) => (
+        <section
+          className="report-section"
+          id="dataset-design"
+          aria-labelledby="dataset-design-title"
+        >
+          <h2 id="dataset-design-title">3. Dataset construction</h2>
+          {research.dataset.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
           <table className="research-table report-table">
-            <caption>Table 1. Proposed switch categories with illustrative text examples.</caption>
+            <caption>Table 1. Proposed conditions for the primary matched-pair comparison.</caption>
             <thead>
               <tr>
-                <th scope="col">Switch pattern</th>
-                <th scope="col">Example</th>
+                <th scope="col">Condition</th>
+                <th scope="col">Design</th>
               </tr>
             </thead>
             <tbody>
-              {research.methodology.categories.map((category) => (
-                <tr key={category.name}>
-                  <td>{category.name}</td>
-                  <td>{category.example}</td>
+              {research.dataset.conditions.map((condition) => (
+                <tr key={condition.name}>
+                  <th scope="row">{condition.name}</th>
+                  <td>{condition.description}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <h3>Scoring and aggregation</h3>
-          <p>{research.methodology.scoring}</p>
           <p>
             Proposed coverage and publication requirements are described in the{" "}
             <Link to="/dataset">dataset notes</Link>.
           </p>
         </section>
 
-        <section className="report-section" id="results">
-          <h2>4. Results</h2>
+        <section className="report-section" id="methodology" aria-labelledby="methodology-title">
+          <h2 id="methodology-title">4. Evaluation methodology</h2>
+          {research.methodology.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+          <dl className="report-metric-definitions">
+            {research.methodology.metrics.map((metric) => (
+              <div key={metric.name}>
+                <dt>{metric.name}</dt>
+                <dd>
+                  <strong>{metric.question}</strong>
+                  <p>{metric.detail}</p>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {/* WER-versus-target-recovery explainer slot: integrate the animated-figures PR here. */}
+          <h3>Accepted representations</h3>
+          <p>{research.methodology.recovery}</p>
+          {/* Strict/variant-aware grading figure slot: integrate the animated-figures PR here. */}
+          <h3>Paired comparison</h3>
+          <p>{research.methodology.comparison}</p>
+          <h3>Aggregation and current data</h3>
+          <p>{research.methodology.scoring}</p>
+        </section>
+
+        <section className="report-section" id="results" aria-labelledby="results-title">
+          <h2 id="results-title">5. Results</h2>
           <p>{research.results.description}</p>
           <ResultsPreview />
+          <h3>Planned analysis</h3>
+          <ul>
+            {research.results.planned.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
           <p>{research.results.next}</p>
           <p className="report-resource">
             <Link to="/benchmarks">View interactive results and sample transcripts →</Link>
           </p>
         </section>
 
-        <section className="report-section" id="discussion">
-          <h2 id="findings">5. Discussion and limitations</h2>
+        <section className="report-section" id="discussion" aria-labelledby="findings">
+          <h2 id="findings">6. Discussion</h2>
           {research.discussion.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
+        </section>
+
+        <section className="report-section" id="limitations" aria-labelledby="limitations-title">
+          <h2 id="limitations-title">7. Limitations and ethics</h2>
           <ul>
             {research.limitations.map((limitation) => (
               <li key={limitation}>{limitation}</li>
@@ -144,9 +182,46 @@ function Index() {
           </ul>
         </section>
 
-        <section className="report-section" id="references">
-          <h2>6. References and materials</h2>
-          <p>{research.references}</p>
+        <section className="report-section" id="conclusion" aria-labelledby="conclusion-title">
+          <h2 id="conclusion-title">8. Conclusion</h2>
+          <p>{research.conclusion}</p>
+        </section>
+
+        <section className="report-section" id="references" aria-labelledby="references-title">
+          <h2 id="references-title">References and materials</h2>
+          <ul className="report-references">
+            {research.references.map((reference) => (
+              <li key={reference.url}>
+                <a href={reference.url}>{reference.label}</a>
+              </li>
+            ))}
+          </ul>
+          <h3>Project materials</h3>
+          <dl className="report-materials">
+            <div>
+              <dt>
+                <Link to="/benchmarks">Interactive results</Link>
+              </dt>
+              <dd>
+                Current illustrative figures, comparisons, transcripts, and filtered downloads.
+              </dd>
+            </div>
+            <div>
+              <dt>
+                <Link to="/dataset">Dataset notes</Link>
+              </dt>
+              <dd>Draft coverage, recording provenance, and publication status.</dd>
+            </div>
+            <div>
+              <dt>
+                <a href="https://github.com/cvepo/ai-research-showcase">Website repository</a>
+              </dt>
+              <dd>
+                Source for this presentation. Evaluation code and approved research artifacts will
+                be linked separately.
+              </dd>
+            </div>
+          </dl>
         </section>
 
         <TeamSection />
@@ -156,6 +231,7 @@ function Index() {
             {site.name} · {site.event}
           </span>
           <span>Working draft · {site.date}</span>
+          <a href="#report-title">Back to top ↑</a>
         </footer>
       </article>
     </main>
