@@ -1,11 +1,12 @@
 {
   "metadata": {
-    "datasetVersion": "illustrative-v0.1",
+    "datasetVersion": "illustrative-v0.2",
     "runId": "design-preview",
     "isDemo": true,
     "metricDefinitions": {
       "wer": "Corpus word errors / reference words. Fixture values are synthetic and not derived from these example transcripts.",
-      "cer": "Corpus character errors / reference characters. Failed runs are excluded from scoring and reported separately in this fixture only."
+      "cer": "Corpus character errors / reference characters. Failed runs are excluded from scoring and reported separately in this fixture only.",
+      "accuracy": "Accuracy scoring definition: to be confirmed. Displayed percentages are synthetic layout values, not measured results or a conversion from WER. Group summaries are means of available fixture values."
     }
   },
   "models": [
@@ -43,6 +44,181 @@
       "provider": "Fictional model",
       "version": "design-fixture",
       "access": "open_weight"
+    },
+    {
+      "id": "demo-6",
+      "name": "Example STT 06",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-7",
+      "name": "Example STT 07",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-8",
+      "name": "Example STT 08",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-9",
+      "name": "Example STT 09",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-10",
+      "name": "Example STT 10",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-11",
+      "name": "Example STT 11",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-12",
+      "name": "Example STT 12",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-13",
+      "name": "Example STT 13",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-14",
+      "name": "Example STT 14",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-15",
+      "name": "Example STT 15",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-16",
+      "name": "Example STT 16",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-17",
+      "name": "Example STT 17",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-18",
+      "name": "Example STT 18",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-19",
+      "name": "Example STT 19",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-20",
+      "name": "Example STT 20",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-21",
+      "name": "Example STT 21",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-22",
+      "name": "Example STT 22",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-23",
+      "name": "Example STT 23",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-24",
+      "name": "Example STT 24",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-25",
+      "name": "Example STT 25",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-26",
+      "name": "Example STT 26",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-27",
+      "name": "Example STT 27",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-28",
+      "name": "Example STT 28",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-29",
+      "name": "Example STT 29",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-30",
+      "name": "Example STT 30",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
     }
   ],
   "samples": [
@@ -51,42 +227,48 @@
       "languagePair": "en-vi",
       "switchType": "english_to_foreign_word",
       "audioSource": "synthetic",
-      "reference": "I want to eat phở tonight."
+      "reference": "I want to eat phở tonight.",
+      "inputIdea": "1b"
     },
     {
       "id": "example-02",
       "languagePair": "en-vi",
       "switchType": "foreign_to_english_word",
       "audioSource": "synthetic",
-      "reference": "Hôm nay mình có một meeting."
+      "reference": "Hôm nay mình có một meeting.",
+      "inputIdea": "2b"
     },
     {
       "id": "example-03",
       "languagePair": "en-vi",
       "switchType": "phrase",
       "audioSource": "synthetic",
-      "reference": "I went out for lunch, rồi mình đi học."
+      "reference": "I went out for lunch, rồi mình đi học.",
+      "inputIdea": "3"
     },
     {
       "id": "example-04",
       "languagePair": "en-es",
       "switchType": "english_to_foreign_word",
       "audioSource": "synthetic",
-      "reference": "We should meet at the biblioteca."
+      "reference": "We should meet at the biblioteca.",
+      "inputIdea": "1a"
     },
     {
       "id": "example-05",
       "languagePair": "en-es",
       "switchType": "foreign_to_english_word",
       "audioSource": "synthetic",
-      "reference": "Necesito enviar un email mañana."
+      "reference": "Necesito enviar un email mañana.",
+      "inputIdea": "2a"
     },
     {
       "id": "example-06",
       "languagePair": "en-es",
       "switchType": "phrase",
       "audioSource": "synthetic",
-      "reference": "I can help, pero necesito más tiempo."
+      "reference": "I can help, pero necesito más tiempo.",
+      "inputIdea": "3"
     }
   ],
   "evaluations": [
@@ -103,7 +285,8 @@
       },
       "metrics": {
         "wer": 0.1,
-        "cer": 0.06
+        "cer": 0.06,
+        "accuracy": 0.54
       }
     },
     {
@@ -119,7 +302,8 @@
       },
       "metrics": {
         "wer": 0.2,
-        "cer": 0.12
+        "cer": 0.12,
+        "accuracy": 0.71
       }
     },
     {
@@ -135,7 +319,8 @@
       },
       "metrics": {
         "wer": 0.3,
-        "cer": 0.18
+        "cer": 0.18,
+        "accuracy": 0.88
       }
     },
     {
@@ -151,7 +336,8 @@
       },
       "metrics": {
         "wer": 0.4,
-        "cer": 0.24
+        "cer": 0.24,
+        "accuracy": 0.62
       }
     },
     {
@@ -167,7 +353,8 @@
       },
       "metrics": {
         "wer": 0.5,
-        "cer": 0.3
+        "cer": 0.3,
+        "accuracy": 0.79
       }
     },
     {
@@ -183,7 +370,8 @@
       },
       "metrics": {
         "wer": 0.16666666666666666,
-        "cer": 0.11666666666666667
+        "cer": 0.11666666666666667,
+        "accuracy": 0.96
       }
     },
     {
@@ -199,7 +387,8 @@
       },
       "metrics": {
         "wer": 0.25,
-        "cer": 0.16666666666666666
+        "cer": 0.16666666666666666,
+        "accuracy": 0.7
       }
     },
     {
@@ -215,7 +404,8 @@
       },
       "metrics": {
         "wer": 0.3333333333333333,
-        "cer": 0.21666666666666667
+        "cer": 0.21666666666666667,
+        "accuracy": 0.87
       }
     },
     {
@@ -231,7 +421,8 @@
       },
       "metrics": {
         "wer": 0.4166666666666667,
-        "cer": 0.26666666666666666
+        "cer": 0.26666666666666666,
+        "accuracy": 0.61
       }
     },
     {
@@ -247,7 +438,8 @@
       },
       "metrics": {
         "wer": 0.5,
-        "cer": 0.31666666666666665
+        "cer": 0.31666666666666665,
+        "accuracy": 0.78
       }
     },
     {
@@ -263,7 +455,8 @@
       },
       "metrics": {
         "wer": 0.21428571428571427,
-        "cer": 0.15714285714285714
+        "cer": 0.15714285714285714,
+        "accuracy": 0.95
       }
     },
     {
@@ -279,7 +472,8 @@
       },
       "metrics": {
         "wer": 0.2857142857142857,
-        "cer": 0.2
+        "cer": 0.2,
+        "accuracy": 0.69
       }
     },
     {
@@ -295,7 +489,8 @@
       },
       "metrics": {
         "wer": 0.35714285714285715,
-        "cer": 0.24285714285714285
+        "cer": 0.24285714285714285,
+        "accuracy": 0.86
       }
     },
     {
@@ -311,7 +506,8 @@
       },
       "metrics": {
         "wer": 0.42857142857142855,
-        "cer": 0.2857142857142857
+        "cer": 0.2857142857142857,
+        "accuracy": 0.6
       }
     },
     {
@@ -327,7 +523,8 @@
       },
       "metrics": {
         "wer": 0.5,
-        "cer": 0.32857142857142857
+        "cer": 0.32857142857142857,
+        "accuracy": 0.77
       }
     },
     {
@@ -343,7 +540,8 @@
       },
       "metrics": {
         "wer": 0.0625,
-        "cer": 0.075
+        "cer": 0.075,
+        "accuracy": 0.94
       }
     },
     {
@@ -359,7 +557,8 @@
       },
       "metrics": {
         "wer": 0.125,
-        "cer": 0.1125
+        "cer": 0.1125,
+        "accuracy": 0.68
       }
     },
     {
@@ -375,7 +574,8 @@
       },
       "metrics": {
         "wer": 0.1875,
-        "cer": 0.15
+        "cer": 0.15,
+        "accuracy": 0.85
       }
     },
     {
@@ -391,7 +591,8 @@
       },
       "metrics": {
         "wer": 0.25,
-        "cer": 0.1875
+        "cer": 0.1875,
+        "accuracy": 0.59
       }
     },
     {
@@ -407,7 +608,8 @@
       },
       "metrics": {
         "wer": 0.3125,
-        "cer": 0.225
+        "cer": 0.225,
+        "accuracy": 0.76
       }
     },
     {
@@ -423,7 +625,8 @@
       },
       "metrics": {
         "wer": 0.1111111111111111,
-        "cer": 0.1111111111111111
+        "cer": 0.1111111111111111,
+        "accuracy": 0.93
       }
     },
     {
@@ -439,7 +642,8 @@
       },
       "metrics": {
         "wer": 0.16666666666666666,
-        "cer": 0.14444444444444443
+        "cer": 0.14444444444444443,
+        "accuracy": 0.67
       }
     },
     {
@@ -455,7 +659,8 @@
       },
       "metrics": {
         "wer": 0.2222222222222222,
-        "cer": 0.17777777777777778
+        "cer": 0.17777777777777778,
+        "accuracy": 0.84
       }
     },
     {
@@ -471,7 +676,8 @@
       },
       "metrics": {
         "wer": 0.2777777777777778,
-        "cer": 0.2111111111111111
+        "cer": 0.2111111111111111,
+        "accuracy": 0.58
       }
     },
     {
@@ -487,7 +693,8 @@
       },
       "metrics": {
         "wer": 0.3333333333333333,
-        "cer": 0.24444444444444444
+        "cer": 0.24444444444444444,
+        "accuracy": 0.75
       }
     },
     {
@@ -503,7 +710,8 @@
       },
       "metrics": {
         "wer": 0.15,
-        "cer": 0.14
+        "cer": 0.14,
+        "accuracy": 0.92
       }
     },
     {
@@ -519,7 +727,8 @@
       },
       "metrics": {
         "wer": 0.2,
-        "cer": 0.17
+        "cer": 0.17,
+        "accuracy": 0.66
       }
     },
     {
@@ -535,7 +744,8 @@
       },
       "metrics": {
         "wer": 0.25,
-        "cer": 0.2
+        "cer": 0.2,
+        "accuracy": 0.83
       }
     },
     {
@@ -551,7 +761,8 @@
       },
       "metrics": {
         "wer": 0.3,
-        "cer": 0.23
+        "cer": 0.23,
+        "accuracy": 0.57
       }
     },
     {
@@ -559,6 +770,2556 @@
       "sampleId": "example-06",
       "status": "failed",
       "errorCode": "ILLUSTRATIVE_API_FAILURE"
+    },
+    {
+      "modelId": "demo-6",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 39,
+        "referenceWords": 100,
+        "characterErrors": 117,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.39,
+        "cer": 0.234,
+        "accuracy": 0.91
+      }
+    },
+    {
+      "modelId": "demo-6",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 46,
+        "referenceWords": 100,
+        "characterErrors": 138,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.46,
+        "cer": 0.276,
+        "accuracy": 0.65
+      }
+    },
+    {
+      "modelId": "demo-6",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 53,
+        "referenceWords": 100,
+        "characterErrors": 159,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.53,
+        "cer": 0.318,
+        "accuracy": 0.82
+      }
+    },
+    {
+      "modelId": "demo-6",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 13,
+        "referenceWords": 100,
+        "characterErrors": 39,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.13,
+        "cer": 0.078,
+        "accuracy": 0.56
+      }
+    },
+    {
+      "modelId": "demo-6",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 20,
+        "referenceWords": 100,
+        "characterErrors": 60,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.2,
+        "cer": 0.12,
+        "accuracy": 0.73
+      }
+    },
+    {
+      "modelId": "demo-6",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 27,
+        "referenceWords": 100,
+        "characterErrors": 81,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.27,
+        "cer": 0.162,
+        "accuracy": 0.9
+      }
+    },
+    {
+      "modelId": "demo-7",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 52,
+        "referenceWords": 100,
+        "characterErrors": 156,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.52,
+        "cer": 0.312,
+        "accuracy": 0.64
+      }
+    },
+    {
+      "modelId": "demo-7",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 12,
+        "referenceWords": 100,
+        "characterErrors": 36,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.12,
+        "cer": 0.072,
+        "accuracy": 0.81
+      }
+    },
+    {
+      "modelId": "demo-7",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 19,
+        "referenceWords": 100,
+        "characterErrors": 57,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.19,
+        "cer": 0.114,
+        "accuracy": 0.55
+      }
+    },
+    {
+      "modelId": "demo-7",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 26,
+        "referenceWords": 100,
+        "characterErrors": 78,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.26,
+        "cer": 0.156,
+        "accuracy": 0.72
+      }
+    },
+    {
+      "modelId": "demo-7",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 33,
+        "referenceWords": 100,
+        "characterErrors": 99,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.33,
+        "cer": 0.198,
+        "accuracy": 0.89
+      }
+    },
+    {
+      "modelId": "demo-7",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 40,
+        "referenceWords": 100,
+        "characterErrors": 120,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.4,
+        "cer": 0.24,
+        "accuracy": 0.63
+      }
+    },
+    {
+      "modelId": "demo-8",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 18,
+        "referenceWords": 100,
+        "characterErrors": 54,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.18,
+        "cer": 0.108,
+        "accuracy": 0.8
+      }
+    },
+    {
+      "modelId": "demo-8",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 25,
+        "referenceWords": 100,
+        "characterErrors": 75,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.15,
+        "accuracy": 0.54
+      }
+    },
+    {
+      "modelId": "demo-8",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 32,
+        "referenceWords": 100,
+        "characterErrors": 96,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.32,
+        "cer": 0.192,
+        "accuracy": 0.71
+      }
+    },
+    {
+      "modelId": "demo-8",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 39,
+        "referenceWords": 100,
+        "characterErrors": 117,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.39,
+        "cer": 0.234,
+        "accuracy": 0.88
+      }
+    },
+    {
+      "modelId": "demo-8",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 46,
+        "referenceWords": 100,
+        "characterErrors": 138,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.46,
+        "cer": 0.276,
+        "accuracy": 0.62
+      }
+    },
+    {
+      "modelId": "demo-8",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 53,
+        "referenceWords": 100,
+        "characterErrors": 159,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.53,
+        "cer": 0.318,
+        "accuracy": 0.79
+      }
+    },
+    {
+      "modelId": "demo-9",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 31,
+        "referenceWords": 100,
+        "characterErrors": 93,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.31,
+        "cer": 0.186,
+        "accuracy": 0.96
+      }
+    },
+    {
+      "modelId": "demo-9",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 38,
+        "referenceWords": 100,
+        "characterErrors": 114,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.38,
+        "cer": 0.228,
+        "accuracy": 0.7
+      }
+    },
+    {
+      "modelId": "demo-9",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 45,
+        "referenceWords": 100,
+        "characterErrors": 135,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.45,
+        "cer": 0.27,
+        "accuracy": 0.87
+      }
+    },
+    {
+      "modelId": "demo-9",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 52,
+        "referenceWords": 100,
+        "characterErrors": 156,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.52,
+        "cer": 0.312,
+        "accuracy": 0.61
+      }
+    },
+    {
+      "modelId": "demo-9",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 12,
+        "referenceWords": 100,
+        "characterErrors": 36,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.12,
+        "cer": 0.072,
+        "accuracy": 0.78
+      }
+    },
+    {
+      "modelId": "demo-9",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 19,
+        "referenceWords": 100,
+        "characterErrors": 57,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.19,
+        "cer": 0.114,
+        "accuracy": 0.95
+      }
+    },
+    {
+      "modelId": "demo-10",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 44,
+        "referenceWords": 100,
+        "characterErrors": 132,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.44,
+        "cer": 0.264,
+        "accuracy": 0.69
+      }
+    },
+    {
+      "modelId": "demo-10",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 51,
+        "referenceWords": 100,
+        "characterErrors": 153,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.51,
+        "cer": 0.306,
+        "accuracy": 0.86
+      }
+    },
+    {
+      "modelId": "demo-10",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 11,
+        "referenceWords": 100,
+        "characterErrors": 33,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.11,
+        "cer": 0.066,
+        "accuracy": 0.6
+      }
+    },
+    {
+      "modelId": "demo-10",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 18,
+        "referenceWords": 100,
+        "characterErrors": 54,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.18,
+        "cer": 0.108,
+        "accuracy": 0.77
+      }
+    },
+    {
+      "modelId": "demo-10",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 25,
+        "referenceWords": 100,
+        "characterErrors": 75,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.15,
+        "accuracy": 0.94
+      }
+    },
+    {
+      "modelId": "demo-10",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 32,
+        "referenceWords": 100,
+        "characterErrors": 96,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.32,
+        "cer": 0.192,
+        "accuracy": 0.68
+      }
+    },
+    {
+      "modelId": "demo-11",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 10,
+        "referenceWords": 100,
+        "characterErrors": 30,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.1,
+        "cer": 0.06,
+        "accuracy": 0.85
+      }
+    },
+    {
+      "modelId": "demo-11",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 17,
+        "referenceWords": 100,
+        "characterErrors": 51,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.17,
+        "cer": 0.102,
+        "accuracy": 0.59
+      }
+    },
+    {
+      "modelId": "demo-11",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 24,
+        "referenceWords": 100,
+        "characterErrors": 72,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.24,
+        "cer": 0.144,
+        "accuracy": 0.76
+      }
+    },
+    {
+      "modelId": "demo-11",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 31,
+        "referenceWords": 100,
+        "characterErrors": 93,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.31,
+        "cer": 0.186,
+        "accuracy": 0.93
+      }
+    },
+    {
+      "modelId": "demo-11",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 38,
+        "referenceWords": 100,
+        "characterErrors": 114,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.38,
+        "cer": 0.228,
+        "accuracy": 0.67
+      }
+    },
+    {
+      "modelId": "demo-11",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 45,
+        "referenceWords": 100,
+        "characterErrors": 135,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.45,
+        "cer": 0.27,
+        "accuracy": 0.84
+      }
+    },
+    {
+      "modelId": "demo-12",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 23,
+        "referenceWords": 100,
+        "characterErrors": 69,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.23,
+        "cer": 0.138,
+        "accuracy": 0.58
+      }
+    },
+    {
+      "modelId": "demo-12",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 30,
+        "referenceWords": 100,
+        "characterErrors": 90,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.3,
+        "cer": 0.18,
+        "accuracy": 0.75
+      }
+    },
+    {
+      "modelId": "demo-12",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 37,
+        "referenceWords": 100,
+        "characterErrors": 111,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.37,
+        "cer": 0.222,
+        "accuracy": 0.92
+      }
+    },
+    {
+      "modelId": "demo-12",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 44,
+        "referenceWords": 100,
+        "characterErrors": 132,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.44,
+        "cer": 0.264,
+        "accuracy": 0.66
+      }
+    },
+    {
+      "modelId": "demo-12",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 51,
+        "referenceWords": 100,
+        "characterErrors": 153,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.51,
+        "cer": 0.306,
+        "accuracy": 0.83
+      }
+    },
+    {
+      "modelId": "demo-12",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 11,
+        "referenceWords": 100,
+        "characterErrors": 33,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.11,
+        "cer": 0.066,
+        "accuracy": 0.57
+      }
+    },
+    {
+      "modelId": "demo-13",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 36,
+        "referenceWords": 100,
+        "characterErrors": 108,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.36,
+        "cer": 0.216,
+        "accuracy": 0.74
+      }
+    },
+    {
+      "modelId": "demo-13",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 43,
+        "referenceWords": 100,
+        "characterErrors": 129,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.43,
+        "cer": 0.258,
+        "accuracy": 0.91
+      }
+    },
+    {
+      "modelId": "demo-13",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 50,
+        "referenceWords": 100,
+        "characterErrors": 150,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.5,
+        "cer": 0.3,
+        "accuracy": 0.65
+      }
+    },
+    {
+      "modelId": "demo-13",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 10,
+        "referenceWords": 100,
+        "characterErrors": 30,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.1,
+        "cer": 0.06,
+        "accuracy": 0.82
+      }
+    },
+    {
+      "modelId": "demo-13",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 17,
+        "referenceWords": 100,
+        "characterErrors": 51,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.17,
+        "cer": 0.102,
+        "accuracy": 0.56
+      }
+    },
+    {
+      "modelId": "demo-13",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 24,
+        "referenceWords": 100,
+        "characterErrors": 72,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.24,
+        "cer": 0.144,
+        "accuracy": 0.73
+      }
+    },
+    {
+      "modelId": "demo-14",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 49,
+        "referenceWords": 100,
+        "characterErrors": 147,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.49,
+        "cer": 0.294,
+        "accuracy": 0.9
+      }
+    },
+    {
+      "modelId": "demo-14",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 9,
+        "referenceWords": 100,
+        "characterErrors": 27,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.09,
+        "cer": 0.054,
+        "accuracy": 0.64
+      }
+    },
+    {
+      "modelId": "demo-14",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 16,
+        "referenceWords": 100,
+        "characterErrors": 48,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.16,
+        "cer": 0.096,
+        "accuracy": 0.81
+      }
+    },
+    {
+      "modelId": "demo-14",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 23,
+        "referenceWords": 100,
+        "characterErrors": 69,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.23,
+        "cer": 0.138,
+        "accuracy": 0.55
+      }
+    },
+    {
+      "modelId": "demo-14",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 30,
+        "referenceWords": 100,
+        "characterErrors": 90,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.3,
+        "cer": 0.18,
+        "accuracy": 0.72
+      }
+    },
+    {
+      "modelId": "demo-14",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 37,
+        "referenceWords": 100,
+        "characterErrors": 111,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.37,
+        "cer": 0.222,
+        "accuracy": 0.89
+      }
+    },
+    {
+      "modelId": "demo-15",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 15,
+        "referenceWords": 100,
+        "characterErrors": 45,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.15,
+        "cer": 0.09,
+        "accuracy": 0.63
+      }
+    },
+    {
+      "modelId": "demo-15",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 22,
+        "referenceWords": 100,
+        "characterErrors": 66,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.22,
+        "cer": 0.132,
+        "accuracy": 0.8
+      }
+    },
+    {
+      "modelId": "demo-15",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 29,
+        "referenceWords": 100,
+        "characterErrors": 87,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.29,
+        "cer": 0.174,
+        "accuracy": 0.54
+      }
+    },
+    {
+      "modelId": "demo-15",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 36,
+        "referenceWords": 100,
+        "characterErrors": 108,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.36,
+        "cer": 0.216,
+        "accuracy": 0.71
+      }
+    },
+    {
+      "modelId": "demo-15",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 43,
+        "referenceWords": 100,
+        "characterErrors": 129,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.43,
+        "cer": 0.258,
+        "accuracy": 0.88
+      }
+    },
+    {
+      "modelId": "demo-15",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 50,
+        "referenceWords": 100,
+        "characterErrors": 150,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.5,
+        "cer": 0.3,
+        "accuracy": 0.62
+      }
+    },
+    {
+      "modelId": "demo-16",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 28,
+        "referenceWords": 100,
+        "characterErrors": 84,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.28,
+        "cer": 0.168,
+        "accuracy": 0.79
+      }
+    },
+    {
+      "modelId": "demo-16",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 35,
+        "referenceWords": 100,
+        "characterErrors": 105,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.35,
+        "cer": 0.21,
+        "accuracy": 0.96
+      }
+    },
+    {
+      "modelId": "demo-16",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 42,
+        "referenceWords": 100,
+        "characterErrors": 126,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.42,
+        "cer": 0.252,
+        "accuracy": 0.7
+      }
+    },
+    {
+      "modelId": "demo-16",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 49,
+        "referenceWords": 100,
+        "characterErrors": 147,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.49,
+        "cer": 0.294,
+        "accuracy": 0.87
+      }
+    },
+    {
+      "modelId": "demo-16",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 9,
+        "referenceWords": 100,
+        "characterErrors": 27,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.09,
+        "cer": 0.054,
+        "accuracy": 0.61
+      }
+    },
+    {
+      "modelId": "demo-16",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 16,
+        "referenceWords": 100,
+        "characterErrors": 48,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.16,
+        "cer": 0.096,
+        "accuracy": 0.78
+      }
+    },
+    {
+      "modelId": "demo-17",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 41,
+        "referenceWords": 100,
+        "characterErrors": 123,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.41,
+        "cer": 0.246,
+        "accuracy": 0.95
+      }
+    },
+    {
+      "modelId": "demo-17",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 48,
+        "referenceWords": 100,
+        "characterErrors": 144,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.48,
+        "cer": 0.288,
+        "accuracy": 0.69
+      }
+    },
+    {
+      "modelId": "demo-17",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 8,
+        "referenceWords": 100,
+        "characterErrors": 24,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.08,
+        "cer": 0.048,
+        "accuracy": 0.86
+      }
+    },
+    {
+      "modelId": "demo-17",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 15,
+        "referenceWords": 100,
+        "characterErrors": 45,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.15,
+        "cer": 0.09,
+        "accuracy": 0.6
+      }
+    },
+    {
+      "modelId": "demo-17",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 22,
+        "referenceWords": 100,
+        "characterErrors": 66,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.22,
+        "cer": 0.132,
+        "accuracy": 0.77
+      }
+    },
+    {
+      "modelId": "demo-17",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 29,
+        "referenceWords": 100,
+        "characterErrors": 87,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.29,
+        "cer": 0.174,
+        "accuracy": 0.94
+      }
+    },
+    {
+      "modelId": "demo-18",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 54,
+        "referenceWords": 100,
+        "characterErrors": 162,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.54,
+        "cer": 0.324,
+        "accuracy": 0.68
+      }
+    },
+    {
+      "modelId": "demo-18",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 14,
+        "referenceWords": 100,
+        "characterErrors": 42,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.14,
+        "cer": 0.084,
+        "accuracy": 0.85
+      }
+    },
+    {
+      "modelId": "demo-18",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 21,
+        "referenceWords": 100,
+        "characterErrors": 63,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.21,
+        "cer": 0.126,
+        "accuracy": 0.59
+      }
+    },
+    {
+      "modelId": "demo-18",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 28,
+        "referenceWords": 100,
+        "characterErrors": 84,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.28,
+        "cer": 0.168,
+        "accuracy": 0.76
+      }
+    },
+    {
+      "modelId": "demo-18",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 35,
+        "referenceWords": 100,
+        "characterErrors": 105,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.35,
+        "cer": 0.21,
+        "accuracy": 0.93
+      }
+    },
+    {
+      "modelId": "demo-18",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 42,
+        "referenceWords": 100,
+        "characterErrors": 126,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.42,
+        "cer": 0.252,
+        "accuracy": 0.67
+      }
+    },
+    {
+      "modelId": "demo-19",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 20,
+        "referenceWords": 100,
+        "characterErrors": 60,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.2,
+        "cer": 0.12,
+        "accuracy": 0.84
+      }
+    },
+    {
+      "modelId": "demo-19",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 27,
+        "referenceWords": 100,
+        "characterErrors": 81,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.27,
+        "cer": 0.162,
+        "accuracy": 0.58
+      }
+    },
+    {
+      "modelId": "demo-19",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 34,
+        "referenceWords": 100,
+        "characterErrors": 102,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.34,
+        "cer": 0.204,
+        "accuracy": 0.75
+      }
+    },
+    {
+      "modelId": "demo-19",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 41,
+        "referenceWords": 100,
+        "characterErrors": 123,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.41,
+        "cer": 0.246,
+        "accuracy": 0.92
+      }
+    },
+    {
+      "modelId": "demo-19",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 48,
+        "referenceWords": 100,
+        "characterErrors": 144,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.48,
+        "cer": 0.288,
+        "accuracy": 0.66
+      }
+    },
+    {
+      "modelId": "demo-19",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 8,
+        "referenceWords": 100,
+        "characterErrors": 24,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.08,
+        "cer": 0.048,
+        "accuracy": 0.83
+      }
+    },
+    {
+      "modelId": "demo-20",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 33,
+        "referenceWords": 100,
+        "characterErrors": 99,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.33,
+        "cer": 0.198,
+        "accuracy": 0.57
+      }
+    },
+    {
+      "modelId": "demo-20",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 40,
+        "referenceWords": 100,
+        "characterErrors": 120,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.4,
+        "cer": 0.24,
+        "accuracy": 0.74
+      }
+    },
+    {
+      "modelId": "demo-20",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 47,
+        "referenceWords": 100,
+        "characterErrors": 141,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.47,
+        "cer": 0.282,
+        "accuracy": 0.91
+      }
+    },
+    {
+      "modelId": "demo-20",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 54,
+        "referenceWords": 100,
+        "characterErrors": 162,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.54,
+        "cer": 0.324,
+        "accuracy": 0.65
+      }
+    },
+    {
+      "modelId": "demo-20",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 14,
+        "referenceWords": 100,
+        "characterErrors": 42,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.14,
+        "cer": 0.084,
+        "accuracy": 0.82
+      }
+    },
+    {
+      "modelId": "demo-20",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 21,
+        "referenceWords": 100,
+        "characterErrors": 63,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.21,
+        "cer": 0.126,
+        "accuracy": 0.56
+      }
+    },
+    {
+      "modelId": "demo-21",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 46,
+        "referenceWords": 100,
+        "characterErrors": 138,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.46,
+        "cer": 0.276,
+        "accuracy": 0.73
+      }
+    },
+    {
+      "modelId": "demo-21",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 53,
+        "referenceWords": 100,
+        "characterErrors": 159,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.53,
+        "cer": 0.318,
+        "accuracy": 0.9
+      }
+    },
+    {
+      "modelId": "demo-21",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 13,
+        "referenceWords": 100,
+        "characterErrors": 39,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.13,
+        "cer": 0.078,
+        "accuracy": 0.64
+      }
+    },
+    {
+      "modelId": "demo-21",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 20,
+        "referenceWords": 100,
+        "characterErrors": 60,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.2,
+        "cer": 0.12,
+        "accuracy": 0.81
+      }
+    },
+    {
+      "modelId": "demo-21",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 27,
+        "referenceWords": 100,
+        "characterErrors": 81,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.27,
+        "cer": 0.162,
+        "accuracy": 0.55
+      }
+    },
+    {
+      "modelId": "demo-21",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 34,
+        "referenceWords": 100,
+        "characterErrors": 102,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.34,
+        "cer": 0.204,
+        "accuracy": 0.72
+      }
+    },
+    {
+      "modelId": "demo-22",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 12,
+        "referenceWords": 100,
+        "characterErrors": 36,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.12,
+        "cer": 0.072,
+        "accuracy": 0.89
+      }
+    },
+    {
+      "modelId": "demo-22",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 19,
+        "referenceWords": 100,
+        "characterErrors": 57,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.19,
+        "cer": 0.114,
+        "accuracy": 0.63
+      }
+    },
+    {
+      "modelId": "demo-22",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 26,
+        "referenceWords": 100,
+        "characterErrors": 78,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.26,
+        "cer": 0.156,
+        "accuracy": 0.8
+      }
+    },
+    {
+      "modelId": "demo-22",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 33,
+        "referenceWords": 100,
+        "characterErrors": 99,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.33,
+        "cer": 0.198,
+        "accuracy": 0.54
+      }
+    },
+    {
+      "modelId": "demo-22",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 40,
+        "referenceWords": 100,
+        "characterErrors": 120,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.4,
+        "cer": 0.24,
+        "accuracy": 0.71
+      }
+    },
+    {
+      "modelId": "demo-22",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 47,
+        "referenceWords": 100,
+        "characterErrors": 141,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.47,
+        "cer": 0.282,
+        "accuracy": 0.88
+      }
+    },
+    {
+      "modelId": "demo-23",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 25,
+        "referenceWords": 100,
+        "characterErrors": 75,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.15,
+        "accuracy": 0.62
+      }
+    },
+    {
+      "modelId": "demo-23",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 32,
+        "referenceWords": 100,
+        "characterErrors": 96,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.32,
+        "cer": 0.192,
+        "accuracy": 0.79
+      }
+    },
+    {
+      "modelId": "demo-23",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 39,
+        "referenceWords": 100,
+        "characterErrors": 117,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.39,
+        "cer": 0.234,
+        "accuracy": 0.96
+      }
+    },
+    {
+      "modelId": "demo-23",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 46,
+        "referenceWords": 100,
+        "characterErrors": 138,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.46,
+        "cer": 0.276,
+        "accuracy": 0.7
+      }
+    },
+    {
+      "modelId": "demo-23",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 53,
+        "referenceWords": 100,
+        "characterErrors": 159,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.53,
+        "cer": 0.318,
+        "accuracy": 0.87
+      }
+    },
+    {
+      "modelId": "demo-23",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 13,
+        "referenceWords": 100,
+        "characterErrors": 39,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.13,
+        "cer": 0.078,
+        "accuracy": 0.61
+      }
+    },
+    {
+      "modelId": "demo-24",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 38,
+        "referenceWords": 100,
+        "characterErrors": 114,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.38,
+        "cer": 0.228,
+        "accuracy": 0.78
+      }
+    },
+    {
+      "modelId": "demo-24",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 45,
+        "referenceWords": 100,
+        "characterErrors": 135,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.45,
+        "cer": 0.27,
+        "accuracy": 0.95
+      }
+    },
+    {
+      "modelId": "demo-24",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 52,
+        "referenceWords": 100,
+        "characterErrors": 156,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.52,
+        "cer": 0.312,
+        "accuracy": 0.69
+      }
+    },
+    {
+      "modelId": "demo-24",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 12,
+        "referenceWords": 100,
+        "characterErrors": 36,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.12,
+        "cer": 0.072,
+        "accuracy": 0.86
+      }
+    },
+    {
+      "modelId": "demo-24",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 19,
+        "referenceWords": 100,
+        "characterErrors": 57,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.19,
+        "cer": 0.114,
+        "accuracy": 0.6
+      }
+    },
+    {
+      "modelId": "demo-24",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 26,
+        "referenceWords": 100,
+        "characterErrors": 78,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.26,
+        "cer": 0.156,
+        "accuracy": 0.77
+      }
+    },
+    {
+      "modelId": "demo-25",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 51,
+        "referenceWords": 100,
+        "characterErrors": 153,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.51,
+        "cer": 0.306,
+        "accuracy": 0.94
+      }
+    },
+    {
+      "modelId": "demo-25",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 11,
+        "referenceWords": 100,
+        "characterErrors": 33,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.11,
+        "cer": 0.066,
+        "accuracy": 0.68
+      }
+    },
+    {
+      "modelId": "demo-25",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 18,
+        "referenceWords": 100,
+        "characterErrors": 54,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.18,
+        "cer": 0.108,
+        "accuracy": 0.85
+      }
+    },
+    {
+      "modelId": "demo-25",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 25,
+        "referenceWords": 100,
+        "characterErrors": 75,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.15,
+        "accuracy": 0.59
+      }
+    },
+    {
+      "modelId": "demo-25",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 32,
+        "referenceWords": 100,
+        "characterErrors": 96,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.32,
+        "cer": 0.192,
+        "accuracy": 0.76
+      }
+    },
+    {
+      "modelId": "demo-25",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 39,
+        "referenceWords": 100,
+        "characterErrors": 117,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.39,
+        "cer": 0.234,
+        "accuracy": 0.93
+      }
+    },
+    {
+      "modelId": "demo-26",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 17,
+        "referenceWords": 100,
+        "characterErrors": 51,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.17,
+        "cer": 0.102,
+        "accuracy": 0.67
+      }
+    },
+    {
+      "modelId": "demo-26",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 24,
+        "referenceWords": 100,
+        "characterErrors": 72,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.24,
+        "cer": 0.144,
+        "accuracy": 0.84
+      }
+    },
+    {
+      "modelId": "demo-26",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 31,
+        "referenceWords": 100,
+        "characterErrors": 93,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.31,
+        "cer": 0.186,
+        "accuracy": 0.58
+      }
+    },
+    {
+      "modelId": "demo-26",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 38,
+        "referenceWords": 100,
+        "characterErrors": 114,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.38,
+        "cer": 0.228,
+        "accuracy": 0.75
+      }
+    },
+    {
+      "modelId": "demo-26",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 45,
+        "referenceWords": 100,
+        "characterErrors": 135,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.45,
+        "cer": 0.27,
+        "accuracy": 0.92
+      }
+    },
+    {
+      "modelId": "demo-26",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 52,
+        "referenceWords": 100,
+        "characterErrors": 156,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.52,
+        "cer": 0.312,
+        "accuracy": 0.66
+      }
+    },
+    {
+      "modelId": "demo-27",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 30,
+        "referenceWords": 100,
+        "characterErrors": 90,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.3,
+        "cer": 0.18,
+        "accuracy": 0.83
+      }
+    },
+    {
+      "modelId": "demo-27",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 37,
+        "referenceWords": 100,
+        "characterErrors": 111,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.37,
+        "cer": 0.222,
+        "accuracy": 0.57
+      }
+    },
+    {
+      "modelId": "demo-27",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 44,
+        "referenceWords": 100,
+        "characterErrors": 132,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.44,
+        "cer": 0.264,
+        "accuracy": 0.74
+      }
+    },
+    {
+      "modelId": "demo-27",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 51,
+        "referenceWords": 100,
+        "characterErrors": 153,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.51,
+        "cer": 0.306,
+        "accuracy": 0.91
+      }
+    },
+    {
+      "modelId": "demo-27",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 11,
+        "referenceWords": 100,
+        "characterErrors": 33,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.11,
+        "cer": 0.066,
+        "accuracy": 0.65
+      }
+    },
+    {
+      "modelId": "demo-27",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 18,
+        "referenceWords": 100,
+        "characterErrors": 54,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.18,
+        "cer": 0.108,
+        "accuracy": 0.82
+      }
+    },
+    {
+      "modelId": "demo-28",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 43,
+        "referenceWords": 100,
+        "characterErrors": 129,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.43,
+        "cer": 0.258,
+        "accuracy": 0.56
+      }
+    },
+    {
+      "modelId": "demo-28",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 50,
+        "referenceWords": 100,
+        "characterErrors": 150,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.5,
+        "cer": 0.3,
+        "accuracy": 0.73
+      }
+    },
+    {
+      "modelId": "demo-28",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 10,
+        "referenceWords": 100,
+        "characterErrors": 30,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.1,
+        "cer": 0.06,
+        "accuracy": 0.9
+      }
+    },
+    {
+      "modelId": "demo-28",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 17,
+        "referenceWords": 100,
+        "characterErrors": 51,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.17,
+        "cer": 0.102,
+        "accuracy": 0.64
+      }
+    },
+    {
+      "modelId": "demo-28",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 24,
+        "referenceWords": 100,
+        "characterErrors": 72,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.24,
+        "cer": 0.144,
+        "accuracy": 0.81
+      }
+    },
+    {
+      "modelId": "demo-28",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 31,
+        "referenceWords": 100,
+        "characterErrors": 93,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.31,
+        "cer": 0.186,
+        "accuracy": 0.55
+      }
+    },
+    {
+      "modelId": "demo-29",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 9,
+        "referenceWords": 100,
+        "characterErrors": 27,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.09,
+        "cer": 0.054,
+        "accuracy": 0.72
+      }
+    },
+    {
+      "modelId": "demo-29",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 16,
+        "referenceWords": 100,
+        "characterErrors": 48,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.16,
+        "cer": 0.096,
+        "accuracy": 0.89
+      }
+    },
+    {
+      "modelId": "demo-29",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 23,
+        "referenceWords": 100,
+        "characterErrors": 69,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.23,
+        "cer": 0.138,
+        "accuracy": 0.63
+      }
+    },
+    {
+      "modelId": "demo-29",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 30,
+        "referenceWords": 100,
+        "characterErrors": 90,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.3,
+        "cer": 0.18,
+        "accuracy": 0.8
+      }
+    },
+    {
+      "modelId": "demo-29",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 37,
+        "referenceWords": 100,
+        "characterErrors": 111,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.37,
+        "cer": 0.222,
+        "accuracy": 0.54
+      }
+    },
+    {
+      "modelId": "demo-29",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 44,
+        "referenceWords": 100,
+        "characterErrors": 132,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.44,
+        "cer": 0.264,
+        "accuracy": 0.71
+      }
+    },
+    {
+      "modelId": "demo-30",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 22,
+        "referenceWords": 100,
+        "characterErrors": 66,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.22,
+        "cer": 0.132,
+        "accuracy": 0.88
+      }
+    },
+    {
+      "modelId": "demo-30",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 29,
+        "referenceWords": 100,
+        "characterErrors": 87,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.29,
+        "cer": 0.174,
+        "accuracy": 0.62
+      }
+    },
+    {
+      "modelId": "demo-30",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 36,
+        "referenceWords": 100,
+        "characterErrors": 108,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.36,
+        "cer": 0.216,
+        "accuracy": 0.79
+      }
+    },
+    {
+      "modelId": "demo-30",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 43,
+        "referenceWords": 100,
+        "characterErrors": 129,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.43,
+        "cer": 0.258,
+        "accuracy": 0.96
+      }
+    },
+    {
+      "modelId": "demo-30",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 50,
+        "referenceWords": 100,
+        "characterErrors": 150,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.5,
+        "cer": 0.3,
+        "accuracy": 0.7
+      }
+    },
+    {
+      "modelId": "demo-30",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 10,
+        "referenceWords": 100,
+        "characterErrors": 30,
+        "referenceCharacters": 500
+      },
+      "metrics": {
+        "wer": 0.1,
+        "cer": 0.06,
+        "accuracy": 0.87
+      }
     }
   ]
 }

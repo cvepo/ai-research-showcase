@@ -10,6 +10,8 @@ import {
   LabelList,
 } from "recharts";
 import { ArrowDown } from "lucide-react";
+import { useRef } from "react";
+import { ViewportTooltip } from "@/components/benchmark/viewport-tooltip";
 import {
   eligibleSamples,
   leaderboard,
@@ -31,6 +33,7 @@ export function ChartPanel({
   filters: Filters;
   chart: string;
 }) {
+  const chartViewport = useRef<HTMLDivElement>(null);
   const metric: Metric = chart === "cer" ? "cer" : "wer";
   const rows = leaderboard(data, filters, metric);
   const measuredRows = rows.filter((row) => row.value !== null);
@@ -105,106 +108,125 @@ export function ChartPanel({
             </div>
           )}
           <div
-            className="chart-canvas"
-            role="img"
-            aria-label={`${title}. ${measuredRows.map((row) => `${row.name}: ${percentage(row.value)}`).join("; ")}. ${data.metadata.isDemo ? "Illustrative values only." : "Evaluation export."}`}
+            className="error-chart-scroll"
+            ref={chartViewport}
+            tabIndex={0}
+            role="region"
+            aria-label="Error-rate chart; scroll vertically to compare every model"
           >
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart
-                data={grouped ? groupRows : measuredRows}
-                layout="vertical"
-                margin={{ top: 22, right: 56, left: 0, bottom: 8 }}
-                barCategoryGap={grouped ? "30%" : "42%"}
-              >
-                <CartesianGrid horizontal={false} stroke="var(--border)" strokeDasharray="2 5" />
-                <XAxis
-                  type="number"
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{
-                    fill: "var(--muted-foreground)",
-                    fontSize: 10,
-                    fontFamily: "var(--font-mono)",
-                  }}
-                  tickFormatter={(value: number) => `${Math.round(value * 100)}%`}
-                  domain={[0, "auto"]}
-                />
-                <YAxis
-                  dataKey="name"
-                  type="category"
-                  axisLine={false}
-                  tickLine={false}
-                  width={118}
-                  tick={{ fill: "var(--foreground)", fontSize: 11 }}
-                />
-                <Tooltip
-                  cursor={{ fill: "var(--card)" }}
-                  content={({ active, payload, label: tooltipLabel }) => {
-                    if (!active || !payload?.length) return null;
-                    const row = measuredRows.find((item) => item.name === tooltipLabel);
-                    return (
-                      <div className="chart-tooltip">
-                        <strong>{String(tooltipLabel)}</strong>
-                        <p>
-                          {row?.provider ?? "Provider unspecified"} ·{" "}
-                          {row?.version ?? "Version unspecified"}
-                        </p>
-                        {payload.map((item, i) => (
-                          <p key={i}>
-                            {grouped ? label(String(item.dataKey)) : metric.toUpperCase()}:{" "}
-                            {percentage(typeof item.value === "number" ? item.value : null)}
+            <div
+              className="chart-canvas"
+              style={{
+                height: Math.max(
+                  340,
+                  rows.length * (grouped ? Math.max(54, groupKeys.length * 24) : 42),
+                ),
+              }}
+              role="img"
+              aria-label={`${title}. ${measuredRows.map((row) => `${row.name}: ${percentage(row.value)}`).join("; ")}. ${data.metadata.isDemo ? "Illustrative values only." : "Evaluation export."}`}
+            >
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart
+                  data={grouped ? groupRows : measuredRows}
+                  layout="vertical"
+                  margin={{ top: 22, right: 56, left: 0, bottom: 8 }}
+                  barCategoryGap={grouped ? "30%" : "42%"}
+                >
+                  <CartesianGrid horizontal={false} stroke="var(--border)" strokeDasharray="2 5" />
+                  <XAxis
+                    type="number"
+                    axisLine={false}
+                    tickLine={false}
+                    tick={{
+                      fill: "var(--muted-foreground)",
+                      fontSize: 10,
+                      fontFamily: "var(--font-mono)",
+                    }}
+                    tickFormatter={(value: number) => `${Math.round(value * 100)}%`}
+                    domain={[0, "auto"]}
+                  />
+                  <YAxis
+                    dataKey="name"
+                    type="category"
+                    axisLine={false}
+                    tickLine={false}
+                    width={118}
+                    interval={0}
+                    tick={{ fill: "var(--foreground)", fontSize: 11 }}
+                  />
+                  <Tooltip
+                    cursor={{ fill: "var(--card)" }}
+                    content={({ active, payload, label: tooltipLabel, coordinate }) => {
+                      if (!active || !payload?.length) return null;
+                      const row = measuredRows.find((item) => item.name === tooltipLabel);
+                      return (
+                        <ViewportTooltip
+                          key={`${tooltipLabel}:${coordinate?.x}:${coordinate?.y}`}
+                          viewport={chartViewport}
+                          coordinate={coordinate}
+                        >
+                          <strong>{String(tooltipLabel)}</strong>
+                          <p>
+                            {row?.provider ?? "Provider unspecified"} ·{" "}
+                            {row?.version ?? "Version unspecified"}
                           </p>
-                        ))}
-                        {row && (
-                          <>
-                            <p>
-                              {row.measured} scored / {row.eligible} eligible · {row.basis}{" "}
-                              aggregation
+                          {payload.map((item, i) => (
+                            <p key={i}>
+                              {grouped ? label(String(item.dataKey)) : metric.toUpperCase()}:{" "}
+                              {percentage(typeof item.value === "number" ? item.value : null)}
                             </p>
-                            <p>
-                              {row.failed} failed · {row.skipped} skipped · {row.missing} missing
-                            </p>
-                          </>
-                        )}
-                        {data.metadata.isDemo && <p>Illustrative demo — not measured results</p>}
-                      </div>
-                    );
-                  }}
-                />
-                {grouped ? (
-                  groupKeys.map((key, i) => (
+                          ))}
+                          {row && (
+                            <>
+                              <p>
+                                {row.measured} scored / {row.eligible} eligible · {row.basis}{" "}
+                                aggregation
+                              </p>
+                              <p>
+                                {row.failed} failed · {row.skipped} skipped · {row.missing} missing
+                              </p>
+                            </>
+                          )}
+                          {data.metadata.isDemo && <p>Illustrative demo — not measured results</p>}
+                        </ViewportTooltip>
+                      );
+                    }}
+                  />
+                  {grouped ? (
+                    groupKeys.map((key, i) => (
+                      <Bar
+                        key={key}
+                        dataKey={key}
+                        fill={modelColor(i)}
+                        maxBarSize={20}
+                        radius={[0, 2, 2, 0]}
+                        isAnimationActive={false}
+                      />
+                    ))
+                  ) : (
                     <Bar
-                      key={key}
-                      dataKey={key}
-                      fill={modelColor(i)}
-                      maxBarSize={20}
-                      radius={[0, 2, 2, 0]}
-                      isAnimationActive={false}
-                    />
-                  ))
-                ) : (
-                  <Bar
-                    dataKey="value"
-                    maxBarSize={38}
-                    radius={[0, 3, 3, 0]}
-                    isAnimationActive={false}
-                  >
-                    {measuredRows.map((row) => (
-                      <Cell key={row.id} fill={row.color} />
-                    ))}
-                    <LabelList
                       dataKey="value"
-                      position="right"
-                      formatter={(value: unknown) =>
-                        typeof value === "number" ? percentage(value) : ""
-                      }
-                      fill="var(--foreground)"
-                      fontSize={11}
-                    />
-                  </Bar>
-                )}
-              </BarChart>
-            </ResponsiveContainer>
+                      maxBarSize={38}
+                      radius={[0, 3, 3, 0]}
+                      isAnimationActive={false}
+                    >
+                      {measuredRows.map((row) => (
+                        <Cell key={row.id} fill={row.color} />
+                      ))}
+                      <LabelList
+                        dataKey="value"
+                        position="right"
+                        formatter={(value: unknown) =>
+                          typeof value === "number" ? percentage(value) : ""
+                        }
+                        fill="var(--foreground)"
+                        fontSize={11}
+                      />
+                    </Bar>
+                  )}
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
           </div>
         </>
       )}
@@ -226,7 +248,12 @@ export function ChartPanel({
       </p>
       <details className="mt-3 text-xs text-muted-foreground">
         <summary className="cursor-pointer">Coverage & values</summary>
-        <div className="mt-3 overflow-x-auto">
+        <div
+          className="mt-3 overflow-x-auto"
+          tabIndex={0}
+          role="region"
+          aria-label="Coverage and values table; scroll horizontally for more columns"
+        >
           <table className="research-table">
             <thead>
               <tr>
