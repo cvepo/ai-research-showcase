@@ -25,6 +25,11 @@ export function GraderSection() {
         <h2 id="grader-title">{grader.title}</h2>
       </div>
       <p>{grader.intro}</p>
+      <div className="grader-primary-note">
+        <h3>{grader.adjudicated.title}</h3>
+        <p>{grader.adjudicated.description}</p>
+        <p className="small-note">{grader.adjudicated.distinction}</p>
+      </div>
       <div className="grader-cards">
         <article className="grader-card" aria-labelledby="strict-title">
           <div className="grader-card-heading">
@@ -32,7 +37,6 @@ export function GraderSection() {
             <span className="grader-method">Code · deterministic</span>
           </div>
           <p>{grader.strict.description}</p>
-          <p className="grader-primary">Primary metric.</p>
         </article>
         <article className="grader-card" aria-labelledby="lenient-title">
           <div className="grader-card-heading">
@@ -44,13 +48,13 @@ export function GraderSection() {
         <div>
           <UnderConstruction
             title={grader.semantic.title}
-            description={grader.semantic.progress}
+            description={grader.semantic.description}
             items={[...grader.semantic.steps]}
           >
             <p>
               <span className="grader-method">LLM judge</span>
             </p>
-            <p>{grader.semantic.description}</p>
+            <p>{grader.semantic.progress}</p>
             <p>
               <PlaceholderChip {...grader.semantic.placeholder} />
             </p>

@@ -3,17 +3,6 @@ export const pipeline = {
   intro: "We used AI to search broadly, then humans to check what we found.",
   figureCaption:
     "Stage 1 finds where models break at scale. Stage 2 checks those failures on real human speech.",
-  models: [
-    "gpt-transcribe",
-    "gpt-4o-transcribe",
-    "gemini-3.5-transcribe",
-    "assemblyai-stt-3.7",
-    "mai-transcribe-2",
-    "voxtral-mini-transcribe-3",
-    "grok-stt",
-    "ElevenLabs scribe_v3",
-    "Deepgram nova-3",
-  ],
   screeningFinding:
     'Screening did two things: it showed which patterns separate models, and it exposed a gap in our first grader, which marked a correct translation ("month") the same as a phonetic mistake ("mess").',
   finalStage: {
@@ -45,22 +34,17 @@ export const pipeline = {
     "Every case gets two recordings of the same script: one TTS, one human. If a model only fails on the TTS version, the problem may be the synthetic voice, not the model. Pairing the two keeps us from blaming models for TTS artifacts.",
 } as const;
 
-export const pipelinePlaceholders = {
-  modelCount: { label: "N models", todo: "N speech-to-text models" },
-  evaluationCount: {
-    label: "Evaluation total",
-    todo: '1,250 — confirm unit, e.g. "1,250 model × clip evaluations"',
-  },
-  additionalModels: {
-    label: "Additional models pending",
-    todo: "List remaining models from dashboard so the total matches N (e.g. Omnilingual CTC 300M, Wispr Flow, open-weight models)",
-  },
-} as const;
-
 export const grader = {
   title: "How we grade",
   intro:
-    "Code checks wherever an answer can be checked exactly. A model judge only where meaning needs judgment.",
+    "Code checks accepted spellings first. Round 1 adds a formatting-only adjudication pass. A separate semantic judge is still under construction.",
+  adjudicated: {
+    title: "Round 1 primary metric: adjudicated pass rate",
+    description:
+      "A clip passes when every switched word or phrase is recovered. Code checks first; outputs that fail lenient matching go to an LLM adjudicator that only rescues formatting differences: spacing, script variants, or attached affixes. Translations still fail.",
+    distinction:
+      "The formatting adjudicator is not the semantic judge below. Agreement with human hand labels is still pending.",
+  },
   strict: {
     title: "Strict recovery",
     description:
@@ -74,7 +58,7 @@ export const grader = {
   semantic: {
     title: "Semantic recovery",
     description:
-      'Did the model keep the meaning, even by translating? mes → "month" passes here and fails strict. The judge runs on every output, passes and fails alike, and we report how often it agrees with our own hand labels.',
+      'Did the model keep the meaning, even by translating? mes → "month" would pass here and fails strict, lenient, and adjudicated recovery. The semantic judge will run on every output, passes and fails alike, and we will report how often it agrees with our own hand labels.',
     progress: "Judge prompt and agreement check in progress.",
     steps: [
       { label: "Finalize the judge prompt", done: false },

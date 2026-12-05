@@ -268,10 +268,13 @@
   max-width: 72ch;
 }
 
-.grader-primary {
-  color: var(--primary);
-  font-size: 0.8rem;
-  font-weight: 500;
+.grader-primary-note {
+  margin-top: 2rem;
+  max-width: 72ch;
+}
+
+.grader-primary-note h3 {
+  font-size: 1.05rem;
 }
 
 .grade-result {

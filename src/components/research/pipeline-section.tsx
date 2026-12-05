@@ -1,10 +1,9 @@
-import { pipeline, pipelinePlaceholders } from "@/content/pipeline-grader";
-import {
-  PlaceholderChip,
-  StatusBadge,
-  UnderConstruction,
-} from "@/components/research/research-primitives";
+import { pipeline } from "@/content/pipeline-grader";
+import summary from "@/data/pipeline-summary.json";
+import { StatusBadge, UnderConstruction } from "@/components/research/research-primitives";
 import "./pipeline-grader.css";
+
+const count = (value: number) => value.toLocaleString("en-US");
 
 function PipelineFigure() {
   return (
@@ -38,7 +37,7 @@ function PipelineFigure() {
               <span className="pipeline-step-number" aria-hidden="true">
                 03
               </span>
-              <PlaceholderChip {...pipelinePlaceholders.modelCount} />
+              {summary.models} STT models
             </li>
             <li>
               <span className="pipeline-step-number" aria-hidden="true">
@@ -48,7 +47,8 @@ function PipelineFigure() {
             </li>
           </ol>
           <p className="pipeline-stage-note">
-            <PlaceholderChip {...pipelinePlaceholders.evaluationCount} />
+            {count(summary.scripts)} scripts · {count(summary.gradedTranscripts)} graded transcripts
+            across all runs
           </p>
         </div>
         <div className="pipeline-selection">
@@ -100,11 +100,20 @@ export function PipelineSection() {
       <div className="pg-subsection">
         <h3>Stage 1: Screening</h3>
         <p>
-          We wrote code-switched scripts with an LLM across all five patterns and languages,
-          generated audio with ElevenLabs text-to-speech, and ran every clip through{" "}
-          <PlaceholderChip {...pipelinePlaceholders.modelCount} />:{" "}
-          <PlaceholderChip {...pipelinePlaceholders.evaluationCount} /> in total. Each output was
-          graded automatically on whether the switched word came back correctly.
+          We wrote {count(summary.scripts)} code-switched scripts with an LLM across all five
+          patterns and languages, generated audio with ElevenLabs text-to-speech, and evaluated{" "}
+          {summary.models} speech-to-text models. Across all runs, including language hints and a
+          second TTS voice, we graded {count(summary.gradedTranscripts)} transcripts on whether the
+          switched word came back correctly.
+        </p>
+        <p className="small-note">
+          The main condition uses ElevenLabs TTS without a language hint:{" "}
+          {summary.fullCoverageModels} models cover all {count(summary.scripts)} clips (
+          {count(summary.mainConditionTranscripts)} transcripts). Partial coverage:{" "}
+          {summary.partialCoverage
+            .map((model) => `${model.model}, ${count(model.clips)} clips`)
+            .join("; ")}
+          .
         </p>
         <p>{pipeline.screeningFinding}</p>
         <h4>Models evaluated in Round 1</h4>
@@ -113,7 +122,7 @@ export function PipelineSection() {
             <dt>Via API</dt>
             <dd>
               <ul className="pipeline-model-list" role="list">
-                {pipeline.models.map((model) => (
+                {summary.apiModels.map((model) => (
                   <li key={model}>{model}</li>
                 ))}
               </ul>
@@ -122,7 +131,11 @@ export function PipelineSection() {
           <div className="pipeline-model-group">
             <dt>Additional models</dt>
             <dd>
-              <PlaceholderChip {...pipelinePlaceholders.additionalModels} />
+              <ul className="pipeline-model-list" role="list">
+                {summary.additionalModels.map((model) => (
+                  <li key={model}>{model}</li>
+                ))}
+              </ul>
             </dd>
           </div>
         </dl>
