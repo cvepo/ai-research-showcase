@@ -1,20 +1,21 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
-import { Download, SlidersHorizontal } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChevronDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DemoNotice } from "@/components/benchmark/demo-notice";
 import { ChartPanel } from "@/components/benchmark/chart-panel";
+import { AccuracyChart } from "@/components/benchmark/accuracy-chart";
 import { ModelSidebar } from "@/components/benchmark/model-sidebar";
 import { SampleExplorer } from "@/components/benchmark/sample-explorer";
 import {
   benchmark,
-  defaultFilters,
   eligibleSamples,
   filteredEvaluations,
   selectedModels,
   type Filters,
 } from "@/lib/benchmark-data";
 import { site } from "@/content/research";
+import { inputIdeas } from "@/content/input-ideas";
+import "@/components/benchmark/benchmarks.css";
 
 type Search = {
   chart?: string;
@@ -24,8 +25,11 @@ type Search = {
   access?: string;
   models?: string;
   sample?: string;
+  idea?: string;
+  sort?: string;
 };
 const charts = [
+  { id: "accuracy", label: "Accuracy" },
   { id: "wer", label: "Word error rate" },
   { id: "cer", label: "Character error rate" },
   { id: "languages", label: "Language pairs" },
@@ -35,11 +39,29 @@ const charts = [
 export const Route = createFileRoute("/benchmarks")({
   validateSearch: (input: Record<string, unknown>): Search => {
     const result: Search = {};
-    for (const key of ["chart", "pair", "type", "source", "access", "models", "sample"] as const) {
+    for (const key of [
+      "chart",
+      "pair",
+      "type",
+      "source",
+      "access",
+      "models",
+      "sample",
+      "idea",
+      "sort",
+    ] as const) {
       const value = input[key];
       if (typeof value === "string") result[key] = value;
     }
-    if (result.chart && !charts.some((chart) => chart.id === result.chart)) result.chart = "wer";
+    if (result.chart && !charts.some((chart) => chart.id === result.chart))
+      result.chart = "accuracy";
+    if (
+      result.sort &&
+      !["accuracy", "name", "access", ...inputIdeas.map((idea) => `idea:${idea.id}`)].includes(
+        result.sort,
+      )
+    )
+      result.sort = "accuracy";
     return result;
   },
   head: () => ({
@@ -65,7 +87,6 @@ export const Route = createFileRoute("/benchmarks")({
 function Benchmarks() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const [mobileOpen, setMobileOpen] = useState(false);
   const data = benchmark.data;
   if (!data)
     return (
@@ -80,8 +101,9 @@ function Benchmarks() {
     source: search.source ?? "all",
     access: search.access ?? "all",
     models: search.models ?? "all",
+    idea: search.idea ?? "all",
   };
-  const chart = search.chart ?? "wer";
+  const chart = search.chart ?? "accuracy";
   const update = (patch: Partial<Search>) => {
     void navigate({
       search: (previous) => ({ ...previous, ...patch }),
@@ -106,25 +128,30 @@ function Benchmarks() {
     URL.revokeObjectURL(url);
   };
   return (
-    <main className="dashboard">
-      <div className="dashboard-heading">
-        <div>
-          <h1>Benchmark explorer</h1>
-          <p>Speech recognition at the language boundary.</p>
-        </div>
+    <main className="benchmarks-report">
+      <header className="benchmarks-intro">
+        <Link to="/" className="report-return">
+          Back to the report
+        </Link>
+        <h1>Results explorer</h1>
+        <p className="benchmarks-deck">
+          Compare recognition errors across models, language pairs and switch patterns, then inspect
+          the corresponding transcripts. These figures accompany the research report.
+        </p>
         {data.metadata.isDemo && <DemoNotice />}
-        <Button
-          variant="outline"
-          size="icon"
-          className="mobile-filter-toggle"
-          aria-label="Toggle model filters"
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen(!mobileOpen)}
-        >
-          <SlidersHorizontal />
-        </Button>
-      </div>
-      <div className="metric-tabs" role="tablist" aria-label="Benchmark visualizations">
+      </header>
+      <details className="comparison-settings">
+        <summary>
+          <span>Comparison settings</span>
+          <span className="comparison-count">
+            {selectedModels(data, filters).length} models · {eligibleSamples(data, filters).length}{" "}
+            eligible examples
+          </span>
+          <ChevronDown size={15} aria-hidden="true" />
+        </summary>
+        <ModelSidebar data={data} filters={filters} onChange={(patch) => update(patch)} />
+      </details>
+      <nav className="metric-tabs" aria-label="Benchmark visualizations">
         {charts
           .filter(
             (item) =>
@@ -138,16 +165,15 @@ function Benchmarks() {
             <Button
               variant="ghost"
               key={item.id}
-              role="tab"
-              aria-selected={chart === item.id}
+              aria-pressed={chart === item.id}
               className="metric-tab"
               onClick={() => update({ chart: item.id })}
             >
               {item.label}
             </Button>
           ))}
-      </div>
-      <div className="explorer-body">
+      </nav>
+      <div className="benchmark-figure" aria-live="polite">
         {chart === "samples" ? (
           <SampleExplorer
             data={data}
@@ -155,16 +181,33 @@ function Benchmarks() {
             sampleId={search.sample ?? ""}
             onSampleChange={(sample) => update({ sample })}
           />
+        ) : chart === "accuracy" ? (
+          <AccuracyChart
+            data={data}
+            filters={filters}
+            sort={search.sort ?? "accuracy"}
+            onSortChange={(sort) => update({ sort })}
+          />
         ) : (
           <ChartPanel data={data} filters={filters} chart={chart} />
         )}
-        <ModelSidebar
-          data={data}
-          filters={filters}
-          mobileOpen={mobileOpen}
-          onChange={(patch) => update(patch)}
-        />
       </div>
+      <section className="reading-notes" aria-labelledby="reading-notes-title">
+        <h2 id="reading-notes-title">Reading these comparisons</h2>
+        <div>
+          <p>
+            <strong>Metrics.</strong> The accuracy scoring definition is shown with its figure. WER
+            counts word errors; CER counts character errors. Lower values indicate fewer errors
+            under the scorer’s definitions. Language-pair and switch-pattern views compare WER
+            within each group.
+          </p>
+          <p>
+            <strong>Coverage.</strong> Filters apply to figures, transcripts and downloads. Models
+            may have different scored coverage; failed, skipped and missing evaluations are shown
+            separately, never scored as zero. Open “Coverage &amp; values” for exact counts.
+          </p>
+        </div>
+      </section>
       <footer className="dashboard-footer">
         <span>
           {data.metadata.datasetVersion} · {data.metadata.runId ?? "Run unspecified"} ·{" "}

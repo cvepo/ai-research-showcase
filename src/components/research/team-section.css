@@ -1,0 +1,38 @@
+.team-section > .team-members {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 40px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  font: 14px/1.7 var(--font-sans);
+}
+
+.team-members > li {
+  padding: 16px 0 0;
+  margin: 0;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.team-members h3 {
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0;
+}
+
+.team-members p,
+.team-section > .team-pending {
+  color: var(--muted-foreground);
+  font: 13px/1.8 var(--font-sans);
+}
+
+.team-members p {
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .team-section > .team-members {
+    grid-template-columns: 1fr;
+  }
+}

@@ -7,10 +7,10 @@ export function Waveform() {
         return (
           <line
             key={i}
-            x1={i * 4.6}
-            x2={i * 4.6}
-            y1={(55 - height) / 2}
-            y2={(55 + height) / 2}
+            x1={(i * 4.6).toFixed(3)}
+            x2={(i * 4.6).toFixed(3)}
+            y1={((55 - height) / 2).toFixed(3)}
+            y2={((55 + height) / 2).toFixed(3)}
             stroke="currentColor"
             strokeWidth="1.5"
           />
