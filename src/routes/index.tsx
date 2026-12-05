@@ -8,6 +8,8 @@ import {
 } from "@/components/research/research-primitives";
 import { site, copy, patterns } from "@/content/research";
 import { teamMembers } from "@/content/team";
+import { PipelineSection } from "@/components/research/pipeline-section";
+import { GraderSection } from "@/components/research/grader-section";
 
 const title = "The one word that matters — CodeSwitch Bench";
 export const Route = createFileRoute("/")({
@@ -147,18 +149,8 @@ export function Showcase() {
           </div>
         </div>
       </section>
-      {/* Companion sections are integrated here when their PRs land. */}
-      <section className="showcase-section" id="pipeline">
-        <h2>Two AI-assisted stages</h2>
-        <UnderConstruction
-          title="Pipeline and grader"
-          description="The completed screening pipeline and deterministic grader are being added to this page."
-        />
-      </section>
-      <section className="showcase-section" id="grader">
-        <h2>How we grade</h2>
-        <p className="small-note">Section update in progress.</p>
-      </section>
+      <PipelineSection />
+      <GraderSection />
       <section className="showcase-section" id="round1">
         <span id="results" className="anchor-alias" aria-hidden="true" />
         <span id="findings" className="anchor-alias" aria-hidden="true" />

@@ -4,7 +4,7 @@ export const pipeline = {
   figureCaption:
     "Stage 1 finds where models break at scale. Stage 2 checks those failures on real human speech.",
   screeningFinding:
-    'Screening did two things: it showed which patterns separate models, and it exposed a gap in our first grader, which marked a correct translation ("month") the same as a phonetic mistake ("mess").',
+    "Screening showed which patterns separate models. Both a translation and a phonetic substitution fail target recovery; the failure labels distinguish how each output changed the switched word.",
   finalStage: {
     title: "50 curated cases, each in TTS and human audio",
     description: "Selecting the final cases from Round 1 and recording human versions.",
