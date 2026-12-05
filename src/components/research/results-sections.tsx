@@ -35,6 +35,8 @@ export function RoundOneSection() {
       id="round1"
       aria-labelledby="round1-title"
     >
+      <span id="results" className="anchor-alias" aria-hidden="true" />
+      <span id="findings" className="anchor-alias" aria-hidden="true" />
       <p className="section-index">06 / Round 1</p>
       <h2 id="round1-title">Round 1: what screening found</h2>
       <p className="results-screening-note">

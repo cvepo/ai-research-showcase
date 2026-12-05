@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import {
   PlaceholderChip,
-  UnderConstruction,
   FigureSlot,
   TranscriptDiff,
 } from "@/components/research/research-primitives";
@@ -11,6 +10,7 @@ import { teamMembers } from "@/content/team";
 import { PipelineSection } from "@/components/research/pipeline-section";
 import { GraderSection } from "@/components/research/grader-section";
 import { roundOneData, percent } from "@/lib/round-one-data";
+import { ResultsSections } from "@/components/research/results-sections";
 
 const count = (value: number) => value.toLocaleString("en-US");
 
@@ -76,7 +76,7 @@ export function Showcase() {
             <dl className="problem-stats">
               <div>
                 <dt>{count(roundOneData.overview.scripts)}</dt>
-                <dd>scripted clips, across five languages and five patterns</dd>
+                <dd>scripts, across five languages and five patterns</dd>
               </div>
               <div>
                 <dt>{roundOneData.overview.models}</dt>
@@ -173,32 +173,7 @@ export function Showcase() {
       </section>
       <PipelineSection />
       <GraderSection />
-      <section className="showcase-section" id="round1">
-        <span id="results" className="anchor-alias" aria-hidden="true" />
-        <span id="findings" className="anchor-alias" aria-hidden="true" />
-        <h2>Screening results</h2>
-        <UnderConstruction
-          title="Results and case study"
-          description="The completed narrative is being added. Charts will follow when the team supplies verified data."
-        />
-      </section>
-      <section className="showcase-section" id="case-study">
-        <h2>One word, many models</h2>
-        <p className="small-note">The supplied case-study results are being integrated.</p>
-      </section>
-      <section className="showcase-section" id="final">
-        <h2>Final benchmark</h2>
-        <UnderConstruction
-          title="TTS and human audio"
-          description="Human recordings and the final case selection are in progress."
-        />
-      </section>
-      <section className="showcase-section" id="reproduce">
-        <h2>Run it yourself</h2>
-        <p className="small-note">
-          Reproduction instructions are being added. <a href={site.repo}>Evaluation repository ↗</a>
-        </p>
-      </section>
+      <ResultsSections />
       <section className="showcase-section team-section" id="team" aria-labelledby="team-title">
         <p className="section-index">11 / The team</p>
         <h2 id="team-title">Team #42</h2>

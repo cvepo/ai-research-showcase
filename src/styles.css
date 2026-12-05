@@ -264,7 +264,7 @@ figcaption {
 .anchor-alias {
   display: block;
   height: 0;
-  scroll-margin-top: 110px;
+  scroll-margin-top: 12px;
 }
 .section-note {
   color: var(--muted-foreground);
