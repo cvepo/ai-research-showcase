@@ -138,29 +138,41 @@ function RateBars({
           role="region"
           aria-label="Exact pass rates"
         >
-          <table className="results-data-table">
-            <thead>
-              <tr>
-                <th scope="col">{models ? "Model" : "Group"}</th>
-                <th scope="col">Rate</th>
-                {hasIntervals && <th scope="col">95% CI</th>}
-                <th scope="col">{countLabel}</th>
+          <table role="table" className="results-data-table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">
+                  {models ? "Model" : "Group"}
+                </th>
+                <th role="columnheader" scope="col">
+                  Rate
+                </th>
+                {hasIntervals && (
+                  <th role="columnheader" scope="col">
+                    95% CI
+                  </th>
+                )}
+                <th role="columnheader" scope="col">
+                  {countLabel}
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {rows.map((row) => (
-                <tr key={row.label}>
-                  <th scope="row">
+                <tr role="row" key={row.label}>
+                  <th role="rowheader" scope="row">
                     {row.label}
                     {row.partial ? " †" : ""}
                   </th>
-                  <td data-label="Rate">{percent(row.value)}</td>
+                  <td role="cell" data-label="Rate">
+                    {percent(row.value)}
+                  </td>
                   {hasIntervals && (
-                    <td data-label="95% CI">
+                    <td role="cell" data-label="95% CI">
                       {row.ci ? `${percent(row.ci[0])}–${percent(row.ci[1])}` : "Not supplied"}
                     </td>
                   )}
-                  <td data-label={countLabel}>
+                  <td role="cell" data-label={countLabel}>
                     {row.count !== undefined && `${row.count.toLocaleString("en-US")} / `}
                     {row.n.toLocaleString("en-US")}
                   </td>
@@ -364,28 +376,48 @@ function PairedRates({
           role="region"
           aria-label="Paired pass rates"
         >
-          <table className="results-data-table">
-            <thead>
-              <tr>
-                <th scope="col">Model</th>
-                <th scope="col">n</th>
-                <th scope="col">{before}</th>
-                <th scope="col">{after}</th>
-                <th scope="col">Change</th>
-                <th scope="col">95% CI for change</th>
+          <table role="table" className="results-data-table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">
+                  Model
+                </th>
+                <th role="columnheader" scope="col">
+                  n
+                </th>
+                <th role="columnheader" scope="col">
+                  {before}
+                </th>
+                <th role="columnheader" scope="col">
+                  {after}
+                </th>
+                <th role="columnheader" scope="col">
+                  Change
+                </th>
+                <th role="columnheader" scope="col">
+                  95% CI for change
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {rows.map((row) => (
-                <tr key={row.model}>
-                  <th scope="row">{row.model}</th>
-                  <td data-label="n">{row.n}</td>
-                  <td data-label={before}>{percent(row.before)}</td>
-                  <td data-label={after}>{percent(row.after)}</td>
-                  <td data-label="Change">
+                <tr role="row" key={row.model}>
+                  <th role="rowheader" scope="row">
+                    {row.model}
+                  </th>
+                  <td role="cell" data-label="n">
+                    {row.n}
+                  </td>
+                  <td role="cell" data-label={before}>
+                    {percent(row.before)}
+                  </td>
+                  <td role="cell" data-label={after}>
+                    {percent(row.after)}
+                  </td>
+                  <td role="cell" data-label="Change">
                     {percentagePoints(row.diff ?? row.after - row.before)}
                   </td>
-                  <td data-label="95% CI for change">
+                  <td role="cell" data-label="95% CI for change">
                     {row.ci
                       ? `${percentagePoints(row.ci[0])} to ${percentagePoints(row.ci[1])}`
                       : "Not supplied"}
@@ -513,20 +545,32 @@ export function ErrorScatterFigure({ data }: { data: RoundOneData }) {
           role="region"
           aria-label="Full-clip error and switched-phrase recovery"
         >
-          <table className="results-data-table">
-            <thead>
-              <tr>
-                <th scope="col">Model</th>
-                <th scope="col">Mean MER</th>
-                <th scope="col">Pass</th>
+          <table role="table" className="results-data-table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">
+                  Model
+                </th>
+                <th role="columnheader" scope="col">
+                  Mean MER
+                </th>
+                <th role="columnheader" scope="col">
+                  Pass
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {rows.map((row) => (
-                <tr key={row.model}>
-                  <th scope="row">{row.model}</th>
-                  <td data-label="Mean MER">{percent(row.mean_mer)}</td>
-                  <td data-label="Pass rate">{percent(row.adjudicated)}</td>
+                <tr role="row" key={row.model}>
+                  <th role="rowheader" scope="row">
+                    {row.model}
+                  </th>
+                  <td role="cell" data-label="Mean MER">
+                    {percent(row.mean_mer)}
+                  </td>
+                  <td role="cell" data-label="Pass rate">
+                    {percent(row.adjudicated)}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -554,17 +598,27 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
         role="region"
         aria-label="All mes case transcripts"
       >
-        <table className="results-data-table results-case-table">
-          <thead>
-            <tr>
-              <th scope="col">Model</th>
-              <th scope="col">Raw transcript</th>
-              <th scope="col">Strict</th>
-              <th scope="col">Adjudicated</th>
-              <th scope="col">Output</th>
+        <table role="table" className="results-data-table results-case-table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">
+                Model
+              </th>
+              <th role="columnheader" scope="col">
+                Raw transcript
+              </th>
+              <th role="columnheader" scope="col">
+                Strict
+              </th>
+              <th role="columnheader" scope="col">
+                Adjudicated
+              </th>
+              <th role="columnheader" scope="col">
+                Output
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {rows.map((row) => {
               const status =
                 row.fail_label === "unadjudicated"
@@ -575,11 +629,11 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
                       ? "translated"
                       : "meaning lost";
               return (
-                <tr key={row.model}>
-                  <th scope="row">
+                <tr role="row" key={row.model}>
+                  <th role="rowheader" scope="row">
                     <code>{row.model}</code>
                   </th>
-                  <td data-label="Raw transcript">
+                  <td role="cell" data-label="Raw transcript">
                     {row.text.split(/\b(mess|month|mes)\b/i).map((part, index) =>
                       /^(mess|month|mes)$/i.test(part) ? (
                         <mark
@@ -593,15 +647,19 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
                       ),
                     )}
                   </td>
-                  <td data-label="Strict">{row.pass_strict ? "Pass" : "Fail"}</td>
-                  <td data-label="Adjudicated">
+                  <td role="cell" data-label="Strict">
+                    {row.pass_strict ? "Pass" : "Fail"}
+                  </td>
+                  <td role="cell" data-label="Adjudicated">
                     {row.fail_label === "unadjudicated"
                       ? "Pending (counted as fail)"
                       : row.pass_adjudicated
                         ? "Pass"
                         : "Fail"}
                   </td>
-                  <td data-label="Output">{status}</td>
+                  <td role="cell" data-label="Output">
+                    {status}
+                  </td>
                 </tr>
               );
             })}
@@ -636,22 +694,34 @@ export function FailureModesFigure({ data }: { data: RoundOneData }) {
         role="region"
         aria-label="Failure-mode transcript counts"
       >
-        <table className="results-data-table results-failures-table">
-          <thead>
-            <tr>
-              <th scope="col">Failure mode</th>
-              <th scope="col">Transcripts</th>
-              <th scope="col">Share</th>
+        <table role="table" className="results-data-table results-failures-table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">
+                Failure mode
+              </th>
+              <th role="columnheader" scope="col">
+                Transcripts
+              </th>
+              <th role="columnheader" scope="col">
+                Share
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {Object.entries(labels).map(([key, label]) => {
               const n = modes[key as keyof typeof labels];
               return (
-                <tr key={key}>
-                  <th scope="row">{label}</th>
-                  <td data-label="Transcripts">{n.toLocaleString("en-US")}</td>
-                  <td data-label="Share">{percent(n / total)}</td>
+                <tr role="row" key={key}>
+                  <th role="rowheader" scope="row">
+                    {label}
+                  </th>
+                  <td role="cell" data-label="Transcripts">
+                    {n.toLocaleString("en-US")}
+                  </td>
+                  <td role="cell" data-label="Share">
+                    {percent(n / total)}
+                  </td>
                 </tr>
               );
             })}
