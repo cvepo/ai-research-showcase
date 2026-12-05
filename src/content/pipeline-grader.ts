@@ -1,26 +1,53 @@
 export const pipeline = {
   title: "Two AI-assisted stages",
   intro:
-    "The evaluation uses synthetic speech for initial screening and human recordings for follow-up comparisons.",
+    "The evaluation uses three test sets drawn from the same scripts: the full benchmark on synthetic speech, a human set with human recordings, and Mini-50, the submitted test set.",
+  testSets: [
+    {
+      name: "Full benchmark",
+      size: "1,250 sentences (5 languages × 5 patterns × 50)",
+      audio: "ElevenLabs voice and OpenAI voice",
+      purpose: "Screening and the main findings",
+    },
+    {
+      name: "Human set",
+      size: "101 sentences (2 hard and 2 easy per language × pattern, plus 1 from an early round)",
+      audio: "Human recordings and both synthetic voices",
+      purpose: "Whether results hold on human speech",
+    },
+    {
+      name: "Mini-50",
+      size: "50 sentences (2 per language × pattern)",
+      audio: "ElevenLabs voice",
+      purpose: "Submitted test set that reproduces the full ranking",
+    },
+  ],
   figureCaption:
-    "Stage 1 screens model performance on synthetic speech. Stage 2 compares performance on matched synthetic and human recordings.",
+    "Stage 1 screens model performance on synthetic speech. Stage 2 evaluates the same models on human recordings of the human set and selects Mini-50, the submitted test set.",
   screeningFinding:
     "Screening identified patterns for which model performance differed. Translations and phonetic substitutions both fail target recovery but receive distinct failure labels.",
   finalStage: {
-    title: "50 curated cases, each in TTS and human audio",
+    title: "Human set and Mini-50",
     description:
-      "Selection of final cases from Round 1 and collection of human recordings are in progress.",
+      "The human set and Mini-50 are separate subsets of the full benchmark. Their results are being added to this page.",
     steps: [
       { label: "Five patterns × five languages defined", done: true },
       { label: "Round 1 screening complete", done: true },
       {
-        label:
-          "Select 2 cases per pattern per language, prioritizing cases on which models differ over cases that all models fail",
-        done: false,
+        label: "Select the human set: 2 hard and 2 easy sentences per pattern per language",
+        done: true,
       },
-      { label: "Record human audio for all 50", done: false },
-      { label: "Run all models on TTS + human audio (100 clips)", done: false },
-      { label: "Grade and publish results", done: false },
+      { label: "Record human audio for the 101 sentences of the human set", done: true },
+      {
+        label: "Run all models on human audio and both synthetic voices for the human set",
+        done: true,
+      },
+      {
+        label:
+          "Select Mini-50: 2 sentences per pattern per language that preserve the full ranking",
+        done: true,
+      },
+      { label: "Publish human-set and Mini-50 results on this page", done: false },
     ],
   },
   speakers: [
@@ -31,7 +58,7 @@ export const pipeline = {
     { language: "Spanish", speaker: "Chimdi" },
   ],
   pairing:
-    "Each case is assigned two recordings of the same script: one TTS recording and one human recording. A failure confined to the TTS version may reflect an effect of the synthetic voice. Pairing the two recordings permits comparison while holding the script constant.",
+    "Each sentence in the human set has a human recording and a recording in each synthetic voice. A failure confined to a synthetic recording may reflect an effect of that voice. Pairing recordings of the same script permits comparison while holding the script constant.",
 } as const;
 
 export const grader = {

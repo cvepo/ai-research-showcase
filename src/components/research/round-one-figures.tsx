@@ -278,14 +278,14 @@ export function GroupFigures({ data }: { data: RoundOneData }) {
       <MeasuredFigure
         id="FIG-05"
         title="Pass rate by switching pattern"
-        caption="Mean adjudicated pass rate across 21 full-coverage models, weighted equally, with 250 scripts per pattern per model. Whiskers show the supplied pooled 95% bootstrap confidence intervals. Pattern 1a consists of an English sentence with one randomly positioned word from another language."
+        caption={`Mean adjudicated pass rate across ${data.full_coverage_models.length} full-coverage models, weighted equally, with 250 scripts per pattern per model. Whiskers show the supplied pooled 95% bootstrap confidence intervals. Pattern 1a consists of an English sentence with one randomly positioned word from another language.`}
       >
         <RateBars rows={patterns} />
       </MeasuredFigure>
       <MeasuredFigure
         id="FIG-06"
         title="Pass rate by language"
-        caption="Mean adjudicated pass rates across 21 full-coverage models, weighted equally, including Mandarin-focused models. Each model was evaluated on 250 scripts per language. Whiskers show the supplied pooled 95% bootstrap confidence intervals. These comparisons apply to synthetic speech and do not estimate performance on everyday speech."
+        caption={`Mean adjudicated pass rates across ${data.full_coverage_models.length} full-coverage models, weighted equally, including Mandarin-focused models. Each model was evaluated on 250 scripts per language. Whiskers show the supplied pooled 95% bootstrap confidence intervals. These comparisons apply to synthetic speech and do not estimate performance on everyday speech.`}
       >
         <RateBars rows={languages} />
       </MeasuredFigure>
@@ -491,7 +491,7 @@ export function VoiceFigure({ data }: { data: RoundOneData }) {
     <MeasuredFigure
       id="FIG-13"
       title="Effect of synthetic voice"
-      caption="Changing only the TTS voice reduced pass rates by 18.6–25.4 percentage points for the eight tested models. Evaluations are paired by clip ID without a language hint, and intervals describe the change in pass rate. Gemini 3.5 Transcribe and Mistral Voxtral Mini Transcribe use smaller matched subsets. ElevenLabs Scribe v3 also scores lower on OpenAI TTS than on ElevenLabs TTS, the main condition. Stage 2 uses human recordings to assess whether these findings extend to human speech."
+      caption="Changing only the TTS voice reduced pass rates by 18.6–25.4 percentage points for the eight tested models. Evaluations are paired by clip ID without a language hint, and intervals describe the change in pass rate. Gemini 3.5 Transcribe and Mistral Voxtral Mini Transcribe use smaller matched subsets. ElevenLabs Scribe v3 also scores lower on OpenAI TTS than on ElevenLabs TTS, the main condition. Finding F3 compares both voices with human recordings."
     >
       <PairedRates
         before="ElevenLabs TTS"
@@ -515,7 +515,7 @@ export function ErrorScatterFigure({ data }: { data: RoundOneData }) {
     <MeasuredFigure
       id="FIG-04"
       title="Full-clip error and switched-phrase recovery"
-      caption="Mean full-clip MER and adjudicated pass rate for the 21 full-coverage models (1,250 clips each), ordered as in the leaderboard. Both columns use a 0–100% scale. Lower MER and higher pass rate are better; the metrics measure different things. Partial-coverage models are excluded."
+      caption={`Mean full-clip MER and adjudicated pass rate for the ${data.full_coverage_models.length} full-coverage models (1,250 clips each), ordered as in the leaderboard. Both columns use a 0–100% scale. Lower MER and higher pass rate are better; the metrics measure different things. Partial-coverage models are excluded.`}
     >
       <div
         className="results-error-comparison"
@@ -698,7 +698,7 @@ export function FailureModesFigure({ data }: { data: RoundOneData }) {
     <MeasuredFigure
       id="FIG-11-R1"
       title="Round 1 failure modes"
-      caption={`Distribution of failure labels for ${total.toLocaleString("en-US")} failures across the 21 full-coverage models in the main condition. Phonetic substitutions are the most frequent failure mode. The labels describe transcript outcomes, not their causes. The analysis does not include human recordings.`}
+      caption={`Distribution of failure labels for ${total.toLocaleString("en-US")} failures across the ${data.full_coverage_models.length} full-coverage models in the main condition. Phonetic substitutions are the most frequent failure mode. The labels describe transcript outcomes, not their causes. The analysis does not include human recordings.`}
     >
       <div
         className="results-table-scroll"
