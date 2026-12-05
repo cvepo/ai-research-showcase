@@ -50,12 +50,17 @@ export function accuracyComparisons(data: BenchmarkData, filters: Filters, sort:
       missing: samples.length - modelRows.length,
     };
   });
+  const effectiveSort =
+    sort.startsWith("idea:") && !ideas.some((idea) => `idea:${idea.id}` === sort)
+      ? "accuracy"
+      : sort;
   rows.sort((a, b) => {
-    if (sort === "name") return a.name.localeCompare(b.name);
-    if (sort === "access") return a.access.localeCompare(b.access) || a.name.localeCompare(b.name);
+    if (effectiveSort === "name") return a.name.localeCompare(b.name);
+    if (effectiveSort === "access")
+      return a.access.localeCompare(b.access) || a.name.localeCompare(b.name);
     const value = (row: typeof a) =>
-      sort.startsWith("idea:") ? row.values[sort.slice(5)] : row.overall;
+      effectiveSort.startsWith("idea:") ? row.values[effectiveSort.slice(5)] : row.overall;
     return (value(b) ?? -Infinity) - (value(a) ?? -Infinity) || a.name.localeCompare(b.name);
   });
-  return { ideas, rows };
+  return { ideas, rows, effectiveSort };
 }

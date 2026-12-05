@@ -1,5 +1,5 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { inputIdeas, inputIdeaLabel } from "@/content/input-ideas";
+import { inputIdeaLabel } from "@/content/input-ideas";
 import { accuracyComparisons } from "@/lib/accuracy-comparisons";
 import { percentage, type BenchmarkData, type Filters } from "@/lib/benchmark-data";
 import { FilterSelect } from "@/components/benchmark/model-sidebar";
@@ -15,7 +15,7 @@ export function AccuracyChart({
   sort: string;
   onSortChange: (sort: string) => void;
 }) {
-  const { ideas, rows } = accuracyComparisons(data, filters, sort);
+  const { ideas, rows, effectiveSort } = accuracyComparisons(data, filters, sort);
   const hasValues = rows.some((row) => Object.values(row.values).some((value) => value !== null));
   const definition =
     data.metadata.metricDefinitions?.["accuracy"] ??
@@ -32,13 +32,13 @@ export function AccuracyChart({
         <div className="accuracy-sort">
           <FilterSelect
             label="Sort models by"
-            value={sort}
+            value={effectiveSort}
             onChange={onSortChange}
             options={[
               { value: "accuracy", label: "Overall accuracy" },
               { value: "name", label: "Model name" },
               { value: "access", label: "Open / closed source" },
-              ...inputIdeas.map((idea) => ({
+              ...ideas.map((idea) => ({
                 value: `idea:${idea.id}`,
                 label: `Accuracy · input idea ${idea.id}`,
               })),
@@ -47,6 +47,11 @@ export function AccuracyChart({
         </div>
       </div>
       <p className="accuracy-definition">{definition}</p>
+      {effectiveSort !== sort && (
+        <p className="annotation">
+          That input idea has no examples in this cohort. Showing overall accuracy order instead.
+        </p>
+      )}
       <ul className="input-idea-key" aria-label="Input idea color key">
         {ideas.map((idea) => (
           <li key={idea.id}>

@@ -9,6 +9,14 @@ import {
 import demo from "@/data/demo.json";
 
 describe("Accuracy comparisons", () => {
+  it("labels the overall accuracy fallback when a requested input idea is outside the cohort", () => {
+    const data = benchmarkSchema.parse(demo);
+    const result = accuracyComparisons(data, { ...defaultFilters, pair: "en-es" }, "idea:1b");
+    expect(result.ideas.some((idea) => idea.id === "1b")).toBe(false);
+    expect(result.effectiveSort).toBe("accuracy");
+    const values = result.rows.map((row) => row.overall ?? -Infinity);
+    expect(values).toEqual([...values].sort((a, b) => b - a));
+  });
   it("does not derive unapproved accuracy from WER or turn missing and failed values into zero", () => {
     const data = benchmarkSchema.parse(demo);
     data.evaluations = [
