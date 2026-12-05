@@ -5,6 +5,24 @@ import { Showcase } from "@/routes/index";
 
 afterEach(cleanup);
 
+describe("Publication content", () => {
+  it("keeps recording assignments without classifying speakers by native status", () => {
+    render(<Showcase />);
+    const assignments = screen.getByRole("table", {
+      name: "Human recording assignments by language and speaker",
+    });
+    expect(
+      within(assignments)
+        .getAllByRole("columnheader")
+        .map((header) => header.textContent),
+    ).toEqual(["Language", "Speaker"]);
+    expect(within(assignments).getAllByRole("rowheader")).toHaveLength(5);
+    expect(screen.queryByText(/recordings by non-native speakers/i)).not.toBeInTheDocument();
+    const limitations = screen.getByRole("region", { name: "9. Limitations" });
+    expect(within(limitations).queryByText(/speaker coverage/i)).not.toBeInTheDocument();
+  });
+});
+
 describe("Publication navigation", () => {
   it("lists the three highest full-coverage Round 1 pass rates in the abstract", () => {
     render(<Showcase />);
