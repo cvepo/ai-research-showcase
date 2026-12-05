@@ -1,12 +1,16 @@
 import { pipeline } from "@/content/pipeline-grader";
-import summary from "@/data/pipeline-summary.json";
 import { modelName } from "@/lib/model-names";
+import { roundOneData, type RoundOneData } from "@/lib/round-one-data";
 import { StatusBadge, UnderConstruction } from "@/components/research/research-primitives";
 import "./pipeline-grader.css";
 
 const count = (value: number) => value.toLocaleString("en-US");
 
-function PipelineFigure() {
+function PipelineFigure({
+  overview,
+}: {
+  overview: RoundOneData["figures"]["overview"] | undefined;
+}) {
   return (
     <figure
       className="pipeline-figure"
@@ -38,7 +42,7 @@ function PipelineFigure() {
               <span className="pipeline-step-number" aria-hidden="true">
                 03
               </span>
-              {summary.models} STT models
+              {overview ? `${overview.systems} STT systems` : "STT systems"}
             </li>
             <li>
               <span className="pipeline-step-number" aria-hidden="true">
@@ -47,10 +51,7 @@ function PipelineFigure() {
               Auto-grade
             </li>
           </ol>
-          <p className="pipeline-stage-note">
-            {count(summary.scripts)} scripts · {count(summary.gradedTranscripts)} graded transcripts
-            across all runs
-          </p>
+          {overview && <p className="pipeline-stage-note">{count(overview.scripts)} scripts</p>}
         </div>
         <div className="pipeline-selection">
           <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
@@ -86,6 +87,8 @@ function PipelineFigure() {
 }
 
 export function PipelineSection() {
+  const overview = roundOneData?.figures.overview;
+  const models = roundOneData?.leaderboard ?? [];
   return (
     <section
       id="pipeline"
@@ -119,26 +122,18 @@ export function PipelineSection() {
           </tbody>
         </table>
       </div>
-      <PipelineFigure />
+      <PipelineFigure overview={overview} />
 
       <div className="pg-subsection">
         <h3>Stage 1: Screening</h3>
-        <p>
-          An LLM generated {count(summary.scripts)} code-switched scripts covering all five patterns
-          and languages. We synthesized audio with ElevenLabs text-to-speech and evaluated{" "}
-          {summary.models} speech-to-text models. Across all runs, including conditions with
-          language hints and a second TTS voice, we assessed target recovery in{" "}
-          {count(summary.gradedTranscripts)} transcripts.
-        </p>
-        <p className="small-note">
-          The main condition uses ElevenLabs TTS without a language hint:{" "}
-          {summary.fullCoverageModels} models cover all {count(summary.scripts)} clips (
-          {count(summary.mainConditionTranscripts)} transcripts). Partial coverage:{" "}
-          {summary.partialCoverage
-            .map((model) => `${modelName(model.model)}, ${count(model.clips)} clips`)
-            .join("; ")}
-          .
-        </p>
+        {overview && (
+          <p>
+            An LLM generated {count(overview.scripts)} code-switched scripts covering all five
+            patterns and languages. In the main condition, {overview.full_coverage_systems} of{" "}
+            {overview.systems} speech-to-text systems covered all clips synthesized with the
+            ElevenLabs voice and transcribed without a language hint.
+          </p>
+        )}
         <p>{pipeline.screeningFinding}</p>
         <h4>Models evaluated in Round 1</h4>
         <dl>
@@ -146,9 +141,11 @@ export function PipelineSection() {
             <dt>Closed models (API)</dt>
             <dd>
               <ul className="pipeline-model-list" role="list">
-                {summary.closedModels.map((model) => (
-                  <li key={model}>{modelName(model)}</li>
-                ))}
+                {models
+                  .filter((model) => !model.open)
+                  .map(({ id }) => (
+                    <li key={id}>{modelName(id)}</li>
+                  ))}
               </ul>
             </dd>
           </div>
@@ -156,9 +153,11 @@ export function PipelineSection() {
             <dt>Open models</dt>
             <dd>
               <ul className="pipeline-model-list" role="list">
-                {summary.openModels.map((model) => (
-                  <li key={model}>{modelName(model)}</li>
-                ))}
+                {models
+                  .filter((model) => model.open)
+                  .map(({ id }) => (
+                    <li key={id}>{modelName(id)}</li>
+                  ))}
               </ul>
             </dd>
           </div>

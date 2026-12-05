@@ -1,35 +1,40 @@
-import { PlaceholderChip, TranscriptDiff } from "@/components/research/research-primitives";
+import { TranscriptDiff } from "@/components/research/research-primitives";
 import { site } from "@/content/research";
 import {
   benchmarkDataLayout,
   benchmarkLimitations,
   miniFiftyPrompt,
-  reproductionCommands,
   testSets,
+  reproductionCommands,
 } from "@/content/results";
 import {
   CaseOutputsFigure,
   ErrorScatterFigure,
   GradingGapFigure,
-  GroupFigures,
-  HintFigure,
   IsolatedMissFigure,
+  LanguageFigure,
+  PatternFigure,
+  HintFigure,
   LeaderboardFigure,
   VoiceFigure,
   FailureModesFigure,
+  FinalLeaderboardFigure,
 } from "./round-one-figures";
+import { fullCoverageResults, percent, roundOneData, screeningData } from "@/lib/round-one-data";
 import { modelName } from "@/lib/model-names";
-import { fullCoverageResults, percent, roundOneData } from "@/lib/round-one-data";
+import roundOneExportUrl from "@/data/final-figure-data.json?url";
+import leaderboardExportUrl from "@/data/leaderboard-combined.json?url";
+import screeningExportUrl from "@/data/round-one-screening.json?url";
 import { finalBenchmarkData } from "@/lib/final-benchmark-data";
 import { MiniFiftyFigure } from "./final-benchmark-figures";
 import { findings, findingsScope } from "@/content/findings";
 import { Finding } from "./finding";
-import roundOneExportUrl from "@/data/round1-figure-data.json?url";
 import { HumanSpeechSection } from "./human-speech-section";
 import "./results-sections.css";
 
 export function RoundOneSection() {
   const data = roundOneData;
+  const overview = data?.figures.overview;
   return (
     <section
       className="showcase-section results-section"
@@ -40,65 +45,70 @@ export function RoundOneSection() {
       <span id="findings" className="anchor-alias" aria-hidden="true" />
       <h2 id="round1-title">6. Round 1 results</h2>
       <p className="results-screening-note">
-        Round 1 uses TTS audio only. The main condition uses ElevenLabs TTS without a language hint.
-        <a href="#finding-F3">Finding F3</a> compares these results with human recordings.
+        The main condition uses the ElevenLabs synthetic voice without a language hint. The
+        leaderboard also reports results for the OpenAI synthetic voice, human recordings, and
+        Mini-50 where available. <a href="#finding-F3">Finding F3</a> compares both voices with
+        human recordings.
       </p>
-      {data ? (
+      {data && overview ? (
         <>
           <p>
-            Round 1 evaluated {data.overview.models} models on{" "}
-            {data.overview.scripts.toLocaleString("en-US")} scripts. Across the{" "}
-            {data.full_coverage_models.length} full-coverage models,{" "}
-            {percent(data.overview.pooled_full.adjudicated)} of transcripts recovered every switched
-            phrase under adjudicated grading. The strict pass rate was{" "}
-            {percent(data.overview.pooled_full.strict)}. Mean full-clip MER was{" "}
-            {percent(data.overview.pooled_full.mean_mer)}.
+            The benchmark evaluated {overview.systems} systems, including{" "}
+            {overview.full_coverage_systems} models with full coverage of the{" "}
+            {overview.scripts.toLocaleString("en-US")} scripts. In the main condition,{" "}
+            {percent(overview.adjudicated, 0)} of transcripts from the full-coverage models
+            recovered every switched word or phrase under adjudicated grading (95% CI{" "}
+            {overview.adjudicated_ci95.map((value) => percent(value, 0)).join("–")}).
           </p>
           <p className="small-note">
-            Pooled main-condition denominator: {data.overview.pooled_full.n.toLocaleString("en-US")}{" "}
-            model × clip evaluations. The screening run produced{" "}
-            {data.overview.graded_rows.toLocaleString("en-US")} transcripts across voices and hint
-            conditions. A pass requires an accepted form of every switched phrase. Adjudication
-            accepts formatting differences but not translations.{" "}
-            <a href={roundOneExportUrl} download="codeswitch-bench-round1-figure-data.json">
-              Download figure data (JSON)
+            The full evaluation contains {overview.graded_rows.toLocaleString("en-US")} graded
+            transcripts across two synthetic voices, human recordings, and language-hint conditions.
+            Adjudication accepts formatting differences but not translations.{" "}
+            <a href={leaderboardExportUrl} download="leaderboard-combined.json">
+              Download leaderboard data (JSON)
+            </a>{" "}
+            or{" "}
+            <a href={roundOneExportUrl} download="final-figure-data.json">
+              download aggregate figure data (JSON)
             </a>
-            . This download contains aggregate figure data and {data.case_mes.length}{" "}
-            <em lang="es">mes</em> case transcripts, not the full transcript corpus.
+            .
           </p>
           <p className="small-note">{findingsScope}</p>
-          <IsolatedMissFigure data={data} />
-          <ul className="results-takeaways">
-            <li>The top four models have overlapping confidence intervals.</li>
-            <li>
-              Pattern 1a had the lowest mean pass rate:{" "}
-              {percent(data.by_category.avg_adjudicated["1a"])}.
-            </li>
-            <li>
-              These results apply to synthetic speech and do not estimate accuracy on human speech.
-            </li>
-          </ul>
           <LeaderboardFigure data={data} />
-          <ErrorScatterFigure data={data} />
+          {screeningData && (
+            <>
+              <ErrorScatterFigure data={screeningData} />
+              <section aria-labelledby="FIG-04b-title">
+                <IsolatedMissFigure data={screeningData} />
+                <p className="small-note">
+                  <a href={screeningExportUrl} download="round-one-screening.json">
+                    Download Round 1 screening data (JSON)
+                  </a>
+                </p>
+              </section>
+            </>
+          )}
           <Finding finding={findings.direction} />
           <Finding finding={findings.untranslatable} />
           <Finding finding={findings.loanword} />
           <Finding finding={findings.position} />
-          <GroupFigures data={data} />
+          <PatternFigure data={data} screening={screeningData} />
+          {screeningData && <LanguageFigure data={screeningData} />}
           <Finding finding={findings.script} />
           <GradingGapFigure data={data} />
           <Finding finding={findings.hint} />
           <HintFigure data={data} />
           <VoiceFigure data={data} />
           <Finding finding={findings.phonetic} />
-          <FailureModesFigure data={data} />
+          <p className="small-note">
+            The failure distribution is shown in <a href="#FIG-11-title">Figure 11</a>.
+          </p>
           <p className="small-note">
             Independent comparison of LLM judgments:{" "}
-            {percent(data.agreement.haiku_vs_opus.verdict_after_guard.agreement, 0)} pass/fail
-            agreement after applying deterministic checks (κ ={" "}
-            {data.agreement.haiku_vs_opus.verdict_after_guard.kappa.toFixed(2)}, n ={" "}
-            {data.agreement.sample.n}). This comparison is between Haiku and Opus. Human agreement
-            is still pending.
+            {percent(data.figures.agreement.verdict_agreement, 0)} pass/fail agreement after
+            applying deterministic checks (κ = {data.figures.agreement.kappa.toFixed(2)}, n ={" "}
+            {data.figures.agreement.sample}). This comparison is between Haiku and Opus. Human
+            agreement is still pending.
           </p>
         </>
       ) : (
@@ -114,15 +124,19 @@ export function RoundOneSection() {
 export function CaseStudySection() {
   const data = roundOneData;
   const fullCoverage = data ? fullCoverageResults(data) : [];
-  const rates = fullCoverage.map((row) => row.adjudicated);
-  const scribe = fullCoverage.find((row) => row.model === "elevenlabs-scribe-v3");
-  const assembly = fullCoverage.find((row) => row.model === "assemblyai-stt-3.7");
-  const total = data?.case_mes.length;
-  const failed = data?.case_mes.filter((row) => !row.pass_adjudicated).length;
-  const translated = data?.case_mes.filter((row) => row.fail_label === "translated").length;
-  const soundAlikes = data?.case_mes.filter((row) => /\bmess\b/i.test(row.text)).length;
-  const phoneticExample = data?.case_mes.find((row) => row.model === "deepgram-nova-3");
-  const translationExample = data?.case_mes.find((row) => row.model === "elevenlabs-scribe-v3");
+  const rates = fullCoverage.map((row) => row.el_adj);
+  const scribe = fullCoverage.find((row) => row.id === "elevenlabs-scribe-v3");
+  const assembly = fullCoverage.find((row) => row.id === "assemblyai-stt-3.7");
+  const total = screeningData?.case_mes.length;
+  const failed = screeningData?.case_mes.filter((row) => !row.pass_adjudicated).length;
+  const translated = screeningData?.case_mes.filter(
+    (row) => row.fail_label === "translated",
+  ).length;
+  const soundAlikes = screeningData?.case_mes.filter((row) => /\bmess\b/i.test(row.text)).length;
+  const phoneticExample = screeningData?.case_mes.find((row) => row.model === "deepgram-nova-3");
+  const translationExample = screeningData?.case_mes.find(
+    (row) => row.model === "elevenlabs-scribe-v3",
+  );
   return (
     <section
       className="showcase-section results-section"
@@ -137,11 +151,11 @@ export function CaseStudySection() {
       </p>
       {data && (
         <p>
-          Round 1 evaluated {data.overview.models} models. For the {fullCoverage.length} models
-          evaluated on all {data.overview.scripts.toLocaleString("en-US")} scripts, adjudicated pass
-          rates ranged from {percent(Math.min(...rates), 2)} to {percent(Math.max(...rates), 2)}{" "}
-          under the same ElevenLabs TTS condition without a language hint. See the{" "}
-          <a href="#FIG-03-title">model leaderboard (Figure 3)</a>.
+          Of the {data.figures.overview.systems} systems evaluated, {rates.length} had full
+          coverage. Their adjudicated pass rates ranged from {percent(Math.min(...rates))} to{" "}
+          {percent(Math.max(...rates))} on the same{" "}
+          {data.figures.overview.scripts.toLocaleString("en-US")} ElevenLabs clips without a
+          language hint. See the <a href="#FIG-03-title">model leaderboard (Figure 3)</a>.
         </p>
       )}
       <h3>Model comparisons</h3>
@@ -150,6 +164,9 @@ export function CaseStudySection() {
       <Finding finding={findings.human} />
       <Finding finding={findings.wispr} />
       <h3>Worked example</h3>
+      <p className="small-note">
+        Round 1 screening results. The single-clip example uses the earlier model panel.
+      </p>
       <p>
         A single clip can show differences that aggregate pass rates do not capture. In this
         example, the reference sentence is{" "}
@@ -158,15 +175,15 @@ export function CaseStudySection() {
         </em>
         , where <em lang="es">mes</em> is the Spanish word for “month.”
       </p>
-      {scribe && assembly && (
+      {screeningData && scribe && assembly && (
         <p>
-          ElevenLabs Scribe v3 had a higher adjudicated pass rate than AssemblyAI Universal 3.7 on
-          the same set of scripts ({percent(scribe.adjudicated, 2)} vs.{" "}
-          {percent(assembly.adjudicated, 2)}). On this clip, however, Scribe translated the target
-          as <strong>“month”</strong>, while AssemblyAI recovered <em lang="es">mes</em>.
+          ElevenLabs Scribe v3 had a higher adjudicated pass rate than AssemblyAI Universal 3.7 in
+          the final synthetic benchmark ({percent(scribe.el_adj)} vs. {percent(assembly.el_adj)}).
+          On this screening clip, however, Scribe translated the target as <strong>“month”</strong>,
+          while AssemblyAI recovered <em lang="es">mes</em>.
         </p>
       )}
-      {data ? (
+      {screeningData ? (
         <p>
           {failed} of {total} models failed to recover the target. {soundAlikes} produced the
           phonetic substitution <strong>“mess”</strong>, {translated} translated the target as{" "}
@@ -185,10 +202,10 @@ export function CaseStudySection() {
           translation preserves the meaning.
         </p>
       )}
-      {data && (
+      {screeningData && (
         <>
           <TranscriptDiff
-            outputs={data.case_mes
+            outputs={screeningData.case_mes
               .filter((row) =>
                 ["deepgram-nova-3", "elevenlabs-scribe-v3", "gpt-4o-transcribe"].includes(
                   row.model,
@@ -209,7 +226,7 @@ export function CaseStudySection() {
               }))}
             caption="The phonetic substitution changes the target’s meaning. The translation preserves the meaning but not the spoken word."
           />
-          <CaseOutputsFigure data={data} />
+          <CaseOutputsFigure data={screeningData} />
         </>
       )}
       <p className="small-note">
@@ -230,6 +247,7 @@ const failureModeLabels = {
 
 export function FinalBenchmarkSection() {
   const data = finalBenchmarkData?.mini50;
+  const benchmark = roundOneData;
   const selected = data?.methods.find((method) => method.selected);
   const baseline = data?.methods.find((method) => !method.selected);
   const scores = data?.models.map((model) => model.mini50) ?? [];
@@ -238,6 +256,12 @@ export function FinalBenchmarkSection() {
   return (
     <section className="showcase-section results-section" id="final" aria-labelledby="final-title">
       <h2 id="final-title">9. Final benchmark</h2>
+      {benchmark && (
+        <>
+          <FinalLeaderboardFigure data={benchmark} />
+          <FailureModesFigure data={benchmark} />
+        </>
+      )}
       <p>
         The evaluation uses three test sets. Mini-50 is the submitted test set: a 50-sentence subset
         of the full benchmark, packaged for the Vals platform, that reproduces the full model

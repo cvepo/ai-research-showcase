@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Results CJK";
+  src: url("/fonts/noto-sans-kr-results.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+4E88, U+7B97, U+C758, U+D68C;
+}
+
 .results-section {
   min-width: 0;
 }
@@ -401,6 +408,112 @@
   font-weight: 400;
 }
 
+.results-leaderboard,
+.results-comparison-table,
+.results-rate-list,
+.results-effect-list {
+  font: 12px/1.6 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.results-leaderboard-model {
+  width: 32%;
+}
+
+.results-leaderboard-primary {
+  width: 24%;
+}
+
+.results-leaderboard th,
+.results-leaderboard td,
+.results-comparison-table th,
+.results-comparison-table td {
+  padding: 7px 8px 7px 0;
+}
+
+.results-leaderboard tbody th {
+  font-weight: 500;
+}
+
+.results-leaderboard-rank {
+  display: inline-block;
+  min-width: 2em;
+  color: var(--muted-foreground);
+}
+
+.results-leaderboard-ci {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.results-leaderboard .results-leaderboard-group th {
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+.results-leaderboard .results-fill-bar {
+  margin-top: 4px;
+}
+
+.results-fill-bar {
+  display: block;
+  width: 100%;
+  height: 6px;
+}
+
+.results-bar-open {
+  fill: #a85025;
+}
+
+.results-rate-list > div,
+.results-rate-list dd,
+.results-effect-list > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  column-gap: 12px;
+  align-items: center;
+}
+
+.results-rate-list > div,
+.results-effect-list > div {
+  padding-block: 7px;
+}
+
+.results-rate-list dd,
+.results-effect-list dd {
+  margin: 0;
+}
+
+.results-rate-list dd {
+  grid-template-columns: minmax(0, 1fr) 4em;
+  text-align: right;
+}
+
+.results-rate-detail {
+  grid-column: 1 / -1;
+  color: var(--muted-foreground);
+}
+
+.results-effect-list > div {
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.results-effect-list dt[lang] {
+  font-family: "Results CJK", var(--font-sans);
+}
+
+.results-comparison-table th:first-child {
+  width: 37%;
+}
+
+.results-leaderboard tr,
+.results-comparison-table tr {
+  break-inside: avoid;
+}
+
 .results-data-table code,
 .results-commands code {
   font-family: var(--font-mono, ui-monospace, monospace);
@@ -533,6 +646,18 @@
     display: block;
     color: var(--muted-foreground);
     font-size: 10px;
+  }
+
+  .results-leaderboard colgroup {
+    display: none;
+  }
+
+  .results-leaderboard td[data-label="ElevenLabs voice"] {
+    grid-column: 1 / -1;
+  }
+
+  .results-leaderboard .results-leaderboard-group th {
+    border: 0;
   }
 
   .results-commands {

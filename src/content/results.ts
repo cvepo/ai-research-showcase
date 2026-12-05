@@ -1,5 +1,4 @@
-// Static copy from the team spec; Round 1 numerical records live in the separate
-// validated round1-figure-data.json export, not in this narrative module.
+// Static copy from the team spec; numerical records live in the validated figure exports.
 
 export const testSets = [
   {
