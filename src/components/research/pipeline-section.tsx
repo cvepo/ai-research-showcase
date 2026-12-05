@@ -99,11 +99,11 @@ export function PipelineSection() {
       <div className="pg-subsection">
         <h3>Stage 1: Screening</h3>
         <p>
-          We wrote {count(summary.scripts)} code-switched scripts with an LLM across all five
-          patterns and languages, generated audio with ElevenLabs text-to-speech, and evaluated{" "}
-          {summary.models} speech-to-text models. Across all runs, including language hints and a
-          second TTS voice, we graded {count(summary.gradedTranscripts)} transcripts on whether the
-          switched word came back correctly.
+          An LLM generated {count(summary.scripts)} code-switched scripts covering all five patterns
+          and languages. We synthesized audio with ElevenLabs text-to-speech and evaluated{" "}
+          {summary.models} speech-to-text models. Across all runs, including conditions with
+          language hints and a second TTS voice, we assessed target recovery in{" "}
+          {count(summary.gradedTranscripts)} transcripts.
         </p>
         <p className="small-note">
           The main condition uses ElevenLabs TTS without a language hint:{" "}
@@ -154,7 +154,7 @@ export function PipelineSection() {
           tabIndex={0}
         >
           <table className="pg-table" aria-describedby="recording-note">
-            <caption>Recording assignments</caption>
+            <caption>Human recording assignments by language and speaker</caption>
             <thead>
               <tr>
                 <th scope="col">Language</th>

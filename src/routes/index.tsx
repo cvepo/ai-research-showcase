@@ -82,7 +82,7 @@ export function Showcase() {
               </div>
               <div>
                 <dt>{roundOneData.overview.models}</dt>
-                <dd>models evaluated · two have partial coverage</dd>
+                <dd>models evaluated, two with partial coverage</dd>
               </div>
               <div>
                 <dt>
@@ -94,8 +94,8 @@ export function Showcase() {
               </div>
             </dl>
             <p className="small-note">
-              Round 1 is TTS-only. The <em lang="es">mes</em> count includes one pending
-              adjudication, counted as a failure.
+              Round 1 uses TTS audio only. For the <em lang="es">mes</em> case, the failure count
+              includes one output pending adjudication.
             </p>
           </>
         ) : (
@@ -107,8 +107,8 @@ export function Showcase() {
       <section className="showcase-section" id="patterns" aria-labelledby="patterns-title">
         <h2 id="patterns-title">2. Switch patterns</h2>
         <p>
-          Each test is one sentence with one switch. We cover five patterns across five languages:
-          Indonesian, Mandarin, Japanese, Spanish and Korean.
+          Each test consists of one sentence with one language switch. The evaluation covers five
+          patterns across five languages: Indonesian, Mandarin, Japanese, Spanish and Korean.
         </p>
         <div className="pattern-grid wide-content">
           {patterns.map((pattern) => (
@@ -134,7 +134,7 @@ export function Showcase() {
           ))}
         </div>
         <p className="small-note">
-          Illustrative examples will be replaced with real test cases.{" "}
+          Examples identified as illustrative will be replaced with cases from the benchmark.{" "}
           <PlaceholderChip
             todo="Swap in one real example per pattern from tasks/"
             label="Dataset examples pending"
@@ -143,7 +143,7 @@ export function Showcase() {
         <FigureSlot
           id="FIG-01"
           title="Coverage across patterns and languages"
-          caption="Every pattern is tested in every language."
+          caption="The evaluation includes each pattern in each language."
         />
       </section>
       <section className="showcase-section" id="design" aria-labelledby="design-title">
@@ -157,7 +157,7 @@ export function Showcase() {
             <p>
               See you at the end of the <span className="target-word">month</span>.
             </p>
-            <span className="small-note">Guessable from context. What we avoid.</span>
+            <span className="small-note">The surrounding words strongly suggest the target.</span>
           </div>
           <div>
             <h3>Low-predictability</h3>
@@ -167,7 +167,9 @@ export function Showcase() {
                 label="Dataset example"
               />
             </p>
-            <span className="small-note">Has to be heard. What we use.</span>
+            <span className="small-note">
+              The target is designed to be difficult to infer from context alone.
+            </span>
           </div>
         </div>
       </section>
