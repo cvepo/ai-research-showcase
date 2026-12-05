@@ -1,0 +1,322 @@
+/* Reuse the existing self-hosted subset for the two Mandarin example glyphs. */
+@font-face {
+  font-family: "Grader CJK";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noto-sans-sc-examples.woff2") format("woff2");
+  unicode-range: U+6D17, U+6FA1;
+}
+
+.grader-card .example-cjk {
+  font-family: "Grader CJK", var(--font-sans);
+}
+
+.pipeline-grader-section {
+  scroll-margin-top: 6rem;
+}
+
+.pipeline-grader-section > p {
+  max-width: 70ch;
+}
+
+.pipeline-grader-section .pg-subsection {
+  margin-top: 2.5rem;
+}
+
+.pipeline-grader-section .pg-subsection > h3 {
+  margin-bottom: 1rem;
+}
+
+.pipeline-figure {
+  margin: 2rem 0 2.5rem;
+}
+
+.pipeline-figure-title {
+  margin-bottom: 1rem;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.pipeline-figure-title span {
+  margin-right: 0.75rem;
+  font-family: var(--font-mono);
+}
+
+.pipeline-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.pipeline-stage {
+  min-width: 0;
+}
+
+.pipeline-stage h3 {
+  margin: 0 0 1.25rem;
+  font-size: 1rem;
+}
+
+.pipeline-stage h3 small {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--muted-foreground);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pipeline-stage ol {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline-stage li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.pipeline-step-number {
+  color: var(--muted-foreground);
+  font: 0.7rem var(--font-mono);
+}
+
+.pipeline-stage-note {
+  margin: 0.8rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.pipeline-selection {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  color: var(--muted-foreground);
+  text-align: center;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.pipeline-selection svg {
+  width: 3rem;
+  height: 3rem;
+  color: var(--primary);
+}
+
+.pipeline-stage-pending h3 > span {
+  display: block;
+  width: fit-content;
+  margin-top: 0.6rem;
+}
+
+.pipeline-stage-pending .pipeline-pending-node {
+  margin: 0.65rem 0 0;
+  padding: 0.7rem 0.8rem;
+  border: 1px dashed var(--border);
+  border-radius: 0.25rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.pipeline-pending-node small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.pipeline-audio-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.pipeline-figure figcaption,
+.pg-table-note {
+  margin-top: 0.85rem;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.pipeline-model-group {
+  margin-top: 1.25rem;
+}
+
+.pipeline-model-group dt {
+  margin-bottom: 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.pipeline-model-group dd {
+  margin: 0;
+}
+
+.pipeline-model-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline-model-list li {
+  margin: 0;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.25rem;
+  background: var(--muted);
+  font-size: 0.75rem;
+}
+
+.pg-table-scroll {
+  overflow-x: auto;
+  margin-top: 1.5rem;
+}
+
+.pg-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.pg-table caption {
+  margin-bottom: 0.8rem;
+  text-align: left;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.pg-table th,
+.pg-table td {
+  padding: 0.7rem 0.8rem;
+  white-space: nowrap;
+}
+
+.pg-table th:first-child,
+.pg-table td:first-child {
+  padding-left: 0;
+}
+
+.pg-table thead {
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.pg-table th {
+  font-weight: 500;
+}
+
+.pg-table tbody tr:nth-child(even) {
+  background: var(--muted);
+}
+
+.grader-cards {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.grader-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.grader-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.85rem;
+}
+
+.grader-card-heading h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.grader-method {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.grader-card p {
+  margin: 0.75rem 0 0;
+  max-width: 72ch;
+}
+
+.grader-primary-note {
+  margin-top: 2rem;
+  max-width: 72ch;
+}
+
+.grader-primary-note h3 {
+  font-size: 1.05rem;
+}
+
+.grade-result {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+}
+
+.grade-result svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.grade-pass {
+  color: var(--primary);
+}
+
+.grade-fail {
+  color: var(--destructive);
+}
+
+@media (max-width: 640px) {
+  .pipeline-flow {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+
+  .pipeline-selection {
+    grid-template-columns: auto 1fr;
+    justify-self: center;
+    align-items: center;
+    max-width: 12rem;
+    text-align: left;
+  }
+
+  .pipeline-selection svg {
+    transform: rotate(90deg);
+  }
+
+  .grader-card {
+    padding: 1.1rem;
+  }
+}

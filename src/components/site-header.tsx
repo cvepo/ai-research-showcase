@@ -1,35 +1,32 @@
-import { Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { X } from "lucide-react";
 import { site } from "@/content/research";
 
 export function SiteHeader() {
+  const [showNotice, setShowNotice] = useState(true);
   return (
-    <header className="site-header">
-      <div className="header-inner">
-        <Link to="/" className="wordmark" aria-label={`${site.name} home`}>
-          {site.name}
-        </Link>
-        <nav className="header-nav" aria-label="Main navigation">
-          <Link
-            to="/"
-            activeOptions={{ exact: true }}
-            className="nav-link"
-            activeProps={{ className: "nav-link active" }}
+    <>
+      {showNotice && (
+        <div className="build-notice">
+          <p>
+            Live build <span aria-hidden="true">·</span> Stage 2 results land later today.
+          </p>
+          <button
+            type="button"
+            aria-label="Dismiss live-build notice"
+            onClick={() => setShowNotice(false)}
           >
-            Report
-          </Link>
-          <Link
-            to="/benchmarks"
-            className="nav-link"
-            activeProps={{ className: "nav-link active" }}
-          >
-            Results
-          </Link>
-          <Link to="/dataset" className="nav-link" activeProps={{ className: "nav-link active" }}>
-            Dataset
-          </Link>
-        </nav>
-        <div className="header-status">Working draft</div>
-      </div>
-    </header>
+            <X size={14} aria-hidden="true" />
+          </button>
+        </div>
+      )}
+      <header className="site-header">
+        <div className="header-inner">
+          <a href="/#top" className="wordmark">
+            {site.name}
+          </a>
+        </div>
+      </header>
+    </>
   );
 }

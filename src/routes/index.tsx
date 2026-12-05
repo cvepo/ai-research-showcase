@@ -1,242 +1,196 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ResultsPreview } from "@/components/research/results-preview";
-import { TeamSection } from "@/components/research/team-section";
-import { PairedContextFigure } from "@/components/research/paired-context-figure";
-import { TargetRecoveryFigure } from "@/components/research/target-recovery-figure";
-import { TargetGradingFigure } from "@/components/research/target-grading-figure";
-import { research, site } from "@/content/research";
+import { createFileRoute } from "@tanstack/react-router";
+import { ArrowUpRight } from "lucide-react";
+import {
+  PlaceholderChip,
+  FigureSlot,
+  TranscriptDiff,
+} from "@/components/research/research-primitives";
+import { site, copy, patterns } from "@/content/research";
+import { teamMembers } from "@/content/team";
+import { PipelineSection } from "@/components/research/pipeline-section";
+import { GraderSection } from "@/components/research/grader-section";
+import { roundOneData, percent } from "@/lib/round-one-data";
+import { ResultsSections } from "@/components/research/results-sections";
 
+const count = (value: number) => value.toLocaleString("en-US");
+
+const title = "CodeSwitch Bench: Evaluating Speech-to-Text Models on Code-Switched Speech";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `${research.title} — ${site.name}` },
+      { title },
       { name: "description", content: site.description },
-      { property: "og:title", content: research.title },
+      { property: "og:title", content: title },
       { property: "og:description", content: site.description },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Index,
+  component: Showcase,
 });
 
-const sections = [
-  ["introduction", "Introduction"],
-  ["related-work", "Related work"],
-  ["dataset-design", "Dataset construction"],
-  ["methodology", "Evaluation methodology"],
-  ["results", "Results"],
-  ["discussion", "Discussion"],
-  ["limitations", "Limitations and ethics"],
-  ["conclusion", "Conclusion"],
-] as const;
-
-function ReportContents({ className }: { className: string }) {
+export function Showcase() {
+  const isolatedMisses = roundOneData?.only_key_wrong;
+  const mesOutputs = roundOneData?.case_mes;
+  const mesFailures = mesOutputs?.filter((row) => !row.pass_adjudicated).length;
   return (
-    <nav className={`report-contents ${className}`} aria-label="Report contents">
-      <h2>Contents</h2>
-      <ol>
-        {sections.map(([id, label]) => (
-          <li key={id}>
-            <a href={`#${id}`}>{label}</a>
-          </li>
+    <main className="showcase-page" id="top">
+      <section className="showcase-hero" aria-labelledby="page-title">
+        <p className="eyebrow">Frontier AI Evals · Voice track · Team #42</p>
+        <h1 id="page-title">{title}</h1>
+        <p className="paper-authors">{teamMembers.map((member) => member.name).join(", ")}</p>
+        <div className="paper-abstract">
+          <h2 className="abstract-title">Abstract</h2>
+          <p className="hero-intro">
+            CodeSwitch Bench evaluates switched-word recovery in multilingual speech-to-text
+            systems. The benchmark distinguishes target-word recovery from overall transcription
+            accuracy. Round 1 uses synthesized audio; human-recorded audio and semantic grading
+            remain in progress.
+          </p>
+          {isolatedMisses && (
+            <div className="hero-finding">
+              <p>
+                <strong>{percent(isolatedMisses.share)}</strong> of failed Spanish and Indonesian
+                transcripts missed only the switched word.
+              </p>
+              <p className="small-note">
+                {count(isolatedMisses.latin_failures_only_key_wrong)} of{" "}
+                {count(isolatedMisses.latin_failures)} failed transcripts ·{" "}
+                {isolatedMisses.n_models} models · TTS audio
+              </p>
+            </div>
+          )}
+        </div>
+        <div className="text-links">
+          <a href={site.repo}>
+            GitHub repo <ArrowUpRight size={15} aria-hidden="true" />
+          </a>
+        </div>
+        <TranscriptDiff />
+      </section>
+      <section className="showcase-section" id="problem" aria-labelledby="problem-title">
+        <h2 id="problem-title">1. Problem</h2>
+        {copy.problem.map((p) => (
+          <p key={p}>{p}</p>
         ))}
-      </ol>
-      <ul className="report-contents-extras">
-        <li>
-          <a href="#references">References and materials</a>
-        </li>
-        <li>
-          <a href="#team">Team</a>
-        </li>
-      </ul>
-    </nav>
-  );
-}
-
-function Index() {
-  return (
-    <main className="report-shell">
-      <aside className="report-outline">
-        <ReportContents className="report-desktop-contents" />
-      </aside>
-      <article className="report-page" aria-labelledby="report-title">
-        <header className="report-header">
-          <p className="report-kicker">{site.event} · Research report</p>
-          <h1 id="report-title">{research.title}</h1>
-          <p className="report-byline">
-            {site.name} <span aria-hidden="true">·</span> {site.date}
-          </p>
-          <p className="report-status">
-            Working draft. Figures use illustrative data; measured results are pending.
-          </p>
-        </header>
-
-        <section className="report-abstract" aria-labelledby="abstract-title">
-          <h2 id="abstract-title">Abstract</h2>
-          <p>{research.abstract}</p>
-        </section>
-
-        <ReportContents className="report-inline-contents" />
-
-        <section className="report-section" id="introduction" aria-labelledby="problem">
-          <h2 id="problem">1. Introduction</h2>
-          {research.introduction.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <blockquote className="report-question">{research.question}</blockquote>
-          <PairedContextFigure number="1" />
-        </section>
-
-        <section className="report-section" id="related-work" aria-labelledby="related-title">
-          <h2 id="related-title">2. Related work</h2>
-          {research.related.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </section>
-
-        <section
-          className="report-section"
-          id="dataset-design"
-          aria-labelledby="dataset-design-title"
-        >
-          <h2 id="dataset-design-title">3. Dataset construction</h2>
-          {research.dataset.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <table className="research-table report-table">
-            <caption>Table 1. Proposed conditions for the primary matched-pair comparison.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Condition</th>
-                <th scope="col">Design</th>
-              </tr>
-            </thead>
-            <tbody>
-              {research.dataset.conditions.map((condition) => (
-                <tr key={condition.name}>
-                  <th scope="row">{condition.name}</th>
-                  <td>{condition.description}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p>
-            Proposed coverage and publication requirements are described in the{" "}
-            <Link to="/dataset">dataset notes</Link>.
-          </p>
-        </section>
-
-        <section className="report-section" id="methodology" aria-labelledby="methodology-title">
-          <h2 id="methodology-title">4. Evaluation methodology</h2>
-          {research.methodology.paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-          <dl className="report-metric-definitions">
-            {research.methodology.metrics.map((metric) => (
-              <div key={metric.name}>
-                <dt>{metric.name}</dt>
+        {roundOneData ? (
+          <>
+            <dl className="problem-stats">
+              <div>
+                <dt>{count(roundOneData.overview.scripts)}</dt>
+                <dd>scripts, across five languages and five patterns</dd>
+              </div>
+              <div>
+                <dt>{roundOneData.overview.models}</dt>
+                <dd>models evaluated · two have partial coverage</dd>
+              </div>
+              <div>
+                <dt>
+                  {mesFailures}/{mesOutputs?.length}
+                </dt>
                 <dd>
-                  <strong>{metric.question}</strong>
-                  <p>{metric.detail}</p>
+                  models failed the <em lang="es">mes</em> case
                 </dd>
               </div>
-            ))}
-          </dl>
-          <TargetRecoveryFigure number="2" />
-          <h3>Accepted representations</h3>
-          <p>{research.methodology.recovery}</p>
-          <TargetGradingFigure number="3" />
-          <h3>Paired comparison</h3>
-          <p>{research.methodology.comparison}</p>
-          <h3>Aggregation and current data</h3>
-          <p>{research.methodology.scoring}</p>
-        </section>
-
-        <section className="report-section" id="results" aria-labelledby="results-title">
-          <h2 id="results-title">5. Results</h2>
-          <p>{research.results.description}</p>
-          <ResultsPreview number="4" />
-          <h3>Planned analysis</h3>
-          <ul>
-            {research.results.planned.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <p>{research.results.next}</p>
-          <p className="report-resource">
-            <Link to="/benchmarks">View interactive results and sample transcripts →</Link>
+            </dl>
+            <p className="small-note">
+              Round 1 is TTS-only. The <em lang="es">mes</em> count includes one pending
+              adjudication, counted as a failure.
+            </p>
+          </>
+        ) : (
+          <p className="small-note">
+            The supplied results are unavailable. No illustrative values are substituted.
           </p>
-        </section>
-
-        <section className="report-section" id="discussion" aria-labelledby="findings">
-          <h2 id="findings">6. Discussion</h2>
-          {research.discussion.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
+        )}
+      </section>
+      <section className="showcase-section" id="patterns" aria-labelledby="patterns-title">
+        <h2 id="patterns-title">2. Switch patterns</h2>
+        <p>
+          Each test is one sentence with one switch. We cover five patterns across five languages:
+          Indonesian, Mandarin, Japanese, Spanish and Korean.
+        </p>
+        <div className="pattern-grid wide-content">
+          {patterns.map((pattern) => (
+            <article key={pattern.id} className="pattern-card">
+              <span className="pattern-id">{pattern.id}</span>
+              <h3>{pattern.name}</h3>
+              <p>{pattern.description}</p>
+              <blockquote lang={"sentenceLang" in pattern ? pattern.sentenceLang : "en"}>
+                {pattern.before}
+                {"pending" in pattern ? (
+                  <PlaceholderChip todo={pattern.pending} label={pattern.target} />
+                ) : (
+                  <span className="target-word" lang={pattern.lang}>
+                    {pattern.target}
+                  </span>
+                )}
+                {pattern.after}
+              </blockquote>
+              <span className="small-note">
+                {pattern.real ? "Round 1 test case" : "Illustrative example"}
+              </span>
+            </article>
           ))}
-        </section>
-
-        <section className="report-section" id="limitations" aria-labelledby="limitations-title">
-          <h2 id="limitations-title">7. Limitations and ethics</h2>
-          <ul>
-            {research.limitations.map((limitation) => (
-              <li key={limitation}>{limitation}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="report-section" id="conclusion" aria-labelledby="conclusion-title">
-          <h2 id="conclusion-title">8. Conclusion</h2>
-          <p>{research.conclusion}</p>
-        </section>
-
-        <section className="report-section" id="references" aria-labelledby="references-title">
-          <h2 id="references-title">References and materials</h2>
-          <ul className="report-references">
-            {research.references.map((reference) => (
-              <li key={reference.url}>
-                <a href={reference.url}>{reference.label}</a>
-              </li>
-            ))}
-          </ul>
-          <h3>Project materials</h3>
-          <dl className="report-materials">
-            <div>
-              <dt>
-                <Link to="/benchmarks">Interactive results</Link>
-              </dt>
-              <dd>
-                Current illustrative figures, comparisons, transcripts, and filtered downloads.
-              </dd>
-            </div>
-            <div>
-              <dt>
-                <Link to="/dataset">Dataset notes</Link>
-              </dt>
-              <dd>Draft coverage, recording provenance, and publication status.</dd>
-            </div>
-            <div>
-              <dt>
-                <a href="https://github.com/cvepo/ai-research-showcase">Website repository</a>
-              </dt>
-              <dd>
-                Source for this presentation. Evaluation code and approved research artifacts will
-                be linked separately.
-              </dd>
-            </div>
-          </dl>
-        </section>
-
-        <TeamSection />
-
-        <footer className="report-footer">
-          <span>
-            {site.name} · {site.event}
-          </span>
-          <span>Working draft · {site.date}</span>
-          <a href="#report-title">Back to top ↑</a>
-        </footer>
-      </article>
+        </div>
+        <p className="small-note">
+          Illustrative examples will be replaced with real test cases.{" "}
+          <PlaceholderChip
+            todo="Swap in one real example per pattern from tasks/"
+            label="Dataset examples pending"
+          />
+        </p>
+        <FigureSlot
+          id="FIG-01"
+          title="Coverage across patterns and languages"
+          caption="Every pattern is tested in every language."
+        />
+      </section>
+      <section className="showcase-section" id="design" aria-labelledby="design-title">
+        <h2 id="design-title">3. Test design</h2>
+        {copy.design.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+        <div className="sentence-comparison">
+          <div>
+            <h3>Predictable</h3>
+            <p>
+              See you at the end of the <span className="target-word">month</span>.
+            </p>
+            <span className="small-note">Guessable from context. What we avoid.</span>
+          </div>
+          <div>
+            <h3>Low-predictability</h3>
+            <p>
+              <PlaceholderChip
+                todo="Pick one real low-predictability sentence from the dataset"
+                label="Dataset example"
+              />
+            </p>
+            <span className="small-note">Has to be heard. What we use.</span>
+          </div>
+        </div>
+      </section>
+      <PipelineSection />
+      <GraderSection />
+      <ResultsSections />
+      <section className="showcase-section team-section" id="team" aria-labelledby="team-title">
+        <h2 id="team-title">11. Team</h2>
+        <p>
+          {site.event}
+          <br />
+          {site.date}
+        </p>
+        <ul className="team-list">
+          {teamMembers.map(({ name }) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+      </section>
+      <footer className="showcase-footer">
+        <span>CodeSwitch Bench · Work in progress</span>
+        <a href="#top">Back to top ↑</a>
+      </footer>
     </main>
   );
 }
