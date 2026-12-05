@@ -17,8 +17,16 @@ export function ViewportTooltip({
     const dismiss = (event: KeyboardEvent) => {
       if (event.key === "Escape") setDismissed(true);
     };
+    const dismissOnMove = () => setDismissed(true);
     document.addEventListener("keydown", dismiss);
-    return () => document.removeEventListener("keydown", dismiss);
+    // A static portal must not retain a score for a bar scrolled out of view.
+    document.addEventListener("scroll", dismissOnMove, true);
+    window.addEventListener("resize", dismissOnMove);
+    return () => {
+      document.removeEventListener("keydown", dismiss);
+      document.removeEventListener("scroll", dismissOnMove, true);
+      window.removeEventListener("resize", dismissOnMove);
+    };
   }, []);
   if (dismissed || typeof document === "undefined") return null;
   const element = viewport.current;

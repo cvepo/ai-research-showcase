@@ -6,6 +6,17 @@ import { ViewportTooltip } from "@/components/benchmark/viewport-tooltip";
 afterEach(cleanup);
 
 describe("Scrollable chart tooltip", () => {
+  it("dismisses when the hovered model scrolls away", () => {
+    const viewport = createRef<HTMLDivElement>();
+    render(
+      <div ref={viewport} data-testid="scroll-pane">
+        <ViewportTooltip viewport={viewport}>Offscreen model score</ViewportTooltip>
+      </div>,
+    );
+    expect(screen.getByRole("tooltip")).toBeInTheDocument();
+    fireEvent.scroll(screen.getByTestId("scroll-pane"));
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+  });
   it("escapes the clipping container, fits the viewport and dismisses with Escape", () => {
     const viewport = createRef<HTMLDivElement>();
     render(

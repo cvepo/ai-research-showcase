@@ -117,7 +117,13 @@ export function AccuracyChart({
                       stroke="var(--border)"
                       strokeDasharray="2 5"
                     />
-                    <XAxis type="number" hide domain={[0, 1]} ticks={[0, 0.25, 0.5, 0.75, 1]} />
+                    <XAxis
+                      type="number"
+                      hide
+                      domain={[0, 1]}
+                      ticks={[0, 0.25, 0.5, 0.75, 1]}
+                      interval={0}
+                    />
                     <YAxis
                       type="category"
                       dataKey="name"
