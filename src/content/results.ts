@@ -95,8 +95,3 @@ export const benchmarkDataLayout = [
     contents: "Pass rates with 95% CIs by model, language, pattern, source, hint",
   },
 ] as const;
-
-export const benchmarkLinks = {
-  repository: "https://github.com/JoshD94/codeswitch-bench",
-  dashboard: "https://codeswitch-bench.vercel.app",
-} as const;

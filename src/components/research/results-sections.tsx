@@ -1,8 +1,8 @@
 import { PlaceholderChip, TranscriptDiff } from "@/components/research/research-primitives";
+import { site } from "@/content/research";
 import {
   benchmarkDataLayout,
   benchmarkLimitations,
-  benchmarkLinks,
   miniFiftyPrompt,
   reproductionCommands,
   testSets,
@@ -405,10 +405,7 @@ export function ReproduceSection() {
         </table>
       </div>
       <div className="results-resource-links">
-        <a href={benchmarkLinks.repository}>
-          GitHub repo <span aria-hidden="true">↗</span>
-        </a>
-        <a href={benchmarkLinks.dashboard}>
+        <a href={site.dashboard}>
           Data dashboard <span aria-hidden="true">↗</span>
         </a>
       </div>
