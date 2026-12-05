@@ -733,7 +733,8 @@ caption {
     padding-top: 0;
   }
   .showcase-section {
-    padding-top: 36px;
+    margin-top: 36px;
+    padding-top: 0;
   }
   .wide-content,
   .figure-featured {

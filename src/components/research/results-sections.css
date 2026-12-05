@@ -388,3 +388,34 @@
     font-size: 12px;
   }
 }
+
+@media print {
+  .results-chart-scroll,
+  .results-table-scroll {
+    overflow: visible;
+  }
+
+  .results-rate-chart,
+  .results-paired-chart,
+  .results-scatter-chart,
+  .results-data-table,
+  .results-case-table td:nth-child(2) {
+    min-width: 0;
+  }
+
+  .results-data-table {
+    table-layout: fixed;
+    font-size: 9px;
+  }
+
+  .results-data-table th,
+  .results-data-table td {
+    overflow-wrap: anywhere;
+    padding-right: 8px;
+  }
+
+  .results-commands {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
