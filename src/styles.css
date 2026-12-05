@@ -779,6 +779,12 @@ caption {
     margin-top: 36px;
     padding-top: 0;
   }
+  .showcase-footer {
+    margin-top: 24px;
+    padding: 12px 0 0;
+    break-before: avoid;
+    break-inside: avoid;
+  }
   .wide-content,
   .figure-featured {
     width: 100%;
