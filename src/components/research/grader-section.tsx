@@ -61,35 +61,53 @@ export function GraderSection() {
         </div>
       </div>
       <div className="pg-table-scroll" role="region" aria-label="Grading example" tabIndex={0}>
-        <table className="pg-table" aria-describedby="grading-example-note">
+        <table
+          role="table"
+          className="pg-table pg-grading-table"
+          aria-describedby="grading-example-note"
+        >
           <caption>Illustrative grades for transcript variants of the same target</caption>
-          <thead>
-            <tr>
-              <th scope="col">Target</th>
-              <th scope="col">Model output</th>
-              <th scope="col">Strict</th>
-              <th scope="col">Lenient</th>
-              <th scope="col">Adjudicated</th>
-              <th scope="col">Semantic</th>
-            </tr>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">
+                Target
+              </th>
+              <th role="columnheader" scope="col">
+                Model output
+              </th>
+              <th role="columnheader" scope="col">
+                Strict
+              </th>
+              <th role="columnheader" scope="col">
+                Lenient
+              </th>
+              <th role="columnheader" scope="col">
+                Adjudicated
+              </th>
+              <th role="columnheader" scope="col">
+                Semantic
+              </th>
+              </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {grader.examples.map((example) => (
-              <tr key={example.output ?? "omitted"}>
-                <th scope="row">
+              <tr role="row" key={example.output ?? "omitted"}>
+                <th role="rowheader" scope="row" data-label="Target">
                   <i lang="es">mes</i>
                 </th>
-                <td>{example.output ?? <i>(omitted)</i>}</td>
-                <td>
+                <td role="cell" data-label="Model output">
+                  {example.output ?? <i>(omitted)</i>}
+                </td>
+                <td role="cell" data-label="Strict">
                   <GradeResult pass={example.strict} />
                 </td>
-                <td>
+                <td role="cell" data-label="Lenient">
                   <GradeResult pass={example.lenient} />
                 </td>
-                <td>
+                <td role="cell" data-label="Adjudicated">
                   <GradeResult pass={example.adjudicated} />
                 </td>
-                <td>
+                <td role="cell" data-label="Semantic">
                   <GradeResult pass={example.semantic} />
                 </td>
               </tr>
