@@ -551,6 +551,25 @@
 }
 
 @media print {
+  .results-measured-figure {
+    margin-block: 24px;
+    padding-block: 12px;
+  }
+
+  .results-measured-figure > header {
+    margin-bottom: 12px;
+  }
+
+  .results-chart-row,
+  .results-error-row {
+    padding-block: 4px;
+  }
+
+  /* The charts already print exact values; avoid duplicating them as disclosure tables. */
+  .results-data-details {
+    display: none;
+  }
+
   .results-row-chart,
   .results-error-comparison {
     font-size: 8pt;
@@ -578,6 +597,8 @@
   }
 
   .results-measured-figure figcaption {
+    margin-top: 12px;
+    padding-top: 10px;
     break-before: avoid;
   }
 
