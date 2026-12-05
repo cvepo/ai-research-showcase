@@ -1,0 +1,564 @@
+{
+  "metadata": {
+    "datasetVersion": "illustrative-v0.1",
+    "runId": "design-preview",
+    "isDemo": true,
+    "metricDefinitions": {
+      "wer": "Corpus word errors / reference words. Fixture values are synthetic and not derived from these example transcripts.",
+      "cer": "Corpus character errors / reference characters. Failed runs are excluded from scoring and reported separately in this fixture only."
+    }
+  },
+  "models": [
+    {
+      "id": "demo-1",
+      "name": "Atlas Speech",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-2",
+      "name": "Lark ASR",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-3",
+      "name": "Echo Transcribe",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    },
+    {
+      "id": "demo-4",
+      "name": "Orion Speech",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "proprietary"
+    },
+    {
+      "id": "demo-5",
+      "name": "Finch Multilingual",
+      "provider": "Fictional model",
+      "version": "design-fixture",
+      "access": "open_weight"
+    }
+  ],
+  "samples": [
+    {
+      "id": "example-01",
+      "languagePair": "en-vi",
+      "switchType": "english_to_foreign_word",
+      "audioSource": "synthetic",
+      "reference": "I want to eat phở tonight."
+    },
+    {
+      "id": "example-02",
+      "languagePair": "en-vi",
+      "switchType": "foreign_to_english_word",
+      "audioSource": "synthetic",
+      "reference": "Hôm nay mình có một meeting."
+    },
+    {
+      "id": "example-03",
+      "languagePair": "en-vi",
+      "switchType": "phrase",
+      "audioSource": "synthetic",
+      "reference": "I went out for lunch, rồi mình đi học."
+    },
+    {
+      "id": "example-04",
+      "languagePair": "en-es",
+      "switchType": "english_to_foreign_word",
+      "audioSource": "synthetic",
+      "reference": "We should meet at the biblioteca."
+    },
+    {
+      "id": "example-05",
+      "languagePair": "en-es",
+      "switchType": "foreign_to_english_word",
+      "audioSource": "synthetic",
+      "reference": "Necesito enviar un email mañana."
+    },
+    {
+      "id": "example-06",
+      "languagePair": "en-es",
+      "switchType": "phrase",
+      "audioSource": "synthetic",
+      "reference": "I can help, pero necesito más tiempo."
+    }
+  ],
+  "evaluations": [
+    {
+      "modelId": "demo-1",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 1,
+        "referenceWords": 10,
+        "characterErrors": 3,
+        "referenceCharacters": 50
+      },
+      "metrics": {
+        "wer": 0.1,
+        "cer": 0.06
+      }
+    },
+    {
+      "modelId": "demo-2",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat four tonight.",
+      "counts": {
+        "wordErrors": 2,
+        "referenceWords": 10,
+        "characterErrors": 6,
+        "referenceCharacters": 50
+      },
+      "metrics": {
+        "wer": 0.2,
+        "cer": 0.12
+      }
+    },
+    {
+      "modelId": "demo-3",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 3,
+        "referenceWords": 10,
+        "characterErrors": 9,
+        "referenceCharacters": 50
+      },
+      "metrics": {
+        "wer": 0.3,
+        "cer": 0.18
+      }
+    },
+    {
+      "modelId": "demo-4",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat four tonight.",
+      "counts": {
+        "wordErrors": 4,
+        "referenceWords": 10,
+        "characterErrors": 12,
+        "referenceCharacters": 50
+      },
+      "metrics": {
+        "wer": 0.4,
+        "cer": 0.24
+      }
+    },
+    {
+      "modelId": "demo-5",
+      "sampleId": "example-01",
+      "status": "ok",
+      "prediction": "I want to eat phở tonight.",
+      "counts": {
+        "wordErrors": 5,
+        "referenceWords": 10,
+        "characterErrors": 15,
+        "referenceCharacters": 50
+      },
+      "metrics": {
+        "wer": 0.5,
+        "cer": 0.3
+      }
+    },
+    {
+      "modelId": "demo-1",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một mít tinh.",
+      "counts": {
+        "wordErrors": 2,
+        "referenceWords": 12,
+        "characterErrors": 7,
+        "referenceCharacters": 60
+      },
+      "metrics": {
+        "wer": 0.16666666666666666,
+        "cer": 0.11666666666666667
+      }
+    },
+    {
+      "modelId": "demo-2",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 3,
+        "referenceWords": 12,
+        "characterErrors": 10,
+        "referenceCharacters": 60
+      },
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.16666666666666666
+      }
+    },
+    {
+      "modelId": "demo-3",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một mít tinh.",
+      "counts": {
+        "wordErrors": 4,
+        "referenceWords": 12,
+        "characterErrors": 13,
+        "referenceCharacters": 60
+      },
+      "metrics": {
+        "wer": 0.3333333333333333,
+        "cer": 0.21666666666666667
+      }
+    },
+    {
+      "modelId": "demo-4",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một meeting.",
+      "counts": {
+        "wordErrors": 5,
+        "referenceWords": 12,
+        "characterErrors": 16,
+        "referenceCharacters": 60
+      },
+      "metrics": {
+        "wer": 0.4166666666666667,
+        "cer": 0.26666666666666666
+      }
+    },
+    {
+      "modelId": "demo-5",
+      "sampleId": "example-02",
+      "status": "ok",
+      "prediction": "Hôm nay mình có một mít tinh.",
+      "counts": {
+        "wordErrors": 6,
+        "referenceWords": 12,
+        "characterErrors": 19,
+        "referenceCharacters": 60
+      },
+      "metrics": {
+        "wer": 0.5,
+        "cer": 0.31666666666666665
+      }
+    },
+    {
+      "modelId": "demo-1",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 3,
+        "referenceWords": 14,
+        "characterErrors": 11,
+        "referenceCharacters": 70
+      },
+      "metrics": {
+        "wer": 0.21428571428571427,
+        "cer": 0.15714285714285714
+      }
+    },
+    {
+      "modelId": "demo-2",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch.",
+      "counts": {
+        "wordErrors": 4,
+        "referenceWords": 14,
+        "characterErrors": 14,
+        "referenceCharacters": 70
+      },
+      "metrics": {
+        "wer": 0.2857142857142857,
+        "cer": 0.2
+      }
+    },
+    {
+      "modelId": "demo-3",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 5,
+        "referenceWords": 14,
+        "characterErrors": 17,
+        "referenceCharacters": 70
+      },
+      "metrics": {
+        "wer": 0.35714285714285715,
+        "cer": 0.24285714285714285
+      }
+    },
+    {
+      "modelId": "demo-4",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch.",
+      "counts": {
+        "wordErrors": 6,
+        "referenceWords": 14,
+        "characterErrors": 20,
+        "referenceCharacters": 70
+      },
+      "metrics": {
+        "wer": 0.42857142857142855,
+        "cer": 0.2857142857142857
+      }
+    },
+    {
+      "modelId": "demo-5",
+      "sampleId": "example-03",
+      "status": "ok",
+      "prediction": "I went out for lunch, rồi mình đi học.",
+      "counts": {
+        "wordErrors": 7,
+        "referenceWords": 14,
+        "characterErrors": 23,
+        "referenceCharacters": 70
+      },
+      "metrics": {
+        "wer": 0.5,
+        "cer": 0.32857142857142857
+      }
+    },
+    {
+      "modelId": "demo-1",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the library.",
+      "counts": {
+        "wordErrors": 1,
+        "referenceWords": 16,
+        "characterErrors": 6,
+        "referenceCharacters": 80
+      },
+      "metrics": {
+        "wer": 0.0625,
+        "cer": 0.075
+      }
+    },
+    {
+      "modelId": "demo-2",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 2,
+        "referenceWords": 16,
+        "characterErrors": 9,
+        "referenceCharacters": 80
+      },
+      "metrics": {
+        "wer": 0.125,
+        "cer": 0.1125
+      }
+    },
+    {
+      "modelId": "demo-3",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the library.",
+      "counts": {
+        "wordErrors": 3,
+        "referenceWords": 16,
+        "characterErrors": 12,
+        "referenceCharacters": 80
+      },
+      "metrics": {
+        "wer": 0.1875,
+        "cer": 0.15
+      }
+    },
+    {
+      "modelId": "demo-4",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the biblioteca.",
+      "counts": {
+        "wordErrors": 4,
+        "referenceWords": 16,
+        "characterErrors": 15,
+        "referenceCharacters": 80
+      },
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.1875
+      }
+    },
+    {
+      "modelId": "demo-5",
+      "sampleId": "example-04",
+      "status": "ok",
+      "prediction": "We should meet at the library.",
+      "counts": {
+        "wordErrors": 5,
+        "referenceWords": 16,
+        "characterErrors": 18,
+        "referenceCharacters": 80
+      },
+      "metrics": {
+        "wer": 0.3125,
+        "cer": 0.225
+      }
+    },
+    {
+      "modelId": "demo-1",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 2,
+        "referenceWords": 18,
+        "characterErrors": 10,
+        "referenceCharacters": 90
+      },
+      "metrics": {
+        "wer": 0.1111111111111111,
+        "cer": 0.1111111111111111
+      }
+    },
+    {
+      "modelId": "demo-2",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar mañana.",
+      "counts": {
+        "wordErrors": 3,
+        "referenceWords": 18,
+        "characterErrors": 13,
+        "referenceCharacters": 90
+      },
+      "metrics": {
+        "wer": 0.16666666666666666,
+        "cer": 0.14444444444444443
+      }
+    },
+    {
+      "modelId": "demo-3",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 4,
+        "referenceWords": 18,
+        "characterErrors": 16,
+        "referenceCharacters": 90
+      },
+      "metrics": {
+        "wer": 0.2222222222222222,
+        "cer": 0.17777777777777778
+      }
+    },
+    {
+      "modelId": "demo-4",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar mañana.",
+      "counts": {
+        "wordErrors": 5,
+        "referenceWords": 18,
+        "characterErrors": 19,
+        "referenceCharacters": 90
+      },
+      "metrics": {
+        "wer": 0.2777777777777778,
+        "cer": 0.2111111111111111
+      }
+    },
+    {
+      "modelId": "demo-5",
+      "sampleId": "example-05",
+      "status": "ok",
+      "prediction": "Necesito enviar un email mañana.",
+      "counts": {
+        "wordErrors": 6,
+        "referenceWords": 18,
+        "characterErrors": 22,
+        "referenceCharacters": 90
+      },
+      "metrics": {
+        "wer": 0.3333333333333333,
+        "cer": 0.24444444444444444
+      }
+    },
+    {
+      "modelId": "demo-1",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, I need more time.",
+      "counts": {
+        "wordErrors": 3,
+        "referenceWords": 20,
+        "characterErrors": 14,
+        "referenceCharacters": 100
+      },
+      "metrics": {
+        "wer": 0.15,
+        "cer": 0.14
+      }
+    },
+    {
+      "modelId": "demo-2",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 4,
+        "referenceWords": 20,
+        "characterErrors": 17,
+        "referenceCharacters": 100
+      },
+      "metrics": {
+        "wer": 0.2,
+        "cer": 0.17
+      }
+    },
+    {
+      "modelId": "demo-3",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, I need more time.",
+      "counts": {
+        "wordErrors": 5,
+        "referenceWords": 20,
+        "characterErrors": 20,
+        "referenceCharacters": 100
+      },
+      "metrics": {
+        "wer": 0.25,
+        "cer": 0.2
+      }
+    },
+    {
+      "modelId": "demo-4",
+      "sampleId": "example-06",
+      "status": "ok",
+      "prediction": "I can help, pero necesito más tiempo.",
+      "counts": {
+        "wordErrors": 6,
+        "referenceWords": 20,
+        "characterErrors": 23,
+        "referenceCharacters": 100
+      },
+      "metrics": {
+        "wer": 0.3,
+        "cer": 0.23
+      }
+    },
+    {
+      "modelId": "demo-5",
+      "sampleId": "example-06",
+      "status": "failed",
+      "errorCode": "ILLUSTRATIVE_API_FAILURE"
+    }
+  ]
+}

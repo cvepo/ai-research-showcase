@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Research presentation architecture
+- Keep this presentation client-side with static validated exports and no backend: the benchmark runs offline and this site only explores its outputs.
+- Keep provisional narrative in a shared content module and numerical records in a separate export: team copy and results can change independently.
+- Validate benchmark exports through the shared adapter and never fall back from an invalid production export to demo: this prevents fabricated findings.
+- Derive all charts, sample views, coverage counts and downloads through common filters; store explorer selections in typed URL search state so refresh and sharing preserve comparisons.
+- Use scorer denominators for corpus rates and explicitly label rate-only macro averages; never count missing data or failures as zero.

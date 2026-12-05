@@ -1,29 +1,38 @@
-# Welcome to your Lovable project
+# Team #42 — code-switching speech benchmark
 
-This project was built with [Lovable](https://lovable.dev).
+Research presentation draft built with TanStack Start, React, TypeScript, Tailwind v4 and Recharts. No backend, accounts, live inference or paid services.
 
-## Build with Lovable
-
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Run locally
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
 
-## Built with
+## Checks
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+```sh
+bunx vitest run --maxWorkers=2
+bun run build
+```
+
+## Pages
+
+- `/`: six-section provisional research narrative.
+- `/benchmarks`: illustrative WER/CER charts, language and switch-pattern comparisons, searchable model filters, sample inspection and filtered JSON download. Explorer filters and selected samples are shareable in URL search parameters.
+- `/dataset`: honest collection and publication status.
+
+## Replace illustrative data
+
+1. Export approved results using the frontend-facing shape validated in `src/lib/benchmark-data.ts`. An adapter may transform the evaluation harness output; do not rewrite the harness.
+2. Place the export in `src/data/benchmark.json`. Change the single import in `src/lib/benchmark-data.ts` from `demo.json` to `benchmark.json`.
+3. Set `metadata.isDemo` to `false` only for real, verified evaluation results. Add scoring definitions and approved links to metadata. Invalid exports show an unavailable state, never demo fallback.
+4. Cross-check corpus rates, coverage, failure policies and group comparisons with the official scorer. Current aggregation prefers complete scorer denominators and labels rate-only macro averages. Failures/skips are reported separately, not scored as zero. Models with different coverage have explicit scored/eligible counts; this draft does not force a common-sample intersection.
+5. Update name and narrative in `src/content/research.ts`. Verify citations and findings before publishing.
+6. Rebuild and redeploy.
+
+The fixture uses fictional models, synthetic metric values and hypothetical transcripts. Values are **not calculated from those example transcripts**. Language and source labels are illustrative, not confirmed coverage. No public audio has been supplied. There is no switch-accuracy tab because its scoring rule is not agreed. Cost and latency plots await comparable measured data.
+
+## Team handoff
+
+Needed for final publication: approved evaluation export, scorer definitions and failure policy, actual coverage and model settings, reviewed research findings, verified citations, approved audio, public repository/data links and reproduction instructions copied from the real evaluation repository. The final name is undecided.
