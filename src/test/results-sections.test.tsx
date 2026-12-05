@@ -31,7 +31,7 @@ describe("measured results sections", () => {
     expect(round.querySelector('[data-figure-id="FIG-13"]')).not.toBeNull();
     expect(round.querySelector("a[download]")).not.toBeNull();
     const final = container.querySelector<HTMLElement>("#final")!;
-    expect(within(final).getByText("Under construction")).toBeInTheDocument();
+    expect(within(final).getByText(/^Under construction/)).toBeInTheDocument();
     expect(final.querySelector(".results-measured-figure")).toBeNull();
     expect(final.textContent).not.toContain("94%");
     expect(round.textContent).toContain("Human agreement is still pending");
