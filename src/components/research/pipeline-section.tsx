@@ -1,5 +1,6 @@
 import { pipeline } from "@/content/pipeline-grader";
 import summary from "@/data/pipeline-summary.json";
+import { modelName } from "@/lib/model-names";
 import { StatusBadge, UnderConstruction } from "@/components/research/research-primitives";
 import "./pipeline-grader.css";
 
@@ -110,7 +111,7 @@ export function PipelineSection() {
           {summary.fullCoverageModels} models cover all {count(summary.scripts)} clips (
           {count(summary.mainConditionTranscripts)} transcripts). Partial coverage:{" "}
           {summary.partialCoverage
-            .map((model) => `${model.model}, ${count(model.clips)} clips`)
+            .map((model) => `${modelName(model.model)}, ${count(model.clips)} clips`)
             .join("; ")}
           .
         </p>
@@ -118,21 +119,21 @@ export function PipelineSection() {
         <h4>Models evaluated in Round 1</h4>
         <dl>
           <div className="pipeline-model-group">
-            <dt>Via API</dt>
+            <dt>Closed models (API)</dt>
             <dd>
               <ul className="pipeline-model-list" role="list">
-                {summary.apiModels.map((model) => (
-                  <li key={model}>{model}</li>
+                {summary.closedModels.map((model) => (
+                  <li key={model}>{modelName(model)}</li>
                 ))}
               </ul>
             </dd>
           </div>
           <div className="pipeline-model-group">
-            <dt>Additional models</dt>
+            <dt>Open models</dt>
             <dd>
               <ul className="pipeline-model-list" role="list">
-                {summary.additionalModels.map((model) => (
-                  <li key={model}>{model}</li>
+                {summary.openModels.map((model) => (
+                  <li key={model}>{modelName(model)}</li>
                 ))}
               </ul>
             </dd>

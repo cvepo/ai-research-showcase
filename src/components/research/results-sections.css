@@ -424,10 +424,6 @@
   font-size: inherit;
 }
 
-.results-case-table th code {
-  font: inherit;
-}
-
 .results-resource-links {
   display: flex;
   flex-wrap: wrap;

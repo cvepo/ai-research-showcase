@@ -9,6 +9,7 @@ import { site, copy, patterns } from "@/content/research";
 import { teamMembers } from "@/content/team";
 import { PipelineSection } from "@/components/research/pipeline-section";
 import { GraderSection } from "@/components/research/grader-section";
+import { modelName } from "@/lib/model-names";
 import { fullCoverageResults, percent, roundOneData } from "@/lib/round-one-data";
 import { ResultsSections } from "@/components/research/results-sections";
 
@@ -60,7 +61,7 @@ export function Showcase() {
               <ol className="hero-intro abstract-ranking">
                 {topModels.map(({ model, adjudicated }) => (
                   <li key={model}>
-                    {model}: {percent(adjudicated, 2)}
+                    {modelName(model)}: {percent(adjudicated, 2)}
                   </li>
                 ))}
               </ol>

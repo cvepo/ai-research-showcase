@@ -32,9 +32,9 @@ describe("Publication navigation", () => {
         .getAllByRole("listitem")
         .map((item) => item.textContent),
     ).toEqual([
-      "elevenlabs-scribe-v3: 85.68%",
-      "mai-transcribe-2: 85.28%",
-      "gpt-4o-transcribe: 84.88%",
+      "ElevenLabs Scribe v3: 85.68%",
+      "Azure MAI-Transcribe-2: 85.28%",
+      "OpenAI gpt-4o-transcribe: 84.88%",
     ]);
     expect(abstract).not.toHaveTextContent("86.7%");
   });

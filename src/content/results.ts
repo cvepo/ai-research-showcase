@@ -50,7 +50,7 @@ export const benchmarkLimitations = [
   },
   {
     title: "Sensitivity to TTS voice.",
-    body: "The main condition uses ElevenLabs audio, and ElevenLabs Scribe has the highest observed score. In matched runs using OpenAI TTS, scores are lower for every tested model, including ElevenLabs Scribe. Round 1 does not estimate accuracy on human speech.",
+    body: "The main condition uses ElevenLabs audio, and ElevenLabs Scribe v3 has the highest observed score. In matched runs using OpenAI TTS, scores are lower for every tested model, including ElevenLabs Scribe v3. Round 1 does not estimate accuracy on human speech.",
   },
   {
     title: "Incomplete script review.",

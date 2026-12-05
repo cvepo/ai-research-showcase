@@ -5,6 +5,7 @@ import {
   percentagePoints,
   type RoundOneData,
 } from "@/lib/round-one-data";
+import { modelName } from "@/lib/model-names";
 
 type FigureProps = {
   id: string;
@@ -226,7 +227,7 @@ export function LeaderboardFigure({ data }: { data: RoundOneData }) {
   const rows = [...data.leaderboard]
     .sort((a, b) => b.adjudicated - a.adjudicated)
     .map((row) => ({
-      label: row.model,
+      label: modelName(row.model),
       value: row.adjudicated,
       ci: row.adjudicated_ci95,
       n: row.n,
@@ -242,9 +243,9 @@ export function LeaderboardFigure({ data }: { data: RoundOneData }) {
           spelling of every switched phrase. The evaluation uses ElevenLabs TTS without a language
           hint. Whiskers show 95% bootstrap confidence intervals. The intervals for the top four
           models overlap, limiting interpretation of their rank order.{" "}
-          <strong>† Partial coverage:</strong> Soniox covers 1,104 / 1,250 clips (42 unadjudicated
-          outputs counted as failures); Wispr Flow covers 200 / 1,250. The differences in coverage
-          limit direct comparisons.
+          <strong>† Partial coverage:</strong> Soniox stt-async-v6 covers 1,104 / 1,250 clips (42
+          unadjudicated outputs counted as failures); Wispr Flow covers 200 / 1,250. The differences
+          in coverage limit direct comparisons.
         </>
       }
     >
@@ -255,12 +256,14 @@ export function LeaderboardFigure({ data }: { data: RoundOneData }) {
 
 export function GroupFigures({ data }: { data: RoundOneData }) {
   const n = data.overview.pooled_full.n / 5;
-  const patterns = Object.entries(data.by_category.avg_adjudicated).map(([label, value]) => ({
-    label: `Pattern ${label}`,
-    value,
-    ci: data.by_category.pooled_ci95[label as keyof typeof data.by_category.pooled_ci95],
-    n,
-  }));
+  const patterns = Object.entries(data.by_category.avg_adjudicated)
+    .map(([label, value]) => ({
+      label: `Pattern ${label}`,
+      value,
+      ci: data.by_category.pooled_ci95[label as keyof typeof data.by_category.pooled_ci95],
+      n,
+    }))
+    .sort((a, b) => b.value - a.value);
   const names = { es: "Spanish", id: "Indonesian", ja: "Japanese", ko: "Korean", zh: "Mandarin" };
   const languages = Object.entries(data.by_language.avg_adjudicated)
     .map(([id, value]) => ({
@@ -333,7 +336,7 @@ function PairedRates({
         </div>
         {rows.map((row) => (
           <div className="results-chart-row" key={row.model}>
-            <span className="results-row-label">{row.model}</span>
+            <span className="results-row-label">{modelName(row.model)}</span>
             <div className="results-pair-plot" aria-hidden="true">
               <span
                 className="results-pair-line"
@@ -410,7 +413,7 @@ function PairedRates({
               {rows.map((row) => (
                 <tr role="row" key={row.model}>
                   <th role="rowheader" scope="row">
-                    {row.model}
+                    {modelName(row.model)}
                   </th>
                   <td role="cell" data-label="n">
                     {row.n}
@@ -444,7 +447,7 @@ export function GradingGapFigure({ data }: { data: RoundOneData }) {
     <MeasuredFigure
       id="FIG-07"
       title="Strict and lenient pass rates"
-      caption="Strict and lenient deterministic pass rates by model. Lenient matching also accepts listed romanizations and katakana or hangul forms. Adjudication accepts formatting differences but not translations. Soniox and Wispr Flow have partial coverage. Confidence intervals were not supplied for these deterministic comparisons."
+      caption="Strict and lenient deterministic pass rates by model. Lenient matching also accepts listed romanizations and katakana or hangul forms. Adjudication accepts formatting differences but not translations. Soniox stt-async-v6 and Wispr Flow have partial coverage. Confidence intervals were not supplied for these deterministic comparisons."
     >
       <PairedRates
         before="Strict"
@@ -465,7 +468,7 @@ export function HintFigure({ data }: { data: RoundOneData }) {
     <MeasuredFigure
       id="FIG-08"
       title="Effect of language hints"
-      caption="Evaluations are paired by clip ID within each model. Intervals describe the change in pass rate rather than either condition's pass rate. Gemini 3.5 is excluded because its API did not apply the language options. The Soniox estimate uses 1,050 matched clips, a different denominator from the leaderboard."
+      caption="Evaluations are paired by clip ID within each model. Intervals describe the change in pass rate rather than either condition's pass rate. Gemini 3.5 Transcribe is excluded because its API did not apply the language options. The Soniox stt-async-v6 estimate uses 1,050 matched clips, a different denominator from the leaderboard."
     >
       <PairedRates
         before="No hint"
@@ -488,7 +491,7 @@ export function VoiceFigure({ data }: { data: RoundOneData }) {
     <MeasuredFigure
       id="FIG-13"
       title="Effect of synthetic voice"
-      caption="Changing only the TTS voice reduced pass rates by 18.6–25.4 percentage points for the eight tested models. Evaluations are paired by clip ID without a language hint, and intervals describe the change in pass rate. Gemini and Voxtral use smaller matched subsets. ElevenLabs Scribe also scores lower on OpenAI TTS than on ElevenLabs TTS, the main condition. Stage 2 uses human recordings to assess whether these findings extend to human speech."
+      caption="Changing only the TTS voice reduced pass rates by 18.6–25.4 percentage points for the eight tested models. Evaluations are paired by clip ID without a language hint, and intervals describe the change in pass rate. Gemini 3.5 Transcribe and Mistral Voxtral Mini Transcribe use smaller matched subsets. ElevenLabs Scribe v3 also scores lower on OpenAI TTS than on ElevenLabs TTS, the main condition. Stage 2 uses human recordings to assess whether these findings extend to human speech."
     >
       <PairedRates
         before="ElevenLabs TTS"
@@ -530,7 +533,7 @@ export function ErrorScatterFigure({ data }: { data: RoundOneData }) {
         </div>
         {rows.map((row) => (
           <div className="results-error-row" key={row.model}>
-            <span className="results-row-label">{row.model}</span>
+            <span className="results-row-label">{modelName(row.model)}</span>
             <span className="results-error-cell results-mer-cell">
               <span className="results-mobile-measure">MER ↓</span>
               <RateMark value={row.mean_mer} partial />
@@ -570,7 +573,7 @@ export function ErrorScatterFigure({ data }: { data: RoundOneData }) {
               {rows.map((row) => (
                 <tr role="row" key={row.model}>
                   <th role="rowheader" scope="row">
-                    {row.model}
+                    {modelName(row.model)}
                   </th>
                   <td role="cell" data-label="Mean MER">
                     {percent(row.mean_mer)}
@@ -591,7 +594,8 @@ export function ErrorScatterFigure({ data }: { data: RoundOneData }) {
 export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
   const rows = [...data.case_mes].sort(
     (a, b) =>
-      Number(b.pass_adjudicated) - Number(a.pass_adjudicated) || a.model.localeCompare(b.model),
+      Number(b.pass_adjudicated) - Number(a.pass_adjudicated) ||
+      modelName(a.model).localeCompare(modelName(b.model)),
   );
   return (
     <MeasuredFigure id="FIG-09" title="Model outputs on the same clip" caption={null}>
@@ -604,8 +608,8 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
         <table role="table" className="results-data-table results-case-table">
           <caption>
             All models received the same ElevenLabs TTS clip (es-1a-048) without a language hint.
-            Transcripts preserve original capitalization and punctuation. Soniox produced “mess”;
-            the output is counted as a failure pending adjudication.
+            Transcripts preserve original capitalization and punctuation. Soniox stt-async-v6
+            produced “mess”; the output is counted as a failure pending adjudication.
           </caption>
           <thead role="rowgroup">
             <tr role="row">
@@ -639,7 +643,7 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
               return (
                 <tr role="row" key={row.model}>
                   <th role="rowheader" scope="row">
-                    <code>{row.model}</code>
+                    {modelName(row.model)}
                   </th>
                   <td role="cell" data-label="Raw transcript">
                     {row.text.split(/\b(mess|month|mes)\b/i).map((part, index) =>

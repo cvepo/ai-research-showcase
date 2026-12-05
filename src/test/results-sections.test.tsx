@@ -1,6 +1,7 @@
 import { cleanup, render, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ResultsSections } from "@/components/research/results-sections";
+import { modelName } from "@/lib/model-names";
 import { roundOneData } from "@/lib/round-one-data";
 
 afterEach(cleanup);
@@ -21,7 +22,7 @@ describe("measured results sections", () => {
     expect(container.querySelector("#FIG-03-title")).toHaveTextContent("Model leaderboard");
     expect(section.getByRole("heading", { name: "Worked example" })).toBeInTheDocument();
     expect(study).toHaveTextContent(
-      "ElevenLabs Scribe v3 had a higher adjudicated pass rate than AssemblyAI STT 3.7 on the same set of scripts (85.68% vs. 74.32%). On this clip, however, Scribe translated the target as “month”, while AssemblyAI recovered mes.",
+      "ElevenLabs Scribe v3 had a higher adjudicated pass rate than AssemblyAI Universal 3.7 on the same set of scripts (85.68% vs. 74.32%). On this clip, however, Scribe translated the target as “month”, while AssemblyAI recovered mes.",
     );
     expect(study).toHaveTextContent("Both yield a mixed error rate (MER) of 9.09%");
     expect(
@@ -39,11 +40,11 @@ describe("measured results sections", () => {
     expect(rows).toHaveLength(23);
     for (const output of roundOneData!.case_mes) {
       const row = rows.find(
-        (candidate) => candidate.querySelector("th")?.textContent === output.model,
+        (candidate) => candidate.querySelector("th")?.textContent === modelName(output.model),
       )!;
       expect(row.querySelectorAll("td")[0]!.textContent).toBe(output.text);
     }
-    const pending = rows.find((row) => row.textContent?.includes("soniox-stt-async"))!;
+    const pending = rows.find((row) => row.textContent?.includes("Soniox stt-async-v6"))!;
     expect(pending.textContent).toContain("Pending (counted as fail)");
     expect(pending.querySelector("mark")?.className).toContain("pending");
     expect(container.querySelector("#case-study")?.textContent).toContain("21 of 23 models failed");
@@ -52,6 +53,19 @@ describe("measured results sections", () => {
         "The phonetic substitution changes the target’s meaning. The translation preserves the meaning but not the spoken word.",
       ).tagName,
     ).toBe("FIGCAPTION");
+  });
+
+  it("orders Figure 05 from highest to lowest pass rate in the chart and table", () => {
+    const { getByRole } = render(<ResultsSections />);
+    const figure = getByRole("figure", { name: "Pass rate by switching pattern" });
+    const expected = ["Pattern 2b", "Pattern 3", "Pattern 2a", "Pattern 1b", "Pattern 1a"];
+
+    expect(
+      Array.from(figure.querySelectorAll(".results-row-label"), (label) => label.textContent),
+    ).toEqual(expected);
+    expect(Array.from(figure.querySelectorAll("tbody th"), (label) => label.textContent)).toEqual(
+      expected,
+    );
   });
 
   it("distinguishes the measured screening figures from unfinished final human results", () => {
