@@ -115,7 +115,7 @@ export function PairedContextFigure({ number = "1" }: { number?: string }) {
                   )}
                 </p>
                 <p className="sr-only example-static-output">
-                  <span lang={context.lang}>{context.prediction.join(context.separator)}</span>.{" "}
+                  <span lang={context.lang}>{context.prediction.join(context.separator)}</span>{" "}
                   Target {outcome}.
                 </p>
                 <p
