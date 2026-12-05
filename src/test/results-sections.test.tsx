@@ -68,7 +68,7 @@ describe("measured results sections", () => {
     );
   });
 
-  it("distinguishes the measured screening figures from unfinished final human results", () => {
+  it("keeps the Round 1 screening figures in the Round 1 section", () => {
     const { container } = render(<ResultsSections />);
     const round = container.querySelector("#round1")!;
     expect(round.textContent).toContain("86.7%");
@@ -78,11 +78,29 @@ describe("measured results sections", () => {
     expect(round.textContent).toContain("26,250");
     expect(round.querySelector('[data-figure-id="FIG-13"]')).not.toBeNull();
     expect(round.querySelector("a[download]")).not.toBeNull();
-    const final = container.querySelector<HTMLElement>("#final")!;
-    expect(within(final).getByText(/^Under construction/)).toBeInTheDocument();
-    expect(final.querySelector(".results-measured-figure")).toBeNull();
-    expect(final.textContent).not.toContain("94%");
     expect(round.textContent).toContain("Human agreement is still pending");
+  });
+
+  it("reports the submitted Mini-50 set and its agreement with the full benchmark", () => {
+    const { container } = render(<ResultsSections />);
+    const final = container.querySelector<HTMLElement>("#final")!;
+    expect(final.textContent).not.toMatch(/under construction|pending/i);
+    expect(within(final).getByRole("table").querySelectorAll("tbody tr")).toHaveLength(3);
+    expect(final.textContent).toContain("removed 178 sentences that fewer than 3 models pass");
+    expect(final.textContent).toContain(
+      "Kendall τ = 0.849, mean absolute error 4.2 percentage points",
+    );
+    expect(final.textContent).toContain(
+      "range from 92% (ElevenLabs Scribe v3) to 24% (Omnilingual CTC 300M)",
+    );
+    const figure = final.querySelector('[data-figure-id="FIG-14"]')!;
+    const rows = figure.querySelectorAll(".results-chart-row");
+    expect(rows).toHaveLength(20);
+    expect(rows[0]!.querySelector(".results-row-value")).toHaveTextContent(/85\.7%.*→.*92%/);
+    expect(figure.querySelector("figcaption")).toHaveTextContent("Kendall τ = 0.989");
+    expect(final.textContent).toContain(
+      "preserves the ranking of models, not their absolute scores",
+    );
   });
 });
 

@@ -1,6 +1,8 @@
 import { Check, X } from "lucide-react";
 import { grader } from "@/content/pipeline-grader";
-import { PlaceholderChip, UnderConstruction } from "@/components/research/research-primitives";
+import { finalBenchmarkData } from "@/lib/final-benchmark-data";
+import { percent } from "@/lib/round-one-data";
+import { GraderLayersFigure } from "./final-benchmark-figures";
 import "./pipeline-grader.css";
 
 function GradeResult({ pass }: { pass: boolean }) {
@@ -44,21 +46,20 @@ export function GraderSection() {
           </div>
           <p className="example-cjk">{grader.lenient.description}</p>
         </article>
-        <div>
-          <UnderConstruction
-            title={grader.semantic.title}
-            description={grader.semantic.description}
-            items={[...grader.semantic.steps]}
-          >
-            <p>
-              <span className="grader-method">LLM judge</span>
-            </p>
-            <p>{grader.semantic.progress}</p>
-            <p>
-              <PlaceholderChip {...grader.semantic.placeholder} />
-            </p>
-          </UnderConstruction>
-        </div>
+        <article className="grader-card" aria-labelledby="adjudicated-title">
+          <div className="grader-card-heading">
+            <h3 id="adjudicated-title">{grader.adjudicator.title}</h3>
+            <span className="grader-method">{grader.adjudicator.method}</span>
+          </div>
+          <p>{grader.adjudicator.description}</p>
+        </article>
+        <article className="grader-card" aria-labelledby="semantic-title">
+          <div className="grader-card-heading">
+            <h3 id="semantic-title">{grader.semantic.title}</h3>
+            <span className="grader-method">{grader.semantic.method}</span>
+          </div>
+          <p>{grader.semantic.description}</p>
+        </article>
       </div>
       <div className="pg-table-scroll" role="region" aria-label="Grading example" tabIndex={0}>
         <table
@@ -117,10 +118,49 @@ export function GraderSection() {
       </div>
       <p className="pg-table-note" id="grading-example-note">
         These examples illustrate the grading rules and do not represent measured model results.
-        Semantic outcomes reflect the intended rule; validation of the semantic judge is in
-        progress.
+        Semantic outcomes reflect the intended rule.
       </p>
       <p>{grader.secondary}</p>
+      <GraderValidation />
     </section>
+  );
+}
+
+function GraderValidation() {
+  const data = finalBenchmarkData?.grader;
+  return (
+    <div className="grader-validation" aria-labelledby="grader-validation-title">
+      <h3 id="grader-validation-title">{grader.validation.title}</h3>
+      {data ? (
+        <>
+          <p>{grader.validation.intro}</p>
+          <GraderLayersFigure data={data} />
+          <ul className="grader-validation-list">
+            <li>
+              <strong>Agreement between models.</strong> On a stratified sample of{" "}
+              {data.llm_agreement.sample_n} transcripts, the Claude Haiku 5.5 adjudicator agreed
+              with an independent Claude Opus 5.5 pass on {percent(data.llm_agreement.agreement)} of
+              verdicts (Cohen’s κ = {data.llm_agreement.kappa.toFixed(2)}).
+            </li>
+            <li>
+              <strong>Task validation.</strong> A validation script checked all{" "}
+              {data.task_validation.rows.toLocaleString("en-US")} task rows:{" "}
+              {data.task_validation.errors} errors, {data.task_validation.flagged_for_review}{" "}
+              flagged for native-speaker review.
+            </li>
+            <li>
+              <strong>Spanish review.</strong> Chimdi Ejiogu reviewed the Spanish set and proposed{" "}
+              {data.spanish_review.proposed} changes; {data.spanish_review.applied} were applied and{" "}
+              {data.spanish_review.reverted} were reverted with documented reasons.
+            </li>
+          </ul>
+        </>
+      ) : (
+        <p role="status">
+          Grader validation results are unavailable because the supplied export could not be
+          validated.
+        </p>
+      )}
+    </div>
   );
 }

@@ -15,7 +15,7 @@ type FigureProps = {
   featured?: boolean;
 };
 
-function MeasuredFigure({ id, title, caption, children, featured = false }: FigureProps) {
+export function MeasuredFigure({ id, title, caption, children, featured = false }: FigureProps) {
   return (
     <figure
       className={`results-measured-figure${featured ? " figure-featured" : ""}`}
@@ -41,7 +41,7 @@ type RateRow = {
   count?: number;
 };
 
-function RateAxis() {
+export function RateAxis() {
   return (
     <div className="results-rate-axis" aria-hidden="true">
       {[0, 0.25, 0.5, 0.75, 1].map((tick) => (
