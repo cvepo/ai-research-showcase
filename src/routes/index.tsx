@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ResultsPreview } from "@/components/research/results-preview";
+import { TeamSection } from "@/components/research/team-section";
 import { research, site } from "@/content/research";
 
 export const Route = createFileRoute("/")({
@@ -23,6 +24,7 @@ const sections = [
   ["results", "Results"],
   ["discussion", "Discussion"],
   ["references", "References"],
+  ["team", "Team"],
 ] as const;
 
 function Index() {
@@ -146,6 +148,8 @@ function Index() {
           <h2>6. References and materials</h2>
           <p>{research.references}</p>
         </section>
+
+        <TeamSection />
 
         <footer className="report-footer">
           <span>
