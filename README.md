@@ -1,6 +1,6 @@
 # Team #42 — code-switching speech benchmark
 
-Research presentation draft built with TanStack Start, React, TypeScript, Tailwind v4 and Recharts. No backend, accounts, live inference or paid services.
+Light-mode research report built with TanStack Start, React, TypeScript, Tailwind v4 and Recharts. No backend, accounts, live inference or paid services.
 
 ## Run locally
 
@@ -23,11 +23,13 @@ Import this repository in Vercel using the TanStack Start framework preset. The 
 Vercel automatically and generates its Build Output API bundle; do not set a static output
 directory or add a catch-all SPA rewrite. No environment variables or paid services are required.
 
-Production follows `main`; pull-request branches get preview deployments.
+The shared development/demo site is https://ai-research-showcase.vercel.app. Publish the active
+revision to the production alias while the report is being drafted so the team can keep one public
+link. Git-connected pull-request branches also get preview deployments, which may require sign-in.
 
 ## Site structure
 
-- `/`: six-section provisional research narrative.
+- `/`: a long-form report with an abstract, contents, six numbered sections, a synthetic WER figure and transcript example. Edit the title and prose in `src/content/research.ts`; figures use the separate validated export.
 - `/benchmarks`: illustrative WER/CER charts, language and switch-pattern comparisons, searchable model filters, sample inspection and filtered JSON download. Explorer filters and selected samples are shareable in URL search parameters.
 - `/dataset`: honest collection and publication status.
 

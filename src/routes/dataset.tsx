@@ -29,7 +29,7 @@ function Dataset() {
       <div className="section-eyebrow">
         <span className="number">DATA /</span> Collection in progress
       </div>
-      <h1 className="section-heading">Speech across language boundaries.</h1>
+      <h1 className="section-heading">Dataset and coverage</h1>
       <p className="editorial-text">
         The benchmark dataset is being assembled and evaluated. The final language pairs, model
         coverage and sample counts have not been confirmed.

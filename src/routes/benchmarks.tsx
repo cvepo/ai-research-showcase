@@ -108,8 +108,8 @@ function Benchmarks() {
     <main className="dashboard">
       <div className="dashboard-heading">
         <div>
-          <h1>Benchmark explorer</h1>
-          <p>Speech recognition at the language boundary.</p>
+          <h1>Results explorer</h1>
+          <p>Code-switching speech recognition · Companion figures and transcripts</p>
         </div>
         {data.metadata.isDemo && <DemoNotice />}
         <Button
