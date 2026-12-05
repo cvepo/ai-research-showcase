@@ -235,23 +235,39 @@ export function FinalBenchmarkSection() {
         ranking.
       </p>
       <div className="results-table-scroll" role="region" aria-label="Test sets" tabIndex={0}>
-        <table className="results-data-table results-sets-table">
+        <table role="table" className="results-data-table results-sets-table">
           <caption>Table 1. Test sets</caption>
-          <thead>
-            <tr>
-              <th scope="col">Set</th>
-              <th scope="col">Size</th>
-              <th scope="col">Audio</th>
-              <th scope="col">Purpose</th>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">
+                Set
+              </th>
+              <th role="columnheader" scope="col">
+                Size
+              </th>
+              <th role="columnheader" scope="col">
+                Audio
+              </th>
+              <th role="columnheader" scope="col">
+                Purpose
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {testSets.map((set) => (
-              <tr key={set.name}>
-                <th scope="row">{set.name}</th>
-                <td data-label="Size">{set.size}</td>
-                <td data-label="Audio">{set.audio}</td>
-                <td data-label="Purpose">{set.purpose}</td>
+              <tr role="row" key={set.name}>
+                <th role="rowheader" scope="row">
+                  {set.name}
+                </th>
+                <td role="cell" data-label="Size">
+                  {set.size}
+                </td>
+                <td role="cell" data-label="Audio">
+                  {set.audio}
+                </td>
+                <td role="cell" data-label="Purpose">
+                  {set.purpose}
+                </td>
               </tr>
             ))}
           </tbody>

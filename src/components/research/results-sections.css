@@ -655,8 +655,12 @@
 }
 
 @media (max-width: 600px) {
-  .results-sets-table thead {
-    display: none;
+  .results-sets-table thead tr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .results-sets-table caption {
