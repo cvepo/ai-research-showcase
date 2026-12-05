@@ -758,8 +758,37 @@ caption {
   }
   figure,
   .construction-block,
-  .pattern-card {
+  .pattern-card,
+  .grader-card,
+  .pg-table-scroll {
     break-inside: avoid;
+  }
+  .results-measured-figure {
+    break-inside: auto;
+  }
+  .results-measured-figure > header {
+    break-after: avoid;
+  }
+  figcaption,
+  .pg-table-note {
+    break-before: avoid;
+  }
+  caption {
+    caption-side: top;
+    break-after: avoid;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  .grader-cards {
+    display: block;
+  }
+  .grader-card + .grader-card {
+    margin-top: 16px;
+  }
+  .figure-space {
+    min-height: 0;
+    aspect-ratio: auto;
   }
   h2,
   h3 {
