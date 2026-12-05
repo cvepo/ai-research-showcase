@@ -1,14 +1,28 @@
+/* Noto Sans SC (SIL OFL), self-hosted so the examples need no installed CJK font.
+   Google Fonts text subset: 洗澡饺子我现在想去。 Regenerate if fixtures add glyphs.
+   License: /fonts/OFL-Noto-Sans-SC.txt. Latin text keeps the report's font stack. */
+@font-face {
+  font-family: "Research Example CJK";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noto-sans-sc-examples.woff2") format("woff2");
+  unicode-range: U+3002, U+53BB, U+5728, U+5B50, U+60F3, U+6211, U+6D17, U+6FA1, U+73B0, U+997A;
+}
+
 /* Scoped teaching figures: these do not change the report layout or explorer. */
 .example-figure {
   --example-pass: #28705d;
   --example-pass-bg: #eaf3ed;
   --example-fail: #a34435;
   --example-fail-bg: #f9eeea;
+  --example-sans: "Research Example CJK", var(--font-sans);
+  --example-prose: "Research Example CJK", var(--font-prose);
   margin: 32px 0;
   border-block: 1px solid var(--border);
   padding-top: 22px;
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: var(--example-sans);
 }
 .example-figure-heading {
   display: flex;
@@ -38,7 +52,7 @@
 }
 .example-target-key > span:first-child {
   color: var(--primary);
-  font: 20px/1.5 var(--font-prose);
+  font: 20px/1.5 var(--example-prose);
   margin-inline: 7px;
 }
 .example-context-grid {
@@ -70,7 +84,7 @@
 .example-figure .example-sentence {
   position: relative;
   margin: 9px 0;
-  font: 21px/1.9 var(--font-prose);
+  font: 21px/1.9 var(--example-prose);
   overflow-wrap: anywhere;
 }
 .example-target {
@@ -102,7 +116,7 @@
 .example-awaiting {
   position: absolute;
   inset: 3px 0 auto;
-  font: 12px/1.8 var(--font-sans);
+  font: 12px/1.8 var(--example-sans);
   color: var(--muted-foreground);
 }
 .example-recovered,
@@ -191,6 +205,7 @@
   padding: 15px 0 18px;
   border-top: 1px solid var(--border);
   font-size: 11px;
+  font-family: var(--example-sans);
   line-height: 1.8;
 }
 .example-scenarios {
@@ -225,7 +240,7 @@
   color: var(--muted-foreground);
 }
 .example-transcript-pair dd {
-  font: 21px/1.9 var(--font-prose);
+  font: 21px/1.9 var(--example-prose);
 }
 .example-word-strip {
   display: grid;
@@ -272,7 +287,7 @@
   align-items: center;
   gap: 7px;
   margin: 7px 0;
-  font: 27px/1.4 var(--font-prose);
+  font: 27px/1.4 var(--example-prose);
   font-variant-numeric: tabular-nums;
 }
 .example-metrics dd svg {
