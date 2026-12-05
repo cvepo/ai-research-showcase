@@ -24,14 +24,12 @@ export const pipeline = {
     ],
   },
   speakers: [
-    { language: "Indonesian", speaker: "Josh", native: "Yes" },
-    { language: "Korean", speaker: "Junghoon", native: "Yes" },
-    { language: "Mandarin", speaker: "Josh", native: "No (L2)" },
-    { language: "Japanese", speaker: "Josh", native: "No (L2)" },
-    { language: "Spanish", speaker: "Chimdi", native: "No (L2)" },
+    { language: "Indonesian", speaker: "Josh" },
+    { language: "Korean", speaker: "Junghoon" },
+    { language: "Mandarin", speaker: "Josh" },
+    { language: "Japanese", speaker: "Josh" },
+    { language: "Spanish", speaker: "Chimdi" },
   ],
-  recordingCaption:
-    "The human and TTS recordings use the same scripts. Recordings by non-native speakers are labeled for interpretation of the results.",
   pairing:
     "Each case is assigned two recordings of the same script: one TTS recording and one human recording. A failure confined to the TTS version may reflect an effect of the synthetic voice. Pairing the two recordings permits comparison while holding the script constant.",
 } as const;

@@ -37,10 +37,6 @@ export const benchmarkLimitations = [
     body: "Human recordings consist of read speech rather than spontaneous conversation.",
   },
   {
-    title: "Speaker coverage.",
-    body: "Non-native speakers record three of five languages, and one speaker records three languages. These recordings are labeled.",
-  },
-  {
     title: "Round 1 audio source.",
     body: "Some screening failures may reflect properties of the synthetic voice. Stage 2 uses human recordings to assess this possibility.",
   },

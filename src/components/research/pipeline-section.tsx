@@ -153,13 +153,12 @@ export function PipelineSection() {
           aria-label="Recording assignments"
           tabIndex={0}
         >
-          <table className="pg-table" aria-describedby="recording-note">
+          <table className="pg-table">
             <caption>Human recording assignments by language and speaker</caption>
             <thead>
               <tr>
                 <th scope="col">Language</th>
                 <th scope="col">Speaker</th>
-                <th scope="col">Native speaker?</th>
               </tr>
             </thead>
             <tbody>
@@ -167,15 +166,11 @@ export function PipelineSection() {
                 <tr key={assignment.language}>
                   <th scope="row">{assignment.language}</th>
                   <td>{assignment.speaker}</td>
-                  <td>{assignment.native}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="pg-table-note" id="recording-note">
-          {pipeline.recordingCaption}
-        </p>
         <h4>Why both TTS and human audio</h4>
         <p>{pipeline.pairing}</p>
       </div>
