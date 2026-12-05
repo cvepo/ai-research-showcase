@@ -53,7 +53,7 @@ export const grader = {
   lenient: {
     title: "Lenient recovery",
     description:
-      'Same check, but also accepts approved romanizations (e.g. xizao for 洗澡). Separates "didn’t hear the word" from "heard it, wrote it in a different script."',
+      'Same check, but also accepts approved romanizations (e.g. xizao for 洗澡) and katakana/hangul forms. Separates "didn’t hear the word" from "heard it, wrote it in a different script."',
   },
   semantic: {
     title: "Semantic recovery",
