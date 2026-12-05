@@ -22,7 +22,7 @@ function MeasuredFigure({ id, title, caption, children, featured = false }: Figu
       aria-labelledby={`${id}-title`}
     >
       <header>
-        <span className="results-figure-id">{id}</span>
+        <span className="results-figure-id">Figure {id.replace("FIG-", "")}.</span>
         <h3 id={`${id}-title`}>{title}</h3>
       </header>
       {children}
@@ -37,87 +37,98 @@ type RateRow = {
   ci?: readonly [number, number];
   n: number;
   partial?: boolean;
+  count?: number;
 };
 
-function RateBars({ rows, models = false }: { rows: RateRow[]; models?: boolean }) {
-  const left = models ? 255 : 135;
-  const plotWidth = models ? 330 : 450;
-  const plotHeight = rows.length * 32;
-  const x = (rate: number) => left + rate * plotWidth;
+function RateAxis() {
+  return (
+    <div className="results-rate-axis" aria-hidden="true">
+      {[0, 0.25, 0.5, 0.75, 1].map((tick) => (
+        <span key={tick} style={{ left: percent(tick) }}>
+          {percent(tick, 0)}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function RateMark({ value, ci, partial }: Pick<RateRow, "value" | "ci" | "partial">) {
+  return (
+    <svg
+      className="results-row-plot"
+      viewBox="0 0 100 16"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <rect x={0} y={4} width={100} height={8} className="results-bar-track" />
+      <rect
+        x={0}
+        y={4}
+        width={value * 100}
+        height={8}
+        className={partial ? "results-bar-partial" : "results-bar"}
+      />
+      {ci && (
+        <g className="results-ci">
+          <line x1={ci[0] * 100} x2={ci[1] * 100} y1={8} y2={8} />
+          <line x1={ci[0] * 100} x2={ci[0] * 100} y1={2} y2={14} />
+          <line x1={ci[1] * 100} x2={ci[1] * 100} y1={2} y2={14} />
+        </g>
+      )}
+    </svg>
+  );
+}
+
+function RateBars({
+  rows,
+  models = false,
+  metric = "Adjudicated pass rate",
+  countLabel = "n",
+}: {
+  rows: RateRow[];
+  models?: boolean;
+  metric?: string;
+  countLabel?: string;
+}) {
+  const hasIntervals = rows.some((row) => row.ci);
+  const hasCounts = rows.some((row) => row.count !== undefined);
   return (
     <>
       <div
-        className="results-chart-scroll"
-        tabIndex={0}
-        role="region"
-        aria-label="Bar chart; scroll horizontally on small screens"
+        className={`results-row-chart${hasCounts ? " results-count-chart" : ""}`}
+        role="group"
+        aria-label={metric}
       >
-        <svg
-          className="results-rate-chart"
-          viewBox={`0 0 800 ${plotHeight + 75}`}
-          role="img"
-          aria-label="Pass rates with supplied 95% confidence intervals; exact values in the data table"
-        >
-          {[0, 0.25, 0.5, 0.75, 1].map((tick) => (
-            <g key={tick} className="results-chart-axis">
-              <text x={x(tick)} y={16} textAnchor="middle">
-                {percent(tick, 0)}
-              </text>
-              <line x1={x(tick)} x2={x(tick)} y1={27} y2={plotHeight + 28} />
-            </g>
-          ))}
-          <text x={648} y={16} className="results-chart-label">
-            Pass · 95% CI
-          </text>
-          <text x={796} y={16} textAnchor="end" className="results-chart-label">
-            n
-          </text>
-          {rows.map((row, index) => {
-            const y = index * 32 + 43;
-            return (
-              <g key={row.label}>
-                <title>{`${row.label}: ${percent(row.value)}${row.ci ? `, 95% CI ${percent(row.ci[0])}–${percent(row.ci[1])}` : ""}; n=${row.n}${row.partial ? "; partial coverage" : ""}`}</title>
-                <text
-                  x={0}
-                  y={y + 4}
-                  className={models ? "results-model-label" : "results-chart-label"}
-                >
-                  {row.label}
-                  {row.partial ? " †" : ""}
-                </text>
-                <rect
-                  x={left}
-                  y={y - 7}
-                  width={row.value * plotWidth}
-                  height={14}
-                  className={row.partial ? "results-bar-partial" : "results-bar"}
-                />
-                {row.ci && (
-                  <g className="results-ci">
-                    <line x1={x(row.ci[0])} x2={x(row.ci[1])} y1={y} y2={y} />
-                    <line x1={x(row.ci[0])} x2={x(row.ci[0])} y1={y - 5} y2={y + 5} />
-                    <line x1={x(row.ci[1])} x2={x(row.ci[1])} y1={y - 5} y2={y + 5} />
-                  </g>
-                )}
-                <text x={648} y={y + 4} className="results-chart-value">
-                  {percent(row.value)}
-                  {row.ci && ` [${(row.ci[0] * 100).toFixed(1)}, ${(row.ci[1] * 100).toFixed(1)}]`}
-                </text>
-                <text x={796} y={y + 4} textAnchor="end" className="results-chart-label">
-                  {row.n.toLocaleString("en-US")}
-                </text>
-              </g>
-            );
-          })}
-          <text
-            x={left + plotWidth / 2}
-            y={plotHeight + 65}
-            textAnchor="middle"
-            className="results-chart-label"
-          >
-            Adjudicated pass rate
-          </text>
-        </svg>
+        <div className="results-chart-columns" aria-hidden="true">
+          <span>{models ? "Model" : "Group"}</span>
+          <RateAxis />
+          <span>{hasIntervals ? "Rate · 95% CI" : "Share"}</span>
+          <span>{countLabel}</span>
+        </div>
+        {rows.map((row) => (
+          <div className="results-chart-row" key={row.label}>
+            <span className="results-row-label">
+              {row.label}
+              {row.partial ? " †" : ""}
+            </span>
+            <RateMark {...row} />
+            <span className="results-row-value">
+              {percent(row.value)}
+              {row.ci && (
+                <small>
+                  <span className="sr-only">95% CI </span>[{percent(row.ci[0])},{" "}
+                  {percent(row.ci[1])}]
+                </small>
+              )}
+            </span>
+            <span className="results-row-count">
+              <span className="sr-only">{countLabel}: </span>
+              {row.count !== undefined && `${row.count.toLocaleString("en-US")} / `}
+              {row.n.toLocaleString("en-US")}
+            </span>
+          </div>
+        ))}
+        <p className="results-axis-title">{metric}</p>
       </div>
       <details className="results-data-details">
         <summary>View exact values</summary>
@@ -127,25 +138,44 @@ function RateBars({ rows, models = false }: { rows: RateRow[]; models?: boolean 
           role="region"
           aria-label="Exact pass rates"
         >
-          <table className="results-data-table">
-            <thead>
-              <tr>
-                <th scope="col">{models ? "Model" : "Group"}</th>
-                <th scope="col">Pass rate</th>
-                <th scope="col">95% CI</th>
-                <th scope="col">n</th>
+          <table role="table" className="results-data-table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">
+                  {models ? "Model" : "Group"}
+                </th>
+                <th role="columnheader" scope="col">
+                  Rate
+                </th>
+                {hasIntervals && (
+                  <th role="columnheader" scope="col">
+                    95% CI
+                  </th>
+                )}
+                <th role="columnheader" scope="col">
+                  {countLabel}
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {rows.map((row) => (
-                <tr key={row.label}>
-                  <th scope="row">
+                <tr role="row" key={row.label}>
+                  <th role="rowheader" scope="row">
                     {row.label}
                     {row.partial ? " †" : ""}
                   </th>
-                  <td>{percent(row.value)}</td>
-                  <td>{row.ci ? `${percent(row.ci[0])}–${percent(row.ci[1])}` : "Not supplied"}</td>
-                  <td>{row.n.toLocaleString("en-US")}</td>
+                  <td role="cell" data-label="Rate">
+                    {percent(row.value)}
+                  </td>
+                  {hasIntervals && (
+                    <td role="cell" data-label="95% CI">
+                      {row.ci ? `${percent(row.ci[0])}–${percent(row.ci[1])}` : "Not supplied"}
+                    </td>
+                  )}
+                  <td role="cell" data-label={countLabel}>
+                    {row.count !== undefined && `${row.count.toLocaleString("en-US")} / `}
+                    {row.n.toLocaleString("en-US")}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -161,43 +191,32 @@ export function IsolatedMissFigure({ data }: { data: RoundOneData }) {
   return (
     <MeasuredFigure
       id="FIG-04b"
-      title="The miss is isolated"
-      featured
+      title="Isolated switched-word failures"
       caption={
         <>
-          When a model misses the switched word, it usually gets every other word right. Spanish and
-          Indonesian only; {result.latin_failures.toLocaleString("en-US")} failed model × clip
-          evaluations across {result.n_models} full-coverage models. A recording can contribute a
-          failure for each model. Case and punctuation are normalized.
+          Among failed Spanish and Indonesian transcripts, most errors were confined to the switched
+          word. The analysis includes {result.latin_failures.toLocaleString("en-US")} failed model ×
+          clip evaluations across {result.n_models} full-coverage models. Each recording can
+          contribute a failure for each model. Case and punctuation are normalized.
         </>
       }
     >
-      <div className="results-isolated-miss">
-        <p className="results-big-stat">{percent(result.share)}</p>
-        <p>
-          of these failed transcripts missed <strong>only the switched word</strong>.<br />
-          <span className="results-muted">
-            {result.latin_failures_only_key_wrong.toLocaleString("en-US")} of{" "}
-            {result.latin_failures.toLocaleString("en-US")} failed transcripts
-          </span>
-        </p>
-      </div>
-      <dl className="results-isolated-patterns">
-        {Object.entries(result.by_category).map(([id, [only, failed, share]]) => (
-          <div key={id}>
-            <dt>Pattern {id}</dt>
-            <dd>
-              <span className="results-mini-track" aria-hidden="true">
-                <span style={{ width: percent(share) }} />
-              </span>
-              <strong>{percent(share)}</strong>
-              <span>
-                {only} / {failed}
-              </span>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <RateBars
+        metric="Share of failed transcripts with only the switched word wrong"
+        countLabel="Only / failed"
+        rows={[
+          {
+            label: "All patterns",
+            value: result.share,
+            count: result.latin_failures_only_key_wrong,
+            n: result.latin_failures,
+          },
+          ...["1a", "1b", "2a", "2b", "3"].map((id) => {
+            const [count, n, value] = result.by_category[id as keyof typeof result.by_category];
+            return { label: `Pattern ${id}`, value, count, n };
+          }),
+        ]}
+      />
     </MeasuredFigure>
   );
 }
@@ -218,12 +237,13 @@ export function LeaderboardFigure({ data }: { data: RoundOneData }) {
       title="Model leaderboard"
       caption={
         <>
-          Share of clips where the model kept every switched phrase in an accepted spelling.
-          ElevenLabs TTS, no language hint. Whiskers show 95% bootstrap CIs. The top four intervals
-          overlap; treat them as a tie at the top, not a strict ranking.{" "}
-          <strong>† Partial coverage:</strong> Soniox has 1,104 / 1,250 clips (42 unadjudicated
-          failures counted as fails); Wispr Flow has 200 / 1,250. Their different coverage limits
-          comparisons.
+          Adjudicated pass rate: proportion of clips for which the transcript contains an accepted
+          spelling of every switched phrase. The evaluation uses ElevenLabs TTS without a language
+          hint. Whiskers show 95% bootstrap confidence intervals. The intervals for the top four
+          models overlap, limiting interpretation of their rank order.{" "}
+          <strong>† Partial coverage:</strong> Soniox covers 1,104 / 1,250 clips (42 unadjudicated
+          outputs counted as failures); Wispr Flow covers 200 / 1,250. The differences in coverage
+          limit direct comparisons.
         </>
       }
     >
@@ -253,15 +273,15 @@ export function GroupFigures({ data }: { data: RoundOneData }) {
     <>
       <MeasuredFigure
         id="FIG-05"
-        title="A random foreign word is hardest"
-        caption="Equal-model average adjudicated pass rate across 21 full-coverage models, 250 scripts per pattern per model. Whiskers show supplied pooled 95% bootstrap CIs. Pattern 1a: English + one random foreign word."
+        title="Pass rate by switching pattern"
+        caption="Mean adjudicated pass rate across 21 full-coverage models, weighted equally, with 250 scripts per pattern per model. Whiskers show the supplied pooled 95% bootstrap confidence intervals. Pattern 1a consists of an English sentence with one randomly positioned word from another language."
       >
         <RateBars rows={patterns} />
       </MeasuredFigure>
       <MeasuredFigure
         id="FIG-06"
         title="Pass rate by language"
-        caption="Equal-model average adjudicated pass rates across 21 full-coverage models, including the Mandarin-focused models. 250 scripts per language per model; supplied pooled 95% bootstrap CIs. These are comparisons on synthetic voices, not everyday speech."
+        caption="Mean adjudicated pass rates across 21 full-coverage models, weighted equally, including Mandarin-focused models. Each model was evaluated on 250 scripts per language. Whiskers show the supplied pooled 95% bootstrap confidence intervals. These comparisons apply to synthetic speech and do not estimate performance on everyday speech."
       >
         <RateBars rows={languages} />
       </MeasuredFigure>
@@ -300,63 +320,59 @@ function PairedRates({
         </span>
       </p>
       <div
-        className="results-chart-scroll"
-        tabIndex={0}
-        role="region"
-        aria-label={`${before} compared with ${after}; scroll horizontally on small screens`}
+        className="results-row-chart results-paired-rows"
+        role="group"
+        aria-label={`${before} compared with ${after}`}
       >
-        <svg
-          className="results-paired-chart"
-          viewBox={`0 0 850 ${rows.length * 32 + 50}`}
-          role="img"
-          aria-label={`${before} and ${after} pass rates; exact paired values in the table`}
-        >
-          {[0, 0.25, 0.5, 0.75, 1].map((tick) => (
-            <text
-              key={tick}
-              x={255 + tick * 290}
-              y={15}
-              textAnchor="middle"
-              className="results-chart-label"
-            >
-              {percent(tick, 0)}
-            </text>
-          ))}
-          <text x={570} y={15} className="results-chart-label">
-            {rows[0]?.ci ? "Change · 95% CI (pp)" : "Pass rates"}
-          </text>
-          <text x={845} y={15} textAnchor="end" className="results-chart-label">
-            n
-          </text>
-          {rows.map((row, index) => {
-            const y = index * 32 + 40;
-            return (
-              <g key={row.model}>
-                <title>{`${row.model}: ${before} ${percent(row.before)}, ${after} ${percent(row.after)}; n=${row.n}${row.diff !== undefined ? `; change ${percentagePoints(row.diff)}` : ""}${row.ci ? `; 95% CI ${percentagePoints(row.ci[0])} to ${percentagePoints(row.ci[1])}` : ""}`}</title>
-                <text x={0} y={y + 4} className="results-model-label">
-                  {row.model}
-                </text>
-                <line
-                  x1={255 + row.before * 290}
-                  x2={255 + row.after * 290}
-                  y1={y}
-                  y2={y}
-                  className="results-pair-line"
-                />
-                <circle cx={255 + row.before * 290} cy={y} r={4} className="results-point-before" />
-                <circle cx={255 + row.after * 290} cy={y} r={4} className="results-point-after" />
-                <text x={570} y={y + 4} className="results-chart-value">
-                  {row.diff !== undefined && row.ci
-                    ? `${percentagePoints(row.diff)} [${(row.ci[0] * 100).toFixed(1)}, ${(row.ci[1] * 100).toFixed(1)}]`
-                    : `${percent(row.before)} → ${percent(row.after)}`}
-                </text>
-                <text x={845} y={y + 4} textAnchor="end" className="results-chart-label">
-                  {row.n.toLocaleString("en-US")}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+        <div className="results-chart-columns" aria-hidden="true">
+          <span>Model</span>
+          <RateAxis />
+          <span>Pass rates{rows[0]?.ci && " · change (pp)"}</span>
+          <span>n</span>
+        </div>
+        {rows.map((row) => (
+          <div className="results-chart-row" key={row.model}>
+            <span className="results-row-label">{row.model}</span>
+            <div className="results-pair-plot" aria-hidden="true">
+              <span
+                className="results-pair-line"
+                style={{
+                  left: percent(Math.min(row.before, row.after)),
+                  width: percent(Math.abs(row.after - row.before)),
+                }}
+              />
+              <i className="results-dot-before" style={{ left: percent(row.before) }} />
+              <i className="results-dot-after" style={{ left: percent(row.after) }} />
+            </div>
+            <span className="results-row-value">
+              <span>
+                <span className="sr-only">{before}: </span>
+                {percent(row.before)} <span aria-hidden="true">→</span>{" "}
+                <span className="sr-only">{after}: </span>
+                {percent(row.after)}
+              </span>
+              {!row.ci && (
+                <span className="results-print-change">
+                  {" "}
+                  · Δ {percentagePoints(row.diff ?? row.after - row.before)}
+                </span>
+              )}
+              {row.diff !== undefined && row.ci && (
+                <small>
+                  Δ {percentagePoints(row.diff)}
+                  <br />
+                  <span className="sr-only">95% CI </span>[{percentagePoints(row.ci[0])},{" "}
+                  {percentagePoints(row.ci[1])}]
+                </small>
+              )}
+            </span>
+            <span className="results-row-count">
+              <span className="sr-only">n: </span>
+              {row.n.toLocaleString("en-US")}
+            </span>
+          </div>
+        ))}
+        <p className="results-axis-title">Pass rate</p>
       </div>
       <details className="results-data-details">
         <summary>View exact paired values</summary>
@@ -366,26 +382,48 @@ function PairedRates({
           role="region"
           aria-label="Paired pass rates"
         >
-          <table className="results-data-table">
-            <thead>
-              <tr>
-                <th scope="col">Model</th>
-                <th scope="col">n</th>
-                <th scope="col">{before}</th>
-                <th scope="col">{after}</th>
-                <th scope="col">Change</th>
-                <th scope="col">95% CI for change</th>
+          <table role="table" className="results-data-table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">
+                  Model
+                </th>
+                <th role="columnheader" scope="col">
+                  n
+                </th>
+                <th role="columnheader" scope="col">
+                  {before}
+                </th>
+                <th role="columnheader" scope="col">
+                  {after}
+                </th>
+                <th role="columnheader" scope="col">
+                  Change
+                </th>
+                <th role="columnheader" scope="col">
+                  95% CI for change
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {rows.map((row) => (
-                <tr key={row.model}>
-                  <th scope="row">{row.model}</th>
-                  <td>{row.n}</td>
-                  <td>{percent(row.before)}</td>
-                  <td>{percent(row.after)}</td>
-                  <td>{percentagePoints(row.diff ?? row.after - row.before)}</td>
-                  <td>
+                <tr role="row" key={row.model}>
+                  <th role="rowheader" scope="row">
+                    {row.model}
+                  </th>
+                  <td role="cell" data-label="n">
+                    {row.n}
+                  </td>
+                  <td role="cell" data-label={before}>
+                    {percent(row.before)}
+                  </td>
+                  <td role="cell" data-label={after}>
+                    {percent(row.after)}
+                  </td>
+                  <td role="cell" data-label="Change">
+                    {percentagePoints(row.diff ?? row.after - row.before)}
+                  </td>
+                  <td role="cell" data-label="95% CI for change">
                     {row.ci
                       ? `${percentagePoints(row.ci[0])} to ${percentagePoints(row.ci[1])}`
                       : "Not supplied"}
@@ -404,8 +442,8 @@ export function GradingGapFigure({ data }: { data: RoundOneData }) {
   return (
     <MeasuredFigure
       id="FIG-07"
-      title="Accepted spellings change the score"
-      caption="Strict code match vs. lenient code match, by model. Lenient also accepts listed romanized and katakana/hangul forms. The adjudicator only rescues formatting differences; translations still fail. Soniox and Wispr Flow have partial coverage as noted above. Intervals for these code-only comparisons were not supplied."
+      title="Strict and lenient pass rates"
+      caption="Strict and lenient deterministic pass rates by model. Lenient matching also accepts listed romanizations and katakana or hangul forms. Adjudication accepts formatting differences but not translations. Soniox and Wispr Flow have partial coverage. Confidence intervals were not supplied for these deterministic comparisons."
     >
       <PairedRates
         before="Strict"
@@ -425,8 +463,8 @@ export function HintFigure({ data }: { data: RoundOneData }) {
   return (
     <MeasuredFigure
       id="FIG-08"
-      title="Does a language hint help?"
-      caption="Paired on clip ID within each model. The interval is for the change, not either endpoint. Gemini 3.5 is excluded because its API ignored the language options. Soniox uses 1,050 matched clips here, not its leaderboard denominator."
+      title="Effect of language hints"
+      caption="Evaluations are paired by clip ID within each model. Intervals describe the change in pass rate rather than either condition's pass rate. Gemini 3.5 is excluded because its API did not apply the language options. The Soniox estimate uses 1,050 matched clips, a different denominator from the leaderboard."
     >
       <PairedRates
         before="No hint"
@@ -448,8 +486,8 @@ export function VoiceFigure({ data }: { data: RoundOneData }) {
   return (
     <MeasuredFigure
       id="FIG-13"
-      title="Same scripts, different synthetic voice"
-      caption="Changing only the TTS voice lowered pass rates by 18.6–25.4 percentage points for the eight tested models. Paired on clip ID, no hint; intervals are for the change. Gemini and Voxtral use smaller matched subsets. ElevenLabs Scribe is evaluated on ElevenLabs TTS in the main condition; it also drops on OpenAI TTS. Stage 2 adds human recordings to check how these results transfer."
+      title="Effect of synthetic voice"
+      caption="Changing only the TTS voice reduced pass rates by 18.6–25.4 percentage points for the eight tested models. Evaluations are paired by clip ID without a language hint, and intervals describe the change in pass rate. Gemini and Voxtral use smaller matched subsets. ElevenLabs Scribe also scores lower on OpenAI TTS than on ElevenLabs TTS, the main condition. Stage 2 uses human recordings to assess whether these findings extend to human speech."
     >
       <PairedRates
         before="ElevenLabs TTS"
@@ -468,108 +506,77 @@ export function VoiceFigure({ data }: { data: RoundOneData }) {
 }
 
 export function ErrorScatterFigure({ data }: { data: RoundOneData }) {
-  const rows = fullCoverageResults(data);
-  const occupied: { x: number; y: number }[] = [];
-  const points = rows.map((row, index) => {
-    const x = 55 + (row.mean_mer / 0.6) * 590;
-    const y = 340 - row.adjudicated * 300;
-    const candidates = [0, -16, 16, -32, 32, -48, 48, -64, 64, -80, 80].map((dy) => ({
-      x: x + 10,
-      y: Math.min(325, Math.max(25, y + dy)),
-    }));
-    const label = candidates.find((candidate) =>
-      occupied.every(
-        (other) => Math.abs(candidate.x - other.x) > 24 || Math.abs(candidate.y - other.y) > 14,
-      ),
-    ) ?? { x: x + 30, y };
-    occupied.push(label);
-    return { row, index, x, y, label };
-  });
+  const rows = [...fullCoverageResults(data)].sort((a, b) => b.adjudicated - a.adjudicated);
   return (
     <MeasuredFigure
       id="FIG-04"
-      title="Overall error and switched-word recovery move together"
-      caption="Mean full-clip MER vs. adjudicated pass rate for the 21 full-coverage models (1,250 clips each). Models with lower overall error also tend to keep the switched word, but even the best miss it on about one clip in seven. Numbered dots match the model key; partial models are excluded."
+      title="Full-clip error and switched-phrase recovery"
+      caption="Mean full-clip MER and adjudicated pass rate for the 21 full-coverage models (1,250 clips each), ordered as in the leaderboard. Both columns use a 0–100% scale. Lower MER and higher pass rate are better; the metrics measure different things. Partial-coverage models are excluded."
     >
       <div
-        className="results-chart-scroll"
-        tabIndex={0}
-        role="region"
-        aria-label="MER versus adjudicated pass rate"
+        className="results-error-comparison"
+        role="group"
+        aria-label="Full-clip MER and adjudicated pass rate by model"
       >
-        <svg
-          className="results-scatter-chart"
-          viewBox="0 0 700 405"
-          role="img"
-          aria-label="Scatter plot showing lower MER tends to accompany higher adjudicated pass rate"
-        >
-          {[0, 0.2, 0.4, 0.6, 0.8, 1].map((v) => (
-            <g key={v} className="results-chart-axis">
-              <text x={42} y={344 - v * 300} textAnchor="end">
-                {percent(v, 0)}
-              </text>
-              <line x1={55} x2={645} y1={340 - v * 300} y2={340 - v * 300} />
-            </g>
-          ))}
-          {[0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6].map((v) => (
-            <text
-              key={v}
-              x={55 + (v / 0.6) * 590}
-              y={362}
-              textAnchor="middle"
-              className="results-chart-label"
-            >
-              {percent(v, 0)}
-            </text>
-          ))}
-          <text x={55} y={16} className="results-chart-label">
-            Adjudicated pass rate
-          </text>
-          <text x={350} y={394} textAnchor="middle" className="results-chart-label">
-            Mean full-clip MER (lower is better)
-          </text>
-          {points.map(({ row, index, x, y, label }) => (
-            <g key={row.model}>
-              <title>{`${index + 1}. ${row.model}: MER ${percent(row.mean_mer)}; pass ${percent(row.adjudicated)}`}</title>
-              <line
-                x1={x}
-                y1={y}
-                x2={label.x}
-                y2={label.y - 4}
-                className="results-scatter-connector"
-              />
-              <circle cx={x} cy={y} r={4} className="results-point-after" />
-              <text x={label.x} y={label.y} className="results-scatter-number">
-                {index + 1}
-              </text>
-            </g>
-          ))}
-        </svg>
+        <div className="results-error-columns" aria-hidden="true">
+          <span>Model</span>
+          <span>
+            Mean MER ↓<RateAxis />
+          </span>
+          <span>
+            Pass rate ↑<RateAxis />
+          </span>
+        </div>
+        {rows.map((row) => (
+          <div className="results-error-row" key={row.model}>
+            <span className="results-row-label">{row.model}</span>
+            <span className="results-error-cell results-mer-cell">
+              <span className="results-mobile-measure">MER ↓</span>
+              <RateMark value={row.mean_mer} partial />
+              <span>{percent(row.mean_mer)}</span>
+            </span>
+            <span className="results-error-cell">
+              <span className="results-mobile-measure">Pass ↑</span>
+              <RateMark value={row.adjudicated} />
+              <span>{percent(row.adjudicated)}</span>
+            </span>
+          </div>
+        ))}
       </div>
       <details className="results-data-details">
-        <summary>Model key and exact values</summary>
+        <summary>View exact values</summary>
         <div
           className="results-table-scroll"
           tabIndex={0}
           role="region"
-          aria-label="Scatter model key"
+          aria-label="Full-clip error and switched-phrase recovery"
         >
-          <table className="results-data-table">
-            <thead>
-              <tr>
-                <th scope="col">Dot</th>
-                <th scope="col">Model</th>
-                <th scope="col">Mean MER</th>
-                <th scope="col">Pass</th>
+          <table role="table" className="results-data-table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">
+                  Model
+                </th>
+                <th role="columnheader" scope="col">
+                  Mean MER
+                </th>
+                <th role="columnheader" scope="col">
+                  Pass
+                </th>
               </tr>
             </thead>
-            <tbody>
-              {rows.map((row, index) => (
-                <tr key={row.model}>
-                  <td>{index + 1}</td>
-                  <th scope="row">{row.model}</th>
-                  <td>{percent(row.mean_mer)}</td>
-                  <td>{percent(row.adjudicated)}</td>
+            <tbody role="rowgroup">
+              {rows.map((row) => (
+                <tr role="row" key={row.model}>
+                  <th role="rowheader" scope="row">
+                    {row.model}
+                  </th>
+                  <td role="cell" data-label="Mean MER">
+                    {percent(row.mean_mer)}
+                  </td>
+                  <td role="cell" data-label="Pass rate">
+                    {percent(row.adjudicated)}
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -586,29 +593,39 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
       Number(b.pass_adjudicated) - Number(a.pass_adjudicated) || a.model.localeCompare(b.model),
   );
   return (
-    <MeasuredFigure id="FIG-09" title="Every model on mes" caption={null}>
+    <MeasuredFigure id="FIG-09" title="Model outputs for the mes case" caption={null}>
       <div
         className="results-table-scroll"
         tabIndex={0}
         role="region"
         aria-label="All mes case transcripts"
       >
-        <table className="results-data-table results-case-table">
+        <table role="table" className="results-data-table results-case-table">
           <caption>
-            Raw transcripts for es-1a-048, ElevenLabs TTS, no hint. Case and punctuation are
-            preserved. Soniox's transcript says “mess”; its adjudication is pending and it is
-            counted as a failure.
+            Raw transcripts for case es-1a-048 under the ElevenLabs TTS condition without a language
+            hint. Original case and punctuation are preserved. Soniox produced “mess”; the output is
+            counted as a failure pending adjudication.
           </caption>
-          <thead>
-            <tr>
-              <th scope="col">Model</th>
-              <th scope="col">Raw transcript</th>
-              <th scope="col">Strict</th>
-              <th scope="col">Adjudicated</th>
-              <th scope="col">Output</th>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">
+                Model
+              </th>
+              <th role="columnheader" scope="col">
+                Raw transcript
+              </th>
+              <th role="columnheader" scope="col">
+                Strict
+              </th>
+              <th role="columnheader" scope="col">
+                Adjudicated
+              </th>
+              <th role="columnheader" scope="col">
+                Output
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {rows.map((row) => {
               const status =
                 row.fail_label === "unadjudicated"
@@ -619,11 +636,11 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
                       ? "translated"
                       : "meaning lost";
               return (
-                <tr key={row.model}>
-                  <th scope="row">
+                <tr role="row" key={row.model}>
+                  <th role="rowheader" scope="row">
                     <code>{row.model}</code>
                   </th>
-                  <td>
+                  <td role="cell" data-label="Raw transcript">
                     {row.text.split(/\b(mess|month|mes)\b/i).map((part, index) =>
                       /^(mess|month|mes)$/i.test(part) ? (
                         <mark
@@ -637,15 +654,19 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
                       ),
                     )}
                   </td>
-                  <td>{row.pass_strict ? "Pass" : "Fail"}</td>
-                  <td>
+                  <td role="cell" data-label="Strict">
+                    {row.pass_strict ? "Pass" : "Fail"}
+                  </td>
+                  <td role="cell" data-label="Adjudicated">
                     {row.fail_label === "unadjudicated"
                       ? "Pending (counted as fail)"
                       : row.pass_adjudicated
                         ? "Pass"
                         : "Fail"}
                   </td>
-                  <td>{status}</td>
+                  <td role="cell" data-label="Output">
+                    {status}
+                  </td>
                 </tr>
               );
             })}
@@ -671,8 +692,8 @@ export function FailureModesFigure({ data }: { data: RoundOneData }) {
   return (
     <MeasuredFigure
       id="FIG-11-R1"
-      title="How Round 1 outputs fail"
-      caption={`Failure labels for ${total.toLocaleString("en-US")} failures across the 21 full-coverage models, main condition. Sound-alike outputs dominate; these labels describe transcripts, not why models behave this way. This is not the final human-audio breakdown.`}
+      title="Round 1 failure modes"
+      caption={`Distribution of failure labels for ${total.toLocaleString("en-US")} failures across the 21 full-coverage models in the main condition. Phonetic substitutions are the most frequent failure mode. The labels describe transcript outcomes, not their causes. The analysis does not include human recordings.`}
     >
       <div
         className="results-table-scroll"
@@ -680,22 +701,34 @@ export function FailureModesFigure({ data }: { data: RoundOneData }) {
         role="region"
         aria-label="Failure-mode transcript counts"
       >
-        <table className="results-data-table results-failures-table">
-          <thead>
-            <tr>
-              <th scope="col">Failure mode</th>
-              <th scope="col">Transcripts</th>
-              <th scope="col">Share</th>
+        <table role="table" className="results-data-table results-failures-table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">
+                Failure mode
+              </th>
+              <th role="columnheader" scope="col">
+                Transcripts
+              </th>
+              <th role="columnheader" scope="col">
+                Share
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {Object.entries(labels).map(([key, label]) => {
               const n = modes[key as keyof typeof labels];
               return (
-                <tr key={key}>
-                  <th scope="row">{label}</th>
-                  <td>{n.toLocaleString("en-US")}</td>
-                  <td>{percent(n / total)}</td>
+                <tr role="row" key={key}>
+                  <th role="rowheader" scope="row">
+                    {label}
+                  </th>
+                  <td role="cell" data-label="Transcripts">
+                    {n.toLocaleString("en-US")}
+                  </td>
+                  <td role="cell" data-label="Share">
+                    {percent(n / total)}
+                  </td>
                 </tr>
               );
             })}
