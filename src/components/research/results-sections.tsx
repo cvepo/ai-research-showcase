@@ -23,6 +23,7 @@ import {
   VoiceFigure,
   FailureModesFigure,
 } from "./round-one-figures";
+import { modelName } from "@/lib/model-names";
 import { percent, roundOneData } from "@/lib/round-one-data";
 import roundOneExportUrl from "@/data/round1-figure-data.json?url";
 import "./results-sections.css";
@@ -126,10 +127,10 @@ export function CaseStudySection() {
         <p>
           {failed} of {total} models failed to recover the target. {soundAlikes} produced{" "}
           <strong>“mess”</strong>, an English phonetic substitution, while transcribing every
-          English word correctly. {translated} models—ElevenLabs Scribe v3 and Gemini 3.5—produced{" "}
-          <strong>“month”</strong>, preserving the meaning but translating the target rather than
-          transcribing it. AssemblyAI STT 3.7 and GPT-4o-transcribe recovered <em lang="es">mes</em>
-          .
+          English word correctly. {translated} models—ElevenLabs Scribe v3 and Gemini 3.5
+          Transcribe—produced <strong>“month”</strong>, preserving the meaning but translating the
+          target rather than transcribing it. AssemblyAI Universal 3.7 and OpenAI gpt-4o-transcribe
+          recovered <em lang="es">mes</em>.
         </p>
       ) : (
         <p role="status">
@@ -151,7 +152,7 @@ export function CaseStudySection() {
                 ),
               )
               .map((row) => ({
-                model: row.model,
+                model: modelName(row.model),
                 target: row.pass_adjudicated
                   ? "mes"
                   : row.fail_label === "translated"

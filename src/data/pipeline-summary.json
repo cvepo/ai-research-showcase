@@ -5,7 +5,7 @@
   "gradedTranscripts": 57019,
   "fullCoverageModels": 21,
   "mainConditionTranscripts": 26250,
-  "apiModels": [
+  "closedModels": [
     "gpt-transcribe",
     "gpt-4o-transcribe",
     "gemini-3.5-transcribe",
@@ -14,20 +14,20 @@
     "voxtral-mini-transcribe-3",
     "grok-stt",
     "elevenlabs-scribe-v3",
-    "deepgram-nova-3"
-  ],
-  "additionalModels": [
+    "deepgram-nova-3",
     "soniox-stt-async",
-    "whisper-large-v3",
     "google-chirp-3",
-    "groq-whisper-large-v3-turbo",
-    "whisper-large-v3-turbo",
     "gladia-solaria-1",
     "speechmatics-melia-1",
+    "wispr-flow"
+  ],
+  "openModels": [
+    "whisper-large-v3",
+    "groq-whisper-large-v3-turbo",
+    "whisper-large-v3-turbo",
     "qwen3-asr-1.7b",
     "fun-asr-mlt-nano",
     "qwen3-asr-0.6b",
-    "wispr-flow",
     "sensevoice-small",
     "paraformer-zh",
     "omnilingual-ctc-300m"

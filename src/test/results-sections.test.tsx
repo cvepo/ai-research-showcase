@@ -1,6 +1,7 @@
 import { cleanup, render, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { ResultsSections } from "@/components/research/results-sections";
+import { modelName } from "@/lib/model-names";
 import { roundOneData } from "@/lib/round-one-data";
 
 afterEach(cleanup);
@@ -13,11 +14,11 @@ describe("measured results sections", () => {
     expect(rows).toHaveLength(23);
     for (const output of roundOneData!.case_mes) {
       const row = rows.find(
-        (candidate) => candidate.querySelector("th")?.textContent === output.model,
+        (candidate) => candidate.querySelector("th")?.textContent === modelName(output.model),
       )!;
       expect(row.querySelectorAll("td")[0]!.textContent).toBe(output.text);
     }
-    const pending = rows.find((row) => row.textContent?.includes("soniox-stt-async"))!;
+    const pending = rows.find((row) => row.textContent?.includes("Soniox stt-async-v6"))!;
     expect(pending.textContent).toContain("Pending (counted as fail)");
     expect(pending.querySelector("mark")?.className).toContain("pending");
     expect(container.querySelector("#case-study")?.textContent).toContain("21 of 23 models failed");
