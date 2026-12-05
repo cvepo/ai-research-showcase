@@ -9,7 +9,7 @@ import { site, copy, patterns } from "@/content/research";
 import { teamMembers } from "@/content/team";
 import { PipelineSection } from "@/components/research/pipeline-section";
 import { GraderSection } from "@/components/research/grader-section";
-import { roundOneData, percent } from "@/lib/round-one-data";
+import { fullCoverageResults, percent, roundOneData } from "@/lib/round-one-data";
 import { ResultsSections } from "@/components/research/results-sections";
 
 const count = (value: number) => value.toLocaleString("en-US");
@@ -30,7 +30,11 @@ export const Route = createFileRoute("/")({
 });
 
 export function Showcase() {
-  const isolatedMisses = roundOneData?.only_key_wrong;
+  const topModels = roundOneData
+    ? fullCoverageResults(roundOneData)
+        .sort((a, b) => b.adjudicated - a.adjudicated)
+        .slice(0, 3)
+    : [];
   const mesOutputs = roundOneData?.case_mes;
   const mesFailures = mesOutputs?.filter((row) => !row.pass_adjudicated).length;
   return (
@@ -42,23 +46,25 @@ export function Showcase() {
         <div className="paper-abstract">
           <h2 className="abstract-title">Abstract</h2>
           <p className="hero-intro">
-            CodeSwitch Bench evaluates switched-word recovery in multilingual speech-to-text
-            systems. The benchmark distinguishes target-word recovery from overall transcription
-            accuracy. Round 1 uses synthesized audio; human-recorded audio and semantic grading
-            remain in progress.
+            CodeSwitch Bench compares speech-to-text models on their ability to recover switched
+            words and phrases, separately from overall transcription accuracy. Round 1 uses
+            synthesized speech; evaluation on human recordings and semantic grading remain in
+            progress.
           </p>
-          {isolatedMisses && (
-            <div className="hero-finding">
-              <p>
-                <strong>{percent(isolatedMisses.share)}</strong> of failed Spanish and Indonesian
-                transcripts missed only the switched word.
+          {topModels.length > 0 && (
+            <>
+              <p className="hero-intro abstract-results">
+                Among models with full coverage, the three highest adjudicated pass rates in the
+                main Round 1 condition (ElevenLabs TTS without a language hint) were:
               </p>
-              <p className="small-note">
-                {count(isolatedMisses.latin_failures_only_key_wrong)} of{" "}
-                {count(isolatedMisses.latin_failures)} failed transcripts ·{" "}
-                {isolatedMisses.n_models} models · TTS audio
-              </p>
-            </div>
+              <ol className="hero-intro abstract-ranking">
+                {topModels.map(({ model, adjudicated }) => (
+                  <li key={model}>
+                    {model}: {percent(adjudicated, 2)}
+                  </li>
+                ))}
+              </ol>
+            </>
           )}
         </div>
         <div className="text-links">

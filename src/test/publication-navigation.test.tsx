@@ -6,6 +6,18 @@ import { Showcase } from "@/routes/index";
 afterEach(cleanup);
 
 describe("Publication navigation", () => {
+  it("lists the three highest full-coverage Round 1 pass rates in the abstract", () => {
+    render(<Showcase />);
+    const abstract = screen.getByRole("heading", { name: "Abstract" }).parentElement!;
+    expect(abstract).toHaveTextContent("adjudicated pass rates");
+    expect(within(abstract).getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      "elevenlabs-scribe-v3: 85.68%",
+      "mai-transcribe-2: 85.28%",
+      "gpt-4o-transcribe: 84.88%",
+    ]);
+    expect(abstract).not.toHaveTextContent("86.7%");
+  });
+
   it("preserves shared results bookmarks", () => {
     render(<Showcase />);
     for (const id of ["results", "findings"]) {

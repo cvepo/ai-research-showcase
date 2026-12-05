@@ -203,20 +203,12 @@
   color: var(--foreground);
   letter-spacing: 0;
 }
-.hero-finding {
+.abstract-results {
   margin-top: 16px;
 }
-.hero-finding > p:first-child {
-  font-size: 16px;
-  line-height: 1.85;
-}
-.hero-finding strong {
-  color: var(--primary);
-  font-weight: 600;
-}
-.hero-finding .small-note {
-  margin-top: 7px;
-  font-size: 11px;
+.abstract-ranking {
+  list-style: decimal;
+  padding-inline-start: 24px;
 }
 .text-links {
   display: flex;
