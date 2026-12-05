@@ -19,12 +19,17 @@ describe("Publication navigation", () => {
         <Showcase />
       </>,
     );
-    const header = screen.getByRole("link", { name: "CodeSwitch Bench" }).closest("header")!;
+    const projectLink = screen.getByRole("link", { name: "CodeSwitch Bench" });
+    const header = projectLink.closest("header")!;
     const links = within(header).getAllByRole("link");
     expect(links).toHaveLength(1);
     expect(links[0]).toHaveTextContent("CodeSwitch Bench");
     expect(links[0]).toHaveAttribute("href", "/#top");
     expect(within(header).queryByRole("navigation")).toBeNull();
-    expect(document.getElementById("top")).not.toBeNull();
+    const backToTop = screen.getByRole("link", { name: /Back to top/ });
+    for (const link of [projectLink, backToTop]) {
+      const target = new URL(link.getAttribute("href")!, window.location.href).hash.slice(1);
+      expect(document.getElementById(target)).toBe(header);
+    }
   });
 });

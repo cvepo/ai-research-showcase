@@ -20,7 +20,7 @@ export function SiteHeader() {
           </button>
         </div>
       )}
-      <header className="site-header">
+      <header className="site-header" id="top">
         <div className="header-inner">
           <a href="/#top" className="wordmark">
             {site.name}

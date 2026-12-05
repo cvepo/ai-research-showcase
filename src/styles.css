@@ -57,9 +57,6 @@
     border-color: var(--border);
     box-sizing: border-box;
   }
-  html {
-    scroll-padding-top: 110px;
-  }
   body {
     margin: 0;
     color: var(--foreground);
@@ -102,9 +99,6 @@
   padding: 6px;
 }
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
   background: var(--background);
 }
 .header-inner {
@@ -637,9 +631,6 @@ caption {
   }
 }
 @media (max-width: 760px) {
-  html {
-    scroll-padding-top: 125px;
-  }
   .header-inner {
     padding: 17px 24px;
     min-height: 60px;
