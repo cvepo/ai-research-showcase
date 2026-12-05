@@ -90,9 +90,8 @@ export function PipelineSection() {
       className="showcase-section pipeline-grader-section"
       aria-labelledby="pipeline-title"
     >
-      <p className="section-index">04 / Pipeline</p>
       <div className="section-title-row">
-        <h2 id="pipeline-title">{pipeline.title}</h2>
+        <h2 id="pipeline-title">4. Pipeline</h2>
       </div>
       <p>{pipeline.intro}</p>
       <PipelineFigure />

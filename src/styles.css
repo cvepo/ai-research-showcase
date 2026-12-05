@@ -157,6 +157,7 @@
   max-width: 784px;
   margin: auto;
   padding: 0 32px;
+  font-family: "Times New Roman", Times, "Showcase CJK", serif;
 }
 .showcase-hero {
   padding: 52px 0 0;
@@ -169,17 +170,31 @@
 }
 .showcase-hero h1 {
   margin: 24px 0 26px;
-  font-size: 47px;
+  font-size: 32px;
   line-height: 1.2;
-  font-weight: 500;
-  letter-spacing: -0.05em;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-align: center;
+}
+.paper-authors,
+.showcase-hero .eyebrow {
+  text-align: center;
+}
+.paper-authors {
+  font-size: 16px;
+  line-height: 1.6;
+}
+.abstract-title {
+  margin: 32px 0 12px;
+  font-size: 18px;
+  font-weight: 700;
 }
 .hero-intro {
-  max-width: 570px;
+  max-width: none;
   font-size: 17px;
   line-height: 1.75;
-  color: #646c65;
-  letter-spacing: -0.015em;
+  color: var(--foreground);
+  letter-spacing: 0;
 }
 .hero-finding {
   margin-top: 25px;
@@ -216,27 +231,27 @@
 }
 .showcase-section {
   position: relative;
-  margin-top: 104px;
+  margin-top: 64px;
   scroll-margin-top: 12px;
 }
 .showcase-section h2 {
   margin: 12px 0 22px;
-  font-size: 30px;
+  font-size: 24px;
   line-height: 1.25;
-  font-weight: 500;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 .showcase-section > p:not(.section-index):not(.small-note):not(.section-note) {
   font-size: 16px;
-  line-height: 1.95;
+  line-height: 1.75;
   margin-top: 18px;
   color: #4f5851;
 }
 .showcase-section h3 {
   margin: 32px 0 12px;
   font-size: 19px;
-  font-weight: 500;
-  letter-spacing: -0.025em;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 .showcase-section h4 {
   margin-top: 28px;
@@ -607,9 +622,8 @@ caption {
     scroll-padding-top: 125px;
   }
   .header-inner {
-    display: block;
-    padding: 17px 24px 0;
-    min-height: 94px;
+    padding: 17px 24px;
+    min-height: 60px;
   }
   .wordmark {
     display: block;
@@ -625,17 +639,17 @@ caption {
     padding-top: 40px;
   }
   .showcase-hero h1 {
-    font-size: 38px;
+    font-size: 28px;
   }
   .hero-intro {
     font-size: 17px;
   }
   .showcase-section {
-    margin-top: 74px;
+    margin-top: 48px;
     scroll-margin-top: 12px;
   }
   .showcase-section h2 {
-    font-size: 26px;
+    font-size: 22px;
   }
   .showcase-section > p:not(.section-index):not(.small-note):not(.section-note) {
     font-size: 15px;

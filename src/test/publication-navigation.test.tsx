@@ -12,17 +12,19 @@ describe("Publication navigation", () => {
       expect(document.getElementById(id)?.closest("section")?.id).toBe("round1");
     }
   });
-  it("gives every header link a destination in the published page", () => {
+  it("keeps only the project-name link in the header", () => {
     render(
       <>
         <SiteHeader />
         <Showcase />
       </>,
     );
-    const navigation = screen.getByRole("navigation", { name: "On this page" });
-    for (const link of within(navigation).getAllByRole("link")) {
-      const target = new URL(link.getAttribute("href")!, "https://example.com").hash.slice(1);
-      expect(document.getElementById(target), `${link.textContent} destination`).not.toBeNull();
-    }
+    const header = screen.getByRole("link", { name: "CodeSwitch Bench" }).closest("header")!;
+    const links = within(header).getAllByRole("link");
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveTextContent("CodeSwitch Bench");
+    expect(links[0]).toHaveAttribute("href", "/#top");
+    expect(within(header).queryByRole("navigation")).toBeNull();
+    expect(document.getElementById("top")).not.toBeNull();
   });
 });

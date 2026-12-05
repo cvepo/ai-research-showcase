@@ -14,7 +14,7 @@ import { ResultsSections } from "@/components/research/results-sections";
 
 const count = (value: number) => value.toLocaleString("en-US");
 
-const title = "The one word that matters — CodeSwitch Bench";
+const title = "CodeSwitch Bench: Evaluating Speech-to-Text Models on Code-Switched Speech";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -36,11 +36,15 @@ export function Showcase() {
   return (
     <main className="showcase-page" id="top">
       <section className="showcase-hero" aria-labelledby="page-title">
+        <h1 id="page-title">{title}</h1>
+        <p className="paper-authors">{teamMembers.map((member) => member.name).join(", ")}</p>
         <p className="eyebrow">Frontier AI Evals · Voice track · Team #42</p>
-        <h1 id="page-title">The one word that matters.</h1>
+        <h2 className="abstract-title">Abstract</h2>
         <p className="hero-intro">
-          When multilingual speakers switch languages, the word they switch is often the one
-          carrying the meaning. We test whether speech-to-text (STT) models keep it.
+          CodeSwitch Bench evaluates switched-word recovery in multilingual speech-to-text systems.
+          The benchmark distinguishes target-word recovery from overall transcription accuracy.
+          Round 1 uses synthesized audio; human-recorded audio and semantic grading remain in
+          progress.
         </p>
         {isolatedMisses && (
           <div className="hero-finding">
@@ -56,9 +60,6 @@ export function Showcase() {
           </div>
         )}
         <div className="text-links">
-          <a href="#patterns">
-            See the patterns <span aria-hidden="true">↓</span>
-          </a>
           <a href={site.repo}>
             GitHub repo <ArrowUpRight size={15} aria-hidden="true" />
           </a>
@@ -66,8 +67,7 @@ export function Showcase() {
         <TranscriptDiff />
       </section>
       <section className="showcase-section" id="problem" aria-labelledby="problem-title">
-        <p className="section-index">01 / The problem</p>
-        <h2 id="problem-title">WER can’t see the word that matters</h2>
+        <h2 id="problem-title">1. Problem</h2>
         {copy.problem.map((p) => (
           <p key={p}>{p}</p>
         ))}
@@ -103,8 +103,7 @@ export function Showcase() {
         )}
       </section>
       <section className="showcase-section" id="patterns" aria-labelledby="patterns-title">
-        <p className="section-index">02 / The patterns</p>
-        <h2 id="patterns-title">Five ways people switch languages</h2>
+        <h2 id="patterns-title">2. Switch patterns</h2>
         <p>
           Each test is one sentence with one switch. We cover five patterns across five languages:
           Indonesian, Mandarin, Japanese, Spanish and Korean.
@@ -146,8 +145,7 @@ export function Showcase() {
         />
       </section>
       <section className="showcase-section" id="design" aria-labelledby="design-title">
-        <p className="section-index">03 / Test design</p>
-        <h2 id="design-title">Unusual on purpose</h2>
+        <h2 id="design-title">3. Test design</h2>
         {copy.design.map((p) => (
           <p key={p}>{p}</p>
         ))}
@@ -175,8 +173,7 @@ export function Showcase() {
       <GraderSection />
       <ResultsSections />
       <section className="showcase-section team-section" id="team" aria-labelledby="team-title">
-        <p className="section-index">11 / The team</p>
-        <h2 id="team-title">Team #42</h2>
+        <h2 id="team-title">11. Team</h2>
         <p>
           {site.event}
           <br />

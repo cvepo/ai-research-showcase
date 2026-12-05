@@ -4,32 +4,21 @@ export const site = {
   event: "Cornell Frontier AI Evals Hackathon · Voice track",
   date: "December 5, 2026",
   description:
-    "Speech-to-text models get most words right. We test the word a multilingual speaker says in another language.",
+    "CodeSwitch Bench evaluates switched-word recovery in multilingual speech-to-text systems, alongside overall transcription accuracy.",
   repo: "https://github.com/JoshD94/codeswitch-bench",
   dashboard: "https://codeswitch-bench.vercel.app/",
 };
 
-export const navigation = [
-  ["problem", "Problem"],
-  ["patterns", "Patterns"],
-  ["pipeline", "Pipeline"],
-  ["grader", "Grader"],
-  ["round1", "Results"],
-  ["case-study", "Case study"],
-  ["final", "Benchmark"],
-  ["reproduce", "Reproduce"],
-] as const;
-
 export const copy = {
   problem: [
-    "Multilingual people don’t talk in one language at a time. They say ‘I’m craving’ and then name a dish in their own language. They drop ‘TLDR’ into a Spanish sentence. They start a thought in English and finish it in Mandarin. This is code-switching, and the word that switches is often the one carrying the meaning: the food, the place, the action.",
-    "Standard speech-to-text evaluation uses Word Error Rate (WER), which counts every word equally. In an 11-word sentence, missing the one Spanish word costs 9.09% WER. The transcript looks 91% right, but the meaning can be gone.",
-    "WER also can’t tell how a model failed. Writing ‘mess’ for Spanish mes (month) and writing ‘month’ are each one substitution, so both get the same WER. One loses the meaning; the other translates it. Neither preserves the switched word, so both fail our primary recovery metric.",
+    "Code-switching is the use of more than one language within an utterance. Switched words can identify foods, locations and actions that are central to the speaker’s intended meaning.",
+    "Word Error Rate (WER) weights each word equally. In an 11-word sentence, a single incorrect Spanish word contributes 9.09% WER, even when that word is essential to the meaning of the utterance.",
+    "WER does not distinguish the type of substitution. Transcribing Spanish mes (month) as ‘mess’ loses its meaning; transcribing it as ‘month’ translates it. Both count as one substitution, and neither preserves the switched word. Both therefore fail the primary recovery metric.",
   ],
   design: [
-    "Our sentences are grammatical but hard to predict. That’s deliberate.",
-    "In a templated sentence like ‘See you at the end of the ___,’ a model can guess ‘month’ from context without really hearing the word. That tests autocomplete, not hearing. We write sentences where the switched word can’t be guessed from the words around it, so the model has to recognize it from the audio.",
-    "We want to know whether models actually hear the language switch, or just complete a familiar sentence.",
+    "The benchmark uses grammatical sentences with low contextual predictability to reduce the role of language-model completion.",
+    "In a template such as ‘See you at the end of the ___,’ the surrounding words strongly suggest ‘month.’ The benchmark instead places switched words in contexts that provide less predictive support, requiring models to rely on the audio.",
+    "This design targets recognition of the language switch rather than completion of a familiar phrase.",
   ],
 };
 

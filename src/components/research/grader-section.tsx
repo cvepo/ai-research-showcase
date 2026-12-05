@@ -20,9 +20,8 @@ export function GraderSection() {
       className="showcase-section pipeline-grader-section"
       aria-labelledby="grader-title"
     >
-      <p className="section-index">05 / Grader</p>
       <div className="section-title-row">
-        <h2 id="grader-title">{grader.title}</h2>
+        <h2 id="grader-title">5. Grading</h2>
       </div>
       <p>{grader.intro}</p>
       <div className="grader-primary-note">

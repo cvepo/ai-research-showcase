@@ -22,7 +22,7 @@ NITRO_PRESET=vercel bun run build
 
 ## Publication structure
 
-- `/` is the single-page report, with sticky anchor navigation, static transcript comparisons, completed methods, Round 1 results, limitations and team credits.
+- `/` is the single-page research report, with a project-name-only header, numbered sections, static transcript comparisons, completed methods, Round 1 results, limitations and team credits. Section URLs remain shareable.
 - `/benchmarks` redirects to `/#round1`; `/dataset` redirects to `/#patterns`. The old fictional-model explorer is no longer public.
 - Introductory narrative and labels live in `src/content/research.ts`. Companion sections keep copy in their own content modules. Confirmed team names live in `src/content/team.ts`.
 - Numerical results are kept separately in `src/data/round1-figure-data.json` and validated by `src/lib/round-one-data.ts`. Invalid data is unavailable, never replaced with synthetic results. The main cohort excludes partial-coverage models; charts retain denominators, confidence intervals and source labels.
