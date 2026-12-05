@@ -49,15 +49,18 @@ function Dataset() {
               <tr>
                 <th scope="col">Dimension</th>
                 <th scope="col">Proposed coverage</th>
-                <th scope="col">Status</th>
               </tr>
             </thead>
             <tbody>
               {dataset.dimensions.map((dimension) => (
                 <tr key={dimension.name}>
-                  <td style={{ width: "25%" }}>{dimension.name}</td>
-                  <td>{dimension.description}</td>
-                  <td style={{ width: "24%" }}>{dimension.status}</td>
+                  <td style={{ width: "35%" }}>{dimension.name}</td>
+                  <td>
+                    {dimension.description}
+                    <span className="mt-1 block text-xs text-muted-foreground">
+                      Status: {dimension.status}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>
@@ -84,9 +87,7 @@ function Dataset() {
         </section>
 
         <footer className="report-footer">
-          <span>
-            {site.name} · Dataset notes
-          </span>
+          <span>{site.name} · Dataset notes</span>
           <span>Working draft · {site.date}</span>
         </footer>
       </article>
