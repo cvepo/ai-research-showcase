@@ -25,6 +25,8 @@ import {
 } from "./round-one-figures";
 import { modelName } from "@/lib/model-names";
 import { fullCoverageResults, percent, roundOneData } from "@/lib/round-one-data";
+import { findings, findingsScope } from "@/content/findings";
+import { Finding } from "./finding";
 import roundOneExportUrl from "@/data/round1-figure-data.json?url";
 import "./results-sections.css";
 
@@ -41,7 +43,7 @@ export function RoundOneSection() {
       <h2 id="round1-title">6. Round 1 results</h2>
       <p className="results-screening-note">
         Round 1 uses TTS audio only. The main condition uses ElevenLabs TTS without a language hint.
-        Stage 2 will report results on human recordings.
+        <a href="#finding-F3">Finding F3</a> compares these results with human recordings.
       </p>
       {data ? (
         <>
@@ -66,6 +68,7 @@ export function RoundOneSection() {
             . This download contains aggregate figure data and {data.case_mes.length}{" "}
             <em lang="es">mes</em> case transcripts, not the full transcript corpus.
           </p>
+          <p className="small-note">{findingsScope}</p>
           <IsolatedMissFigure data={data} />
           <ul className="results-takeaways">
             <li>The top four models have overlapping confidence intervals.</li>
@@ -79,10 +82,17 @@ export function RoundOneSection() {
           </ul>
           <LeaderboardFigure data={data} />
           <ErrorScatterFigure data={data} />
+          <Finding finding={findings.direction} />
+          <Finding finding={findings.untranslatable} />
+          <Finding finding={findings.loanword} />
+          <Finding finding={findings.position} />
           <GroupFigures data={data} />
+          <Finding finding={findings.script} />
           <GradingGapFigure data={data} />
+          <Finding finding={findings.hint} />
           <HintFigure data={data} />
           <VoiceFigure data={data} />
+          <Finding finding={findings.phonetic} />
           <FailureModesFigure data={data} />
           <p className="small-note">
             Independent comparison of LLM judgments:{" "}
@@ -136,6 +146,11 @@ export function CaseStudySection() {
           <a href="#FIG-03-title">model leaderboard (Figure 3)</a>.
         </p>
       )}
+      <h3>Model comparisons</h3>
+      <Finding finding={findings.open} />
+      <Finding finding={findings.voice} />
+      <Finding finding={findings.human} />
+      <Finding finding={findings.wispr} />
       <h3>Worked example</h3>
       <p>
         A single clip can show differences that aggregate pass rates do not capture. In this
@@ -218,8 +233,8 @@ export function FinalBenchmarkSection() {
     <section className="showcase-section results-section" id="final" aria-labelledby="final-title">
       <h2 id="final-title">8. Final benchmark</h2>
       <UnderConstruction
-        title="Final results: 50 cases × TTS and human audio"
-        description="Collection of human recordings and selection of final cases are in progress."
+        title="Final results: human set and Mini-50"
+        description="Results for the 101-sentence human set and the 50-sentence Mini-50 submission set are being added to this page."
         items={finalBenchmarkSteps.map((label) => ({ label, done: false }))}
       >
         <div className="results-figure-stack">

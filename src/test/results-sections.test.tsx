@@ -85,3 +85,29 @@ describe("measured results sections", () => {
     expect(round.textContent).toContain("Human agreement is still pending");
   });
 });
+
+describe("findings and limitations", () => {
+  it("places each team finding once, next to the results it describes", () => {
+    const { container } = render(<ResultsSections />);
+    const ids = Array.from(container.querySelectorAll("[data-finding]")).map((node) => node.id);
+    expect(ids.sort()).toEqual(Array.from({ length: 11 }, (_, i) => `finding-F${i + 1}`).sort());
+    const round = container.querySelector("#round1")!;
+    const study = container.querySelector("#case-study")!;
+    for (const id of ["F1", "F2", "F5", "F6", "F7", "F8", "F11"]) {
+      expect(round.querySelector(`#finding-${id}`)).not.toBeNull();
+    }
+    for (const id of ["F3", "F4", "F9", "F10"]) {
+      expect(study.querySelector(`#finding-${id}`)).not.toBeNull();
+    }
+    expect(round.querySelector("#finding-F1")).toHaveTextContent("−35 points (CI −39 to −30)");
+  });
+
+  it("lists the final limitations without describing the human set as the 50 cases", () => {
+    const { getByRole } = render(<ResultsSections />);
+    const limitations = getByRole("region", { name: "9. Limitations" });
+    expect(limitations).toHaveTextContent("compared with the OpenAI voice");
+    expect(limitations).toHaveTextContent("not yet in the public repository");
+    expect(limitations).not.toHaveTextContent(/final 50 cases/i);
+    expect(limitations).not.toHaveTextContent(/non-native/i);
+  });
+});
