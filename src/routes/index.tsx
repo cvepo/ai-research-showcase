@@ -1,6 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowDown, AudioLines, BookOpen, FlaskConical } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowDown,
+  AudioLines,
+  BookOpen,
+  FlaskConical,
+  Globe2,
+  ScanText,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Waveform } from "@/components/research/waveform";
 import { research, site } from "@/content/research";
@@ -33,43 +41,100 @@ function Index() {
             </span>
           </div>
           <div className="hero-main">
-            <div className="section-eyebrow">
-              <span className="status-dot" />A code-switching benchmark · Research draft
-            </div>
-            <h1 className="hero-title">
-              {research.introduction.title}
-              <br />
-              <span>{research.introduction.accent}</span>
-            </h1>
-            <p className="hero-subtitle">{research.introduction.description}</p>
-            <div className="hero-actions">
-              <Button asChild>
-                <Link to="/benchmarks">
-                  Explore benchmarks <ArrowRight />
-                </Link>
-              </Button>
-              <Button asChild variant="ghost">
-                <a href="#methodology">
-                  Read the methodology <ArrowDown />
-                </a>
-              </Button>
-            </div>
-            <div className="hero-example">
-              <div>
-                <div className="example-label">An everyday switch · Illustrative sentence</div>
-                <p className="example-sentence">
-                  “I really want to get <span className="text-primary">phở</span> for dinner.”
-                </p>
+            <div className="hero-copy">
+              <div className="section-eyebrow">
+                <span className="status-dot" /> Language has no borders. Neither should AI.
               </div>
-              <Waveform />
+              <h1 className="hero-title">
+                {research.introduction.title}
+                <br />
+                <span>{research.introduction.accent}</span>
+              </h1>
+              <p className="hero-subtitle">{research.introduction.description}</p>
+              <div className="hero-actions">
+                <Button asChild>
+                  <Link to="/benchmarks">
+                    Explore benchmarks <ArrowRight />
+                  </Link>
+                </Button>
+                <Button asChild variant="ghost">
+                  <a href="#methodology">
+                    Read the methodology <ArrowDown />
+                  </a>
+                </Button>
+              </div>
+              <p className="hero-disclosure">
+                Research in progress. Explorer data is illustrative.
+              </p>
+            </div>
+            <div className="speech-card">
+              <div className="speech-card-top">
+                <span>
+                  <AudioLines size={15} /> At the language boundary
+                </span>
+                <span className="signal-badge">EN ↔ VI</span>
+              </div>
+              <div className="speech-visual" aria-hidden="true">
+                <div className="signal-axis">
+                  <span>ENGLISH</span>
+                  <span>VIETNAMESE</span>
+                </div>
+                <div className="signal-wave">
+                  <Waveform />
+                </div>
+                <span className="boundary-marker">THE SWITCH</span>
+              </div>
+              <div className="speech-transcript">
+                <div className="example-label">01 / An everyday switch</div>
+                <p className="example-sentence">
+                  “I really want to get{" "}
+                  <span lang="vi" className="switch-word">
+                    phở
+                  </span>{" "}
+                  for dinner.”
+                </p>
+                <div className="transcript-key">
+                  <span>
+                    <i /> English
+                  </span>
+                  <span>
+                    <i /> Vietnamese
+                  </span>
+                </div>
+              </div>
+              <div className="speech-card-bottom">
+                <span>Illustrative sentence</span>
+                <span>
+                  Not a measured result <ArrowUpRightIcon />
+                </span>
+              </div>
             </div>
           </div>
         </div>
         <div className="section-inner hero-bottom">
-          {["Evaluated models", "Benchmark samples", "Language pairs"].map((label) => (
-            <div className="pending-stat" key={label}>
-              <div className="stat-value">Pending</div>
-              <div className="stat-label">{label}</div>
+          {[
+            {
+              icon: Globe2,
+              title: "Across languages",
+              label: "Code-switching, not just multilingual",
+            },
+            {
+              icon: ScanText,
+              title: "Beyond a transcript",
+              label: "Word and character error analysis",
+            },
+            {
+              icon: AudioLines,
+              title: "At the switch",
+              label: "Word, phrase and clause boundaries",
+            },
+          ].map(({ icon: Icon, title, label }) => (
+            <div className="research-dimension" key={title}>
+              <Icon size={21} strokeWidth={1.4} />
+              <div>
+                <div className="dimension-title">{title}</div>
+                <div className="stat-label">{label}</div>
+              </div>
             </div>
           ))}
           <a className="scroll-cue" href="#problem">
@@ -77,16 +142,31 @@ function Index() {
           </a>
         </div>
       </section>
+      <nav className="research-index" aria-label="Research sections">
+        <span>Inside the research</span>
+        {[
+          ["problem", "The problem"],
+          ["related-work", "Research gap"],
+          ["methodology", "Methodology"],
+          ["results", "Results"],
+          ["findings", "Limitations"],
+        ].map(([id, label], i) => (
+          <a href={`#${id}`} key={id}>
+            <span>0{i + 2}</span>
+            {label}
+          </a>
+        ))}
+      </nav>
       <section className="research-section" id="problem">
         <div className="section-inner">
           <Eyebrow number="02" label="The problem" />
           <h2 className="section-heading">{research.problem.title}</h2>
-          <div className="section-two-col">
+          <div className="section-two-col problem-grid">
             <div>
               <p className="editorial-text">{research.problem.description}</p>
               <div className="draft-note">{research.problem.caveat}</div>
             </div>
-            <div>
+            <div className="comparison-card">
               <div className="transcript-example">
                 <div className="example-label">Reference · Hypothetical example</div>
                 <p dir="auto">
@@ -99,7 +179,9 @@ function Index() {
                   I want to eat <span className="error-word">four</span> tonight.
                 </p>
               </div>
-              <div className="annotation mt-5">One word. A different meaning.</div>
+              <div className="annotation mt-5 comparison-caption">
+                One word. A different meaning.
+              </div>
             </div>
           </div>
         </div>
@@ -138,9 +220,10 @@ function Index() {
           <p className="editorial-text">{research.methodology.description}</p>
           <div className="pipeline">
             {research.methodology.pipeline.map((step, i) => (
-              <div className="flex items-center gap-5" key={step}>
+              <div className="pipeline-step" key={step}>
+                <span className="pipeline-number">0{i + 1}</span>
                 <span>{step}</span>
-                {i < research.methodology.pipeline.length - 1 && <ArrowRight />}
+                {i < research.methodology.pipeline.length - 1 && <ArrowRight aria-hidden="true" />}
               </div>
             ))}
           </div>
@@ -231,6 +314,10 @@ function Index() {
       </section>
     </main>
   );
+}
+
+function ArrowUpRightIcon() {
+  return <ArrowRight size={12} className="-rotate-45" aria-hidden="true" />;
 }
 
 function Eyebrow({ number, label }: { number: string; label: string }) {

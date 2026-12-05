@@ -10,7 +10,7 @@ export const research = {
     title: "Humans switch languages.",
     accent: "Can AI keep up?",
     description:
-      "A systematic evaluation of how modern speech recognition systems handle multilingual conversations.",
+      "A word borrowed. A phrase switched. A thought finished in another language. We’re exploring how speech recognition handles the way people actually talk.",
   },
   problem: {
     title: "Being multilingual isn’t the same as understanding multilingual speech.",
@@ -20,13 +20,13 @@ export const research = {
       "This is a hypothetical substitution, not an observed model failure. Whether and how models struggle will be determined by the evaluation.",
   },
   related: {
-    title: "What existing evaluations measure — and what we want to understand.",
+    title: "Look beyond a single accuracy score.",
     description:
       "We’re investigating recognition at the language boundary: how switch patterns, language direction and audio source interact with transcription quality. Our aim is a diagnostic comparison, not a claim to be the first code-switching benchmark.",
     note: "Literature review in progress. Candidate research leads include DECM, SwitchLingua, HiKE, CoSE-E and AfriSwitch. Bibliographic details, source links and novelty claims require verification before publication.",
   },
   methodology: {
-    title: "One benchmark. Multiple ways to switch languages.",
+    title: "Follow the conversation. Measure the switch.",
     description:
       "The proposed evaluation separates word-level and phrase-level switches, with human recordings and synthetic audio considered as input sources. The final coverage and scoring conventions will be documented alongside the export.",
     pipeline: [

@@ -41,6 +41,7 @@ export function ModelSidebar({
   };
   return (
     <aside
+      id="benchmark-filters"
       className={`model-sidebar ${mobileOpen ? "mobile-open" : ""}`}
       aria-label="Model and coverage filters"
     >

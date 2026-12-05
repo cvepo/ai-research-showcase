@@ -16,7 +16,16 @@ bunx vitest run --maxWorkers=2
 bun run build
 ```
 
-## Pages
+## Deploy to Vercel
+
+Import this repository in Vercel using the TanStack Start framework preset. The checked-in
+`vercel.json` installs the pinned Bun lockfile and runs the production build. Nitro detects
+Vercel automatically and generates its Build Output API bundle; do not set a static output
+directory or add a catch-all SPA rewrite. No environment variables or paid services are required.
+
+Production follows `main`; pull-request branches get preview deployments.
+
+## Site structure
 
 - `/`: six-section provisional research narrative.
 - `/benchmarks`: illustrative WER/CER charts, language and switch-pattern comparisons, searchable model filters, sample inspection and filtered JSON download. Explorer filters and selected samples are shareable in URL search parameters.

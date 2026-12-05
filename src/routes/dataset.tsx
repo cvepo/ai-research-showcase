@@ -62,7 +62,9 @@ function Dataset() {
             <tr key={label}>
               <td>{label}</td>
               <td>{value}</td>
-              <td className="text-muted-foreground">{status}</td>
+              <td>
+                <span className="dataset-status">{status}</span>
+              </td>
             </tr>
           ))}
         </tbody>

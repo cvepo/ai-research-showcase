@@ -8,7 +8,6 @@ import { ModelSidebar } from "@/components/benchmark/model-sidebar";
 import { SampleExplorer } from "@/components/benchmark/sample-explorer";
 import {
   benchmark,
-  defaultFilters,
   eligibleSamples,
   filteredEvaluations,
   selectedModels,
@@ -119,6 +118,7 @@ function Benchmarks() {
           className="mobile-filter-toggle"
           aria-label="Toggle model filters"
           aria-expanded={mobileOpen}
+          aria-controls="benchmark-filters"
           onClick={() => setMobileOpen(!mobileOpen)}
         >
           <SlidersHorizontal />

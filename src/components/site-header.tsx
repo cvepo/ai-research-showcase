@@ -33,7 +33,7 @@ export function SiteHeader() {
         </nav>
         <div className="header-status">
           <span className="status-dot" />
-          Research in progress
+          Research draft
         </div>
       </div>
     </header>
