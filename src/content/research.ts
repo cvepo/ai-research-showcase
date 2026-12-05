@@ -1,4 +1,4 @@
-// Team-supplied publication copy. Measured results are intentionally not included.
+// Team-supplied publication copy. Measurements live in the separately validated export.
 export const site = {
   name: "CodeSwitch Bench",
   event: "Cornell Frontier AI Evals Hackathon · Voice track",
@@ -24,7 +24,7 @@ export const copy = {
   problem: [
     "Multilingual people don’t talk in one language at a time. They say ‘I’m craving’ and then name a dish in their own language. They drop ‘TLDR’ into a Spanish sentence. They start a thought in English and finish it in Mandarin. This is code-switching, and the word that switches is often the one carrying the meaning: the food, the place, the action.",
     "Standard speech-to-text evaluation uses Word Error Rate (WER), which counts every word equally. In an 11-word sentence, missing the one Spanish word costs 9.09% WER. The transcript looks 91% right, but the meaning can be gone.",
-    "WER also can’t tell how a model failed. Writing ‘mess’ for Spanish mes (month) and writing ‘month’ are each one substitution, so both get the same WER. One loses the meaning; the other keeps it.",
+    "WER also can’t tell how a model failed. Writing ‘mess’ for Spanish mes (month) and writing ‘month’ are each one substitution, so both get the same WER. One loses the meaning; the other translates it. Neither preserves the switched word, so both fail our primary recovery metric.",
   ],
   design: [
     "Our sentences are grammatical but hard to predict. That’s deliberate.",

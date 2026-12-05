@@ -10,6 +10,9 @@ import { site, copy, patterns } from "@/content/research";
 import { teamMembers } from "@/content/team";
 import { PipelineSection } from "@/components/research/pipeline-section";
 import { GraderSection } from "@/components/research/grader-section";
+import { roundOneData, percent } from "@/lib/round-one-data";
+
+const count = (value: number) => value.toLocaleString("en-US");
 
 const title = "The one word that matters — CodeSwitch Bench";
 export const Route = createFileRoute("/")({
@@ -27,19 +30,31 @@ export const Route = createFileRoute("/")({
 });
 
 export function Showcase() {
+  const isolatedMisses = roundOneData?.only_key_wrong;
+  const mesOutputs = roundOneData?.case_mes;
+  const mesFailures = mesOutputs?.filter((row) => !row.pass_adjudicated).length;
   return (
     <main className="showcase-page" id="top">
       <section className="showcase-hero" aria-labelledby="page-title">
         <p className="eyebrow">Frontier AI Evals · Voice track · Team #42</p>
-        <h1 id="page-title">
-          The one word
-          <br />
-          that matters<span className="title-period">.</span>
-        </h1>
+        <h1 id="page-title">The one word that matters.</h1>
         <p className="hero-intro">
-          Speech-to-text (STT) models get ~98% of words right. We test the word they get wrong: the
-          one a multilingual speaker says in another language.
+          When multilingual speakers switch languages, the word they switch is often the one
+          carrying the meaning. We test whether speech-to-text (STT) models keep it.
         </p>
+        {isolatedMisses && (
+          <div className="hero-finding">
+            <p>
+              <strong>{percent(isolatedMisses.share)}</strong> of failed Spanish and Indonesian
+              clips missed only the switched word.
+            </p>
+            <p className="small-note">
+              {count(isolatedMisses.latin_failures_only_key_wrong)} of{" "}
+              {count(isolatedMisses.latin_failures)} failed clips · {isolatedMisses.n_models} models
+              · TTS audio
+            </p>
+          </div>
+        )}
         <div className="text-links">
           <a href="#patterns">
             See the patterns <span aria-hidden="true">↓</span>
@@ -56,29 +71,36 @@ export function Showcase() {
         {copy.problem.map((p) => (
           <p key={p}>{p}</p>
         ))}
-        <dl className="problem-stats">
-          <div>
-            <dt>~98%</dt>
-            <dd>word accuracy of modern STT</dd>
-          </div>
-          <div>
-            <dt>9.09%</dt>
-            <dd>
-              WER when only <em lang="es">mes</em> is wrong
-            </dd>
-          </div>
-          <div>
-            <dt>
-              <PlaceholderChip
-                todo="17 of 19 — confirm exact Round 1 count from the dashboard"
-                label="N of N models"
-              />
-            </dt>
-            <dd>
-              missed <em lang="es">mes</em> in Round 1 · count pending
-            </dd>
-          </div>
-        </dl>
+        {roundOneData ? (
+          <>
+            <dl className="problem-stats">
+              <div>
+                <dt>{count(roundOneData.overview.scripts)}</dt>
+                <dd>scripted clips, across five languages and five patterns</dd>
+              </div>
+              <div>
+                <dt>{roundOneData.overview.models}</dt>
+                <dd>models evaluated · two have partial coverage</dd>
+              </div>
+              <div>
+                <dt>
+                  {mesFailures}/{mesOutputs?.length}
+                </dt>
+                <dd>
+                  models failed the <em lang="es">mes</em> case
+                </dd>
+              </div>
+            </dl>
+            <p className="small-note">
+              Round 1 is TTS-only. The <em lang="es">mes</em> count includes one pending
+              adjudication, counted as a failure.
+            </p>
+          </>
+        ) : (
+          <p className="small-note">
+            The supplied results are unavailable. No illustrative values are substituted.
+          </p>
+        )}
       </section>
       <section className="showcase-section" id="patterns" aria-labelledby="patterns-title">
         <p className="section-index">02 / The patterns</p>

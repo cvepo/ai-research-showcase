@@ -159,7 +159,7 @@
   padding: 0 32px;
 }
 .showcase-hero {
-  padding: 76px 0 0;
+  padding: 52px 0 0;
 }
 .eyebrow,
 .section-index {
@@ -169,20 +169,33 @@
 }
 .showcase-hero h1 {
   margin: 24px 0 26px;
-  font-size: clamp(46px, 6vw, 72px);
-  line-height: 1.06;
+  font-size: 47px;
+  line-height: 1.2;
   font-weight: 500;
-  letter-spacing: -0.065em;
-}
-.title-period {
-  color: var(--primary);
+  letter-spacing: -0.05em;
 }
 .hero-intro {
   max-width: 570px;
-  font-size: 19px;
+  font-size: 17px;
   line-height: 1.75;
   color: #646c65;
   letter-spacing: -0.015em;
+}
+.hero-finding {
+  margin-top: 25px;
+  max-width: 590px;
+}
+.hero-finding > p:first-child {
+  font-size: 17px;
+  line-height: 1.8;
+}
+.hero-finding strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+.hero-finding .small-note {
+  margin-top: 7px;
+  font-size: 11px;
 }
 .text-links {
   display: flex;
@@ -203,8 +216,8 @@
 }
 .showcase-section {
   position: relative;
-  padding-top: 104px;
-  scroll-margin-top: 105px;
+  margin-top: 104px;
+  scroll-margin-top: 12px;
 }
 .showcase-section h2 {
   margin: 12px 0 22px;
@@ -612,14 +625,14 @@ caption {
     padding-top: 40px;
   }
   .showcase-hero h1 {
-    font-size: 50px;
+    font-size: 38px;
   }
   .hero-intro {
     font-size: 17px;
   }
   .showcase-section {
-    padding-top: 74px;
-    scroll-margin-top: 125px;
+    margin-top: 74px;
+    scroll-margin-top: 12px;
   }
   .showcase-section h2 {
     font-size: 26px;

@@ -94,7 +94,7 @@ const defaultOutputs: TranscriptOutput[] = [
 ];
 export function TranscriptDiff({
   outputs = defaultOutputs,
-  caption = "Both outputs score 9.09% WER. Only one kept the meaning.",
+  caption = "Both outputs score 9.09% WER. Only one kept the meaning. Neither preserved the switched word.",
 }: {
   outputs?: TranscriptOutput[];
   caption?: string;
