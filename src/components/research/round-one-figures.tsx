@@ -194,9 +194,10 @@ export function IsolatedMissFigure({ data }: { data: RoundOneData }) {
       title="Isolated switched-word failures"
       caption={
         <>
-          Among failed Spanish and Indonesian transcripts, most errors were confined to the switched
-          word. The analysis includes {result.latin_failures.toLocaleString("en-US")} failed model ×
-          clip evaluations across {result.n_models} full-coverage models. Each recording can
+          In {percent(result.share)} of failed Spanish and Indonesian transcripts (
+          {result.latin_failures_only_key_wrong.toLocaleString("en-US")} of{" "}
+          {result.latin_failures.toLocaleString("en-US")}), the error was confined to the switched
+          word. The analysis covers {result.n_models} full-coverage models. Each recording can
           contribute a failure for each model. Case and punctuation are normalized.
         </>
       }

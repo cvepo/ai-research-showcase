@@ -32,6 +32,9 @@ describe("measured results sections", () => {
     const { container } = render(<ResultsSections />);
     const round = container.querySelector("#round1")!;
     expect(round.textContent).toContain("86.7%");
+    expect(round.querySelector('[data-figure-id="FIG-04b"] figcaption')).toHaveTextContent(
+      "In 86.7% of failed Spanish and Indonesian transcripts (2,555 of 2,946), the error was confined to the switched word.",
+    );
     expect(round.textContent).toContain("26,250");
     expect(round.querySelector('[data-figure-id="FIG-13"]')).not.toBeNull();
     expect(round.querySelector("a[download]")).not.toBeNull();
