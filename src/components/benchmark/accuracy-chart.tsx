@@ -1,6 +1,6 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useRef } from "react";
-import { createPortal } from "react-dom";
+import { ViewportTooltip } from "@/components/benchmark/viewport-tooltip";
 import { inputIdeaLabel } from "@/content/input-ideas";
 import { accuracyComparisons } from "@/lib/accuracy-comparisons";
 import { percentage, type BenchmarkData, type Filters } from "@/lib/benchmark-data";
@@ -125,28 +125,11 @@ export function AccuracyChart({
                         if (!active || !payload?.length || typeof document === "undefined")
                           return null;
                         const row = rows.find((item) => item.name === label);
-                        const viewport = chartViewport.current;
-                        const rect = viewport?.getBoundingClientRect();
-                        const x =
-                          (rect?.left ?? 0) + (coordinate?.x ?? 0) - (viewport?.scrollLeft ?? 0);
-                        const y = (rect?.top ?? 0) + (coordinate?.y ?? 0);
-                        const width = Math.min(340, window.innerWidth - 24);
-                        const left = Math.max(12, Math.min(x + 16, window.innerWidth - width - 12));
-                        const top = Math.max(12, Math.min(y + 16, window.innerHeight - 380));
-                        return createPortal(
-                          <div
-                            className="chart-tooltip"
-                            role="tooltip"
-                            style={{
-                              position: "fixed",
-                              left,
-                              top,
-                              width,
-                              zIndex: 80,
-                              pointerEvents: "none",
-                              maxHeight: "calc(100dvh - 24px)",
-                              overflowY: "auto",
-                            }}
+                        return (
+                          <ViewportTooltip
+                            key={`${label}:${coordinate?.x}:${coordinate?.y}`}
+                            viewport={chartViewport}
+                            coordinate={coordinate}
                           >
                             <strong>{String(label)}</strong>
                             {payload.map((item) => (
@@ -164,8 +147,7 @@ export function AccuracyChart({
                             {data.metadata.isDemo && (
                               <p>Synthetic fixture · not measured results</p>
                             )}
-                          </div>,
-                          document.body,
+                          </ViewportTooltip>
                         );
                       }}
                     />
