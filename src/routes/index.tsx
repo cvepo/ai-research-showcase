@@ -187,7 +187,7 @@ export function Showcase() {
       <GraderSection />
       <ResultsSections />
       <section className="showcase-section team-section" id="team" aria-labelledby="team-title">
-        <h2 id="team-title">11. Team</h2>
+        <h2 id="team-title">12. Team</h2>
         <ul className="team-list">
           {teamMembers.map(({ name }) => (
             <li key={name}>{name}</li>
@@ -195,16 +195,7 @@ export function Showcase() {
         </ul>
       </section>
       <footer className="showcase-footer">
-        <div>
-          <p>CodeSwitch Bench · Work in progress</p>
-          <ul className="footer-repositories" role="list">
-            {copy.repositories.map(({ label, href, description }) => (
-              <li key={href}>
-                <a href={href}>{label}</a>: {description}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <p>CodeSwitch Bench · Work in progress</p>
         <a href="#top">Back to top ↑</a>
       </footer>
     </main>

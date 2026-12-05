@@ -1,8 +1,8 @@
 import { TranscriptDiff } from "@/components/research/research-primitives";
+import { site } from "@/content/research";
 import {
   benchmarkDataLayout,
   benchmarkLimitations,
-  benchmarkLinks,
   miniFiftyPrompt,
   testSets,
   reproductionCommands,
@@ -29,6 +29,7 @@ import { finalBenchmarkData } from "@/lib/final-benchmark-data";
 import { MiniFiftyFigure } from "./final-benchmark-figures";
 import { findings, findingsScope } from "@/content/findings";
 import { Finding } from "./finding";
+import { HumanSpeechSection } from "./human-speech-section";
 import "./results-sections.css";
 
 export function RoundOneSection() {
@@ -254,7 +255,7 @@ export function FinalBenchmarkSection() {
   const bottom = data?.models.find((model) => model.mini50 === Math.min(...scores));
   return (
     <section className="showcase-section results-section" id="final" aria-labelledby="final-title">
-      <h2 id="final-title">8. Final benchmark</h2>
+      <h2 id="final-title">9. Final benchmark</h2>
       {benchmark && (
         <>
           <FinalLeaderboardFigure data={benchmark} />
@@ -378,7 +379,7 @@ export function LimitationsSection() {
       id="limitations"
       aria-labelledby="limitations-title"
     >
-      <h2 id="limitations-title">9. Limitations</h2>
+      <h2 id="limitations-title">10. Limitations</h2>
       <ul className="results-limitations">
         {benchmarkLimitations.map((limitation) => (
           <li key={limitation.title}>
@@ -397,7 +398,7 @@ export function ReproduceSection() {
       id="reproduce"
       aria-labelledby="reproduce-title"
     >
-      <h2 id="reproduce-title">10. Reproduce</h2>
+      <h2 id="reproduce-title">11. Reproduce</h2>
       <pre className="results-commands" tabIndex={0} aria-label="Reproduction commands">
         <code>{reproductionCommands}</code>
       </pre>
@@ -428,10 +429,7 @@ export function ReproduceSection() {
         </table>
       </div>
       <div className="results-resource-links">
-        <a href={benchmarkLinks.repository}>
-          GitHub repo <span aria-hidden="true">↗</span>
-        </a>
-        <a href={benchmarkLinks.dashboard}>
+        <a href={site.dashboard}>
           Data dashboard <span aria-hidden="true">↗</span>
         </a>
       </div>
@@ -444,6 +442,7 @@ export function ResultsSections() {
     <>
       <RoundOneSection />
       <CaseStudySection />
+      <HumanSpeechSection />
       <FinalBenchmarkSection />
       <LimitationsSection />
       <ReproduceSection />

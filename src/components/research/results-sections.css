@@ -44,18 +44,6 @@
   margin-top: 18px;
 }
 
-.results-case-audio {
-  margin-top: 28px;
-}
-
-#case-study > p a {
-  text-decoration: underline;
-}
-
-.results-muted {
-  color: var(--muted-foreground);
-}
-
 .results-measured-figure {
   margin-block: 36px;
   padding-block: 20px;
@@ -353,11 +341,6 @@
 
 .results-target-correct {
   background: #e4efeb;
-}
-
-.results-target-pending {
-  background: #ecebe4;
-  text-decoration: underline dotted;
 }
 
 .results-data-table.results-failures-table {
