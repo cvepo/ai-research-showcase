@@ -38,7 +38,7 @@ export function Showcase() {
   const mesOutputs = roundOneData?.case_mes;
   const mesFailures = mesOutputs?.filter((row) => !row.pass_adjudicated).length;
   return (
-    <main className="showcase-page">
+    <main className="showcase-page" id="top">
       <section className="showcase-hero" aria-labelledby="page-title">
         <p className="eyebrow">Frontier AI Evals · Voice track · Team #42</p>
         <h1 id="page-title">{title}</h1>
