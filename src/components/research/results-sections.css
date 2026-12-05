@@ -508,6 +508,11 @@
   text-align: right;
 }
 
+.results-rate-detail {
+  grid-column: 1 / -1;
+  color: var(--muted-foreground);
+}
+
 .results-effect-list > div {
   border-bottom: 1px solid var(--border);
   overflow-wrap: anywhere;

@@ -4,6 +4,7 @@ import {
   percent,
   percentagePoints,
   type RoundOneData,
+  type ScreeningData,
 } from "@/lib/round-one-data";
 import { modelName } from "@/lib/model-names";
 
@@ -153,21 +154,22 @@ export function LeaderboardFigure({ data }: { data: RoundOneData }) {
   );
 }
 
-function RateRows({
-  rows,
-  decimals = 0,
-}: {
-  rows: { label: string; value: number }[];
-  decimals?: number;
-}) {
+type RateListRow = { label: string; value: number; detail?: string };
+
+function confidenceInterval(bounds: readonly [number, number]) {
+  return `95% CI: ${bounds.map((value) => percent(value, 1)).join("–")}`;
+}
+
+function RateRows({ rows, decimals = 0 }: { rows: RateListRow[]; decimals?: number }) {
   return (
     <dl className="results-rate-list">
-      {rows.map(({ label, value }) => (
+      {rows.map(({ label, value, detail }) => (
         <div key={label}>
           <dt>{label}</dt>
           <dd>
             <RateMark value={value} />
             <span>{percent(value, decimals)}</span>
+            {detail && <small className="results-rate-detail">{detail}</small>}
           </dd>
         </div>
       ))}
@@ -175,37 +177,100 @@ function RateRows({
   );
 }
 
-export function GroupFigures({ data }: { data: RoundOneData }) {
-  const patterns = data.figures.patterns
-    .map(({ pattern, rate }) => ({ label: `Pattern ${pattern}`, value: rate }))
-    .sort((a, b) => b.value - a.value);
+export function PatternFigure({
+  data,
+  screening,
+}: {
+  data: RoundOneData;
+  screening: ScreeningData | null;
+}) {
+  const patterns: RateListRow[] = data.figures.patterns.map(({ pattern, rate }) => ({
+    label: `Pattern ${pattern}`,
+    value: rate,
+  }));
+  const useScreening = screening && !data.figures.patterns.some(({ pattern }) => pattern === "3");
+  if (useScreening) {
+    patterns.push({
+      label: "Pattern 3",
+      value: screening.pattern3.rate,
+      detail: `Round 1 screening (${confidenceInterval(screening.pattern3.ci95)})`,
+    });
+  }
   return (
-    <>
-      <MeasuredFigure
-        id="FIG-05"
-        title="Pass rate by switch pattern"
-        caption="Adjudicated pass rates on the ElevenLabs voice without a language hint, ordered from highest to lowest. The final results summary does not give the overall rate for Pattern 3."
-      >
-        <RateRows rows={patterns} />
-      </MeasuredFigure>
-      <MeasuredFigure
-        id="FIG-06"
-        title="Switch-direction gap by language"
-        caption="Pattern 1a was harder than Pattern 2a in all five languages. The final results summary reports the largest gap, in Japanese, and the smallest, in Spanish."
-      >
-        <dl className="results-rate-list">
-          {data.figures.language_gaps.map(({ language, gap }) => (
-            <div key={language}>
-              <dt>{language}</dt>
-              <dd>
-                <RateMark value={gap} />
-                <span>{Math.round(gap * 100)} pp</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </MeasuredFigure>
-    </>
+    <MeasuredFigure
+      id="FIG-05"
+      title="Pass rate by switch pattern"
+      caption={
+        <>
+          Adjudicated pass rates on the ElevenLabs voice without a language hint, ordered from
+          highest to lowest.
+          {useScreening &&
+            " The final summary does not report Pattern 3; its labeled rate is from Round 1 screening and reflects the earlier model panel."}
+        </>
+      }
+    >
+      <RateRows rows={patterns.sort((a, b) => b.value - a.value)} decimals={1} />
+    </MeasuredFigure>
+  );
+}
+
+export function LanguageFigure({ data }: { data: ScreeningData }) {
+  const names = { es: "Spanish", id: "Indonesian", ja: "Japanese", ko: "Korean", zh: "Mandarin" };
+  const rows = (Object.keys(names) as (keyof typeof names)[]).map((id) => ({
+    label: names[id],
+    value: data.by_language.avg_adjudicated[id],
+    detail: confidenceInterval(data.by_language.pooled_ci95[id]),
+  }));
+  return (
+    <MeasuredFigure
+      id="FIG-06"
+      title="Pass rate by language"
+      caption={
+        <>
+          Round 1 screening results. Model-weighted mean adjudicated pass rates across{" "}
+          {data.models.length} full-coverage models on the ElevenLabs voice without a language hint.
+          The final summary does not report overall rates by language.
+        </>
+      }
+    >
+      <RateRows rows={rows.sort((a, b) => b.value - a.value)} decimals={1} />
+    </MeasuredFigure>
+  );
+}
+
+export function IsolatedMissFigure({ data }: { data: ScreeningData }) {
+  const result = data.only_key_wrong;
+  const detail = (only: number, failed: number) =>
+    `${only.toLocaleString("en-US")} of ${failed.toLocaleString("en-US")}`;
+  return (
+    <MeasuredFigure
+      id="FIG-04b"
+      title="Isolated switched-word failures"
+      caption={
+        <>
+          Round 1 screening results. In {percent(result.share)} of failed Spanish and Indonesian
+          transcripts ({detail(result.latin_failures_only_key_wrong, result.latin_failures)}), the
+          error was confined to the switched word. The analysis covers {result.n_models}{" "}
+          full-coverage models. Each recording can contribute a failure for each model. Case and
+          punctuation are normalized.
+        </>
+      }
+    >
+      <RateRows
+        decimals={1}
+        rows={[
+          {
+            label: "All patterns",
+            value: result.share,
+            detail: detail(result.latin_failures_only_key_wrong, result.latin_failures),
+          },
+          ...(["1a", "1b", "2a", "2b", "3"] as const).map((pattern) => {
+            const [only, failed, value] = result.by_category[pattern];
+            return { label: `Pattern ${pattern}`, value, detail: detail(only, failed) };
+          }),
+        ]}
+      />
+    </MeasuredFigure>
   );
 }
 
@@ -375,24 +440,207 @@ export function VoiceFigure({ data }: { data: RoundOneData }) {
   );
 }
 
-export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
+function RateAxis() {
+  return (
+    <div className="results-rate-axis" aria-hidden="true">
+      {[0, 0.25, 0.5, 0.75, 1].map((tick) => (
+        <span key={tick} style={{ left: percent(tick) }}>
+          {percent(tick, 0)}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function ScreeningRateMark({ value, partial }: { value: number; partial?: boolean }) {
+  return (
+    <svg
+      className="results-row-plot"
+      viewBox="0 0 100 16"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <rect x={0} y={4} width={100} height={8} className="results-bar-track" />
+      <rect
+        x={0}
+        y={4}
+        width={value * 100}
+        height={8}
+        className={partial ? "results-bar-partial" : "results-bar"}
+      />
+    </svg>
+  );
+}
+
+export function ErrorScatterFigure({ data }: { data: ScreeningData }) {
+  const rows = [...data.models].sort((a, b) => b.adjudicated - a.adjudicated);
   return (
     <MeasuredFigure
-      id="FIG-09"
-      title="Examples of phonetic substitutions"
-      caption="Transcript excerpts from the final benchmark summary. Outputs are from different clips; they are not a head-to-head comparison."
+      id="FIG-04"
+      title="Full-clip error and switched-phrase recovery"
+      caption={
+        <>
+          Round 1 screening results. Mean full-clip MER and adjudicated pass rate for{" "}
+          {data.models.length} full-coverage models ({data.scripts.toLocaleString("en-US")} clips
+          each), ordered by screening pass rate. Lower MER and higher pass rate are better; the
+          metrics measure different things.
+        </>
+      }
     >
-      <dl className="results-effect-list">
-        {data.figures.examples.map(({ reference, language, output, model }) => (
-          <div key={reference}>
-            <dt lang={language}>{reference}</dt>
-            <dd>
-              {output}
-              {model && ` (${modelName(model)})`}
-            </dd>
+      <div
+        className="results-error-comparison"
+        role="group"
+        aria-label="Full-clip MER and adjudicated pass rate by model"
+      >
+        <div className="results-error-columns" aria-hidden="true">
+          <span>Model</span>
+          <span>
+            Mean MER ↓<RateAxis />
+          </span>
+          <span>
+            Pass rate ↑<RateAxis />
+          </span>
+        </div>
+        {rows.map((row) => (
+          <div className="results-error-row" key={row.model}>
+            <span className="results-row-label">{modelName(row.model)}</span>
+            <span className="results-error-cell results-mer-cell">
+              <span className="results-mobile-measure">MER ↓</span>
+              <ScreeningRateMark value={row.mean_mer} partial />
+              <span>{percent(row.mean_mer)}</span>
+            </span>
+            <span className="results-error-cell">
+              <span className="results-mobile-measure">Pass ↑</span>
+              <ScreeningRateMark value={row.adjudicated} />
+              <span>{percent(row.adjudicated)}</span>
+            </span>
           </div>
         ))}
-      </dl>
+      </div>
+      <details className="results-data-details">
+        <summary>View exact values</summary>
+        <div
+          className="results-table-scroll"
+          tabIndex={0}
+          role="region"
+          aria-label="Full-clip error and switched-phrase recovery"
+        >
+          <table role="table" className="results-data-table">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">
+                  Model
+                </th>
+                <th role="columnheader" scope="col">
+                  Mean MER
+                </th>
+                <th role="columnheader" scope="col">
+                  Pass
+                </th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              {rows.map((row) => (
+                <tr role="row" key={row.model}>
+                  <th role="rowheader" scope="row">
+                    {modelName(row.model)}
+                  </th>
+                  <td role="cell" data-label="Mean MER">
+                    {percent(row.mean_mer)}
+                  </td>
+                  <td role="cell" data-label="Pass rate">
+                    {percent(row.adjudicated)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </MeasuredFigure>
+  );
+}
+
+export function CaseOutputsFigure({ data }: { data: ScreeningData }) {
+  const rows = [...data.case_mes].sort(
+    (a, b) =>
+      Number(b.pass_adjudicated) - Number(a.pass_adjudicated) ||
+      modelName(a.model).localeCompare(modelName(b.model)),
+  );
+  return (
+    <MeasuredFigure id="FIG-09" title="Model outputs on the same clip" caption={null}>
+      <div
+        className="results-table-scroll"
+        tabIndex={0}
+        role="region"
+        aria-label="Transcripts by model for the worked example"
+      >
+        <table role="table" className="results-data-table results-case-table">
+          <caption>
+            Round 1 screening results. All models received the same ElevenLabs TTS clip (es-1a-048)
+            without a language hint. Transcripts preserve original capitalization and punctuation.
+            Soniox stt-async-v6 produced “mess” and is counted as a failure.
+          </caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">
+                Model
+              </th>
+              <th role="columnheader" scope="col">
+                Raw transcript
+              </th>
+              <th role="columnheader" scope="col">
+                Strict
+              </th>
+              <th role="columnheader" scope="col">
+                Adjudicated
+              </th>
+              <th role="columnheader" scope="col">
+                Output
+              </th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            {rows.map((row) => {
+              const status = row.pass_adjudicated
+                ? "correct"
+                : row.fail_label === "translated"
+                  ? "translated"
+                  : "meaning lost";
+              return (
+                <tr role="row" key={row.model}>
+                  <th role="rowheader" scope="row">
+                    {modelName(row.model)}
+                  </th>
+                  <td role="cell" data-label="Raw transcript">
+                    {row.text.split(/\b(mess|month|mes)\b/i).map((part, index) =>
+                      /^(mess|month|mes)$/i.test(part) ? (
+                        <mark
+                          key={index}
+                          className={`results-target results-target-${status.replaceAll(" ", "-")}`}
+                        >
+                          {part}
+                        </mark>
+                      ) : (
+                        part
+                      ),
+                    )}
+                  </td>
+                  <td role="cell" data-label="Strict">
+                    {row.pass_strict ? "Pass" : "Fail"}
+                  </td>
+                  <td role="cell" data-label="Adjudicated">
+                    {row.pass_adjudicated ? "Pass" : "Fail"}
+                  </td>
+                  <td role="cell" data-label="Output">
+                    {status}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </MeasuredFigure>
   );
 }
@@ -408,7 +656,8 @@ export function FailureModesFigure({ data }: { data: RoundOneData }) {
           The three most common failure types among {total.toLocaleString("en-US")} failed keys from
           full-coverage models on the ElevenLabs voice without a language hint. The
           phonetic-substitution share has a 95% CI of{" "}
-          {phonetic_ci95.map((value) => percent(value, 0)).join("–")}.
+          {phonetic_ci95.map((value) => percent(value, 0)).join("–")}. The transcript excerpts are
+          from different clips; they are not a head-to-head comparison.
         </>
       }
     >
@@ -419,6 +668,17 @@ export function FailureModesFigure({ data }: { data: RoundOneData }) {
           { label: "Translated", value: translated },
         ]}
       />
+      <dl className="results-effect-list">
+        {data.figures.examples.map(({ reference, language, output, model }) => (
+          <div key={reference}>
+            <dt lang={language}>{reference}</dt>
+            <dd>
+              {output}
+              {model && ` (${modelName(model)})`}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </MeasuredFigure>
   );
 }

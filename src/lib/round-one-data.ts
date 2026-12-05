@@ -1,11 +1,14 @@
 import { z } from "zod";
 import suppliedLeaderboard from "@/data/leaderboard-combined.json";
 import suppliedFigures from "@/data/final-figure-data.json";
+import suppliedScreening from "@/data/round-one-screening.json";
 
 const rate = z.number().finite().min(0).max(1);
 const difference = z.number().finite().min(-1).max(1);
 const count = z.number().int().positive();
 const interval = z.tuple([rate, rate]).refine(([low, high]) => low <= high);
+const language = z.enum(["es", "id", "ja", "ko", "zh"]);
+const pattern = z.enum(["1a", "1b", "2a", "2b", "3"]);
 const percentage = z
   .number()
   .min(0)
@@ -71,8 +74,11 @@ export const roundOneSchema = z
           human_rate: rate.optional(),
         }),
       ),
-      patterns: z.array(z.object({ pattern: z.enum(["1a", "1b", "2a", "2b", "3"]), rate })),
-      language_gaps: z.array(z.object({ language: z.string(), gap: rate })),
+      patterns: z.array(z.object({ pattern, rate })),
+      language_gaps: z.tuple([
+        z.object({ language: z.string(), gap: rate }),
+        z.object({ language: z.string(), gap: rate }),
+      ]),
       hints: z.object({
         models: count,
         overall: effect,
@@ -135,6 +141,52 @@ export const roundOneSchema = z
   });
 
 export type RoundOneData = z.infer<typeof roundOneSchema>;
+
+const errorRate = z.number().finite().nonnegative();
+
+export const screeningSchema = z
+  .object({
+    scripts: count,
+    models: z.array(z.object({ model: z.string(), adjudicated: rate, mean_mer: errorRate })).min(1),
+    pattern3: z.object({ rate, ci95: interval }),
+    by_language: z.object({
+      avg_adjudicated: z.record(language, rate),
+      pooled_ci95: z.record(language, interval),
+    }),
+    only_key_wrong: z.object({
+      n_models: count,
+      latin_failures: count,
+      latin_failures_only_key_wrong: count,
+      share: rate,
+      by_category: z.record(pattern, z.tuple([count, count, rate])),
+    }),
+    case_mes: z
+      .array(
+        z.object({
+          model: z.string(),
+          text: z.string().min(1),
+          pass_strict: z.boolean(),
+          pass_adjudicated: z.boolean(),
+          fail_label: z.string().nullable(),
+          mer: errorRate,
+        }),
+      )
+      .min(1),
+  })
+  .refine(({ only_key_wrong: misses, models }) => {
+    const totals = Object.values(misses.by_category);
+    return (
+      misses.n_models === models.length &&
+      totals.reduce((sum, [only]) => sum + only, 0) === misses.latin_failures_only_key_wrong &&
+      totals.reduce((sum, [, failed]) => sum + failed, 0) === misses.latin_failures &&
+      Math.abs(misses.latin_failures_only_key_wrong / misses.latin_failures - misses.share) < 0.0001
+    );
+  });
+
+export type ScreeningData = z.infer<typeof screeningSchema>;
+
+const parsedScreening = screeningSchema.safeParse(suppliedScreening);
+export const screeningData = parsedScreening.success ? parsedScreening.data : null;
 
 const parsed = roundOneSchema.safeParse({
   leaderboard: suppliedLeaderboard,

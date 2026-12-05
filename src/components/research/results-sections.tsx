@@ -1,4 +1,4 @@
-import { FigureSlot } from "@/components/research/research-primitives";
+import { FigureSlot, TranscriptDiff } from "@/components/research/research-primitives";
 import {
   benchmarkDataLayout,
   benchmarkLimitations,
@@ -8,22 +8,28 @@ import {
 } from "@/content/results";
 import {
   CaseOutputsFigure,
+  ErrorScatterFigure,
   GradingGapFigure,
-  GroupFigures,
+  IsolatedMissFigure,
+  LanguageFigure,
+  PatternFigure,
   HintFigure,
   LeaderboardFigure,
   VoiceFigure,
   FailureModesFigure,
   FinalLeaderboardFigure,
 } from "./round-one-figures";
-import { fullCoverageResults, percent, roundOneData } from "@/lib/round-one-data";
+import { fullCoverageResults, percent, roundOneData, screeningData } from "@/lib/round-one-data";
+import { modelName } from "@/lib/model-names";
 import roundOneExportUrl from "@/data/final-figure-data.json?url";
 import leaderboardExportUrl from "@/data/leaderboard-combined.json?url";
+import screeningExportUrl from "@/data/round-one-screening.json?url";
 import "./results-sections.css";
 
 export function RoundOneSection() {
   const data = roundOneData;
   const overview = data?.figures.overview;
+  const languageGaps = data?.figures.language_gaps;
   return (
     <section
       className="showcase-section results-section"
@@ -62,7 +68,29 @@ export function RoundOneSection() {
             .
           </p>
           <LeaderboardFigure data={data} />
-          <GroupFigures data={data} />
+          {screeningData && (
+            <>
+              <ErrorScatterFigure data={screeningData} />
+              <section aria-labelledby="FIG-04b-title">
+                <IsolatedMissFigure data={screeningData} />
+                <p className="small-note">
+                  <a href={screeningExportUrl} download="round-one-screening.json">
+                    Download Round 1 screening data (JSON)
+                  </a>
+                </p>
+              </section>
+            </>
+          )}
+          <PatternFigure data={data} screening={screeningData} />
+          {screeningData && <LanguageFigure data={screeningData} />}
+          {languageGaps && (
+            <p className="small-note">
+              In the final benchmark, Pattern 1a was harder than Pattern 2a in all five languages.
+              The largest gap was in {languageGaps[0].language} (
+              {Math.round(languageGaps[0].gap * 100)} percentage points), and the smallest was in{" "}
+              {languageGaps[1].language} ({Math.round(languageGaps[1].gap * 100)} points).
+            </p>
+          )}
           <GradingGapFigure data={data} />
           <HintFigure data={data} />
           <VoiceFigure data={data} />
@@ -89,8 +117,20 @@ export function RoundOneSection() {
 
 export function CaseStudySection() {
   const data = roundOneData;
-  const rates = data ? fullCoverageResults(data).map((row) => row.el_adj) : [];
-
+  const fullCoverage = data ? fullCoverageResults(data) : [];
+  const rates = fullCoverage.map((row) => row.el_adj);
+  const scribe = fullCoverage.find((row) => row.id === "elevenlabs-scribe-v3");
+  const assembly = fullCoverage.find((row) => row.id === "assemblyai-stt-3.7");
+  const total = screeningData?.case_mes.length;
+  const failed = screeningData?.case_mes.filter((row) => !row.pass_adjudicated).length;
+  const translated = screeningData?.case_mes.filter(
+    (row) => row.fail_label === "translated",
+  ).length;
+  const soundAlikes = screeningData?.case_mes.filter((row) => /\bmess\b/i.test(row.text)).length;
+  const phoneticExample = screeningData?.case_mes.find((row) => row.model === "deepgram-nova-3");
+  const translationExample = screeningData?.case_mes.find(
+    (row) => row.model === "elevenlabs-scribe-v3",
+  );
   return (
     <section
       className="showcase-section results-section"
@@ -104,17 +144,83 @@ export function CaseStudySection() {
         patterns, and how they fail on individual clips.
       </p>
       {data && (
+        <p>
+          Of the {data.figures.overview.systems} systems evaluated, {rates.length} had full
+          coverage. Their adjudicated pass rates ranged from {percent(Math.min(...rates))} to{" "}
+          {percent(Math.max(...rates))} on the same{" "}
+          {data.figures.overview.scripts.toLocaleString("en-US")} ElevenLabs clips without a
+          language hint. See the <a href="#FIG-03-title">model leaderboard (Figure 3)</a>.
+        </p>
+      )}
+      <h3>Worked example</h3>
+      <p className="small-note">
+        Round 1 screening results. The single-clip example uses the earlier model panel.
+      </p>
+      <p>
+        A single clip can show differences that aggregate pass rates do not capture. In this
+        example, the reference sentence is{" "}
+        <em>
+          “The vendor promised the shipment by the end of the <strong lang="es">mes</strong>”
+        </em>
+        , where <em lang="es">mes</em> is the Spanish word for “month.”
+      </p>
+      {screeningData && scribe && assembly && (
+        <p>
+          ElevenLabs Scribe v3 had a higher adjudicated pass rate than AssemblyAI Universal 3.7 in
+          the final synthetic benchmark ({percent(scribe.el_adj)} vs. {percent(assembly.el_adj)}).
+          On this screening clip, however, Scribe translated the target as <strong>“month”</strong>,
+          while AssemblyAI recovered <em lang="es">mes</em>.
+        </p>
+      )}
+      {screeningData ? (
+        <p>
+          {failed} of {total} models failed to recover the target. {soundAlikes} produced the
+          phonetic substitution <strong>“mess”</strong>, {translated} translated the target as{" "}
+          <strong>“month”</strong>, and AssemblyAI Universal 3.7 and OpenAI gpt-4o-transcribe
+          recovered <em lang="es">mes</em>.
+        </p>
+      ) : (
+        <p role="status">
+          Model outputs are unavailable until the supplied export can be validated.
+        </p>
+      )}
+      {phoneticExample && translationExample && phoneticExample.mer === translationExample.mer && (
+        <p>
+          The phonetic substitution and the translation each contribute one word-level error. Both
+          yield a mixed error rate (MER) of {percent(translationExample.mer, 2)}, although only the
+          translation preserves the meaning.
+        </p>
+      )}
+      {screeningData && (
         <>
-          <p>
-            Of the {data.figures.overview.systems} systems evaluated, {rates.length} had full
-            coverage. Their adjudicated pass rates ranged from {percent(Math.min(...rates))} to{" "}
-            {percent(Math.max(...rates))} on the same{" "}
-            {data.figures.overview.scripts.toLocaleString("en-US")} ElevenLabs clips without a
-            language hint. See the <a href="#FIG-03-title">model leaderboard (Figure 3)</a>.
-          </p>
-          <CaseOutputsFigure data={data} />
+          <TranscriptDiff
+            outputs={screeningData.case_mes
+              .filter((row) =>
+                ["deepgram-nova-3", "elevenlabs-scribe-v3", "gpt-4o-transcribe"].includes(
+                  row.model,
+                ),
+              )
+              .map((row) => ({
+                model: modelName(row.model),
+                target: row.pass_adjudicated
+                  ? "mes"
+                  : row.fail_label === "translated"
+                    ? "month"
+                    : "mess",
+                outcome: row.pass_adjudicated
+                  ? ("correct" as const)
+                  : row.fail_label === "translated"
+                    ? ("translated" as const)
+                    : ("meaning lost" as const),
+              }))}
+            caption="The phonetic substitution changes the target’s meaning. The translation preserves the meaning but not the spoken word."
+          />
+          <CaseOutputsFigure data={screeningData} />
         </>
       )}
+      <p className="small-note">
+        Case ID: <code>es-1a-048</code>.
+      </p>
     </section>
   );
 }

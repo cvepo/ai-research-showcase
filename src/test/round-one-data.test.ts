@@ -1,9 +1,30 @@
 import { describe, expect, it } from "vitest";
 import figureData from "@/data/final-figure-data.json";
 import leaderboard from "@/data/leaderboard-combined.json";
-import { fullCoverageResults, roundOneData, roundOneSchema } from "@/lib/round-one-data";
+import screening from "@/data/round-one-screening.json";
+import {
+  fullCoverageResults,
+  roundOneData,
+  roundOneSchema,
+  screeningData,
+  screeningSchema,
+} from "@/lib/round-one-data";
 
 const exportData = { figures: figureData, leaderboard };
+
+describe("historical Round 1 screening data", () => {
+  it("keeps the screening cohort and isolated-miss denominator separate from final results", () => {
+    expect(screeningData?.only_key_wrong).toMatchObject({
+      n_models: 21,
+      latin_failures: 2946,
+      latin_failures_only_key_wrong: 2555,
+      share: 0.8673,
+    });
+    const invalid = structuredClone(screening);
+    invalid.only_key_wrong.latin_failures += 1;
+    expect(screeningSchema.safeParse(invalid).success).toBe(false);
+  });
+});
 
 describe("supplied final benchmark data", () => {
   it("validates the real export without replacing pending human agreement", () => {
