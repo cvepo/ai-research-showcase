@@ -40,10 +40,16 @@ describe("Paired context illustration", () => {
 
   it("lets readers skip the animation to inspect the outcome", () => {
     const { container } = render(<PairedContextFigure number="4a" />);
-    fireEvent.click(screen.getByRole("button", { name: "Show outcome" }));
+    const skip = screen.getByRole("button", { name: "Show outcome" });
+    skip.focus();
+    fireEvent.click(skip);
+    expect(screen.getByRole("button", { name: "Replay comparison" })).toHaveFocus();
     expect(container.querySelectorAll(".example-token.is-visible")).toHaveLength(11);
     expect(screen.getByText(/Figure 4a\./)).toBeInTheDocument();
     expect(screen.getByText("Text only · no recorded audio")).toBeInTheDocument();
+    const staticTranscript = container.querySelector(".example-context .sr-only");
+    expect(staticTranscript?.querySelector("[lang='zh-CN']")).toHaveTextContent("我现在想去洗澡。");
+    expect(staticTranscript).toHaveTextContent("我现在想去洗澡。 Target recovered.");
   });
 
   it("shows the full result without timed motion when reduced motion is requested", () => {

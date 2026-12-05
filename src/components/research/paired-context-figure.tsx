@@ -1,4 +1,4 @@
-import { useEffect, useId, useReducer, useState } from "react";
+import { useEffect, useId, useReducer, useRef, useState } from "react";
 import { Check, Pause, Play, RotateCcw, X } from "lucide-react";
 import { pairedContextExample as example } from "./example-data";
 import "./example-figures.css";
@@ -21,6 +21,7 @@ function playbackReducer(state: Playback, action: Action): Playback {
 /** Explanatory fixture, intentionally independent of the benchmark export. No audio is played. */
 export function PairedContextFigure({ number = "1" }: { number?: string }) {
   const titleId = useId();
+  const playbackButton = useRef<HTMLButtonElement>(null);
   const [playback, dispatch] = useReducer(playbackReducer, { elapsed: 0, playing: false });
   const [reducedMotion, setReducedMotion] = useState(false);
   const finished = playback.elapsed >= example.durationMs;
@@ -116,7 +117,7 @@ export function PairedContextFigure({ number = "1" }: { number?: string }) {
                 </p>
                 <p className="sr-only example-static-output">
                   <span lang={context.lang}>{context.prediction.join(context.separator)}</span>{" "}
-                  Target {outcome}.
+                  <span lang="en">Target {outcome}.</span>
                 </p>
                 <p
                   className={`example-outcome ${targetVisible ? `example-${outcome}-text` : ""}`}
@@ -140,6 +141,7 @@ export function PairedContextFigure({ number = "1" }: { number?: string }) {
       <div className="example-playback">
         <button
           type="button"
+          ref={playbackButton}
           className="example-control"
           onClick={() => dispatch({ type: reducedMotion ? "reveal" : "toggle" })}
         >
@@ -161,7 +163,11 @@ export function PairedContextFigure({ number = "1" }: { number?: string }) {
           <button
             type="button"
             className="example-skip"
-            onClick={() => dispatch({ type: "reveal" })}
+            onClick={() => {
+              dispatch({ type: "reveal" });
+              // The skip control disappears; keep keyboard focus in this figure.
+              playbackButton.current?.focus();
+            }}
           >
             Show outcome
           </button>
