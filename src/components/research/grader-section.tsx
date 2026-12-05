@@ -87,7 +87,7 @@ export function GraderSection() {
               <th role="columnheader" scope="col">
                 Semantic
               </th>
-              </tr>
+            </tr>
           </thead>
           <tbody role="rowgroup">
             {grader.examples.map((example) => (
