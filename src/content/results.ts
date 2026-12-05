@@ -1,31 +1,29 @@
 // Static copy from the team spec; Round 1 numerical records live in the separate
 // validated round1-figure-data.json export, not in this narrative module.
 
-export const finalBenchmarkSteps = [
-  "Final leaderboard: adjudicated / strict / lenient pass rate per model, TTS vs. human",
-  "Failure-mode breakdown: meaning lost vs. translated vs. omitted, per model",
-  "Comparison of model rankings on TTS and human audio",
-  "Agreement between LLM judgments and human annotations",
+export const testSets = [
+  {
+    name: "Full benchmark",
+    size: "1,250 sentences (5 languages × 5 patterns × 50)",
+    audio: "ElevenLabs and OpenAI voices",
+    purpose: "Screening and the main findings",
+  },
+  {
+    name: "Human set",
+    size: "101 sentences",
+    audio: "Human recordings and both synthetic voices",
+    purpose: "Comparison of synthetic and human speech",
+  },
+  {
+    name: "Mini-50 (submitted)",
+    size: "50 sentences (2 per language and pattern)",
+    audio: "ElevenLabs voice",
+    purpose: "A small set that reproduces the full ranking",
+  },
 ] as const;
 
-export const finalBenchmarkFigures = [
-  {
-    id: "FIG-10",
-    title: "Final leaderboard, TTS vs. human",
-    caption: "Model performance on paired synthetic and human recordings of the same scripts.",
-  },
-  {
-    id: "FIG-11",
-    title: "How models fail",
-    caption:
-      "Failure modes distinguish changes in target recovery that receive the same WER penalty.",
-  },
-  {
-    id: "FIG-12",
-    title: "Judge vs. human agreement",
-    caption: "Agreement between LLM judgments and human annotations.",
-  },
-] as const;
+export const miniFiftyPrompt =
+  "Transcribe the attached audio clip exactly as spoken… do not translate any word.";
 
 export const benchmarkLimitations = [
   {

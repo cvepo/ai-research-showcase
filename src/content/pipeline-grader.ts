@@ -37,13 +37,12 @@ export const pipeline = {
 export const grader = {
   title: "How we grade",
   intro:
-    "Deterministic matching checks for accepted spellings. Round 1 adds an adjudication step limited to formatting differences. A separate semantic judge is in development.",
+    "Deterministic matching checks for accepted spellings. An LLM adjudicator then reviews the remaining failures, limited to formatting differences. A separate semantic judge assesses whether meaning is preserved.",
   adjudicated: {
     title: "Round 1 primary metric: adjudicated pass rate",
     description:
       "A clip passes when the transcript recovers every switched word or phrase. An LLM reviews transcripts that fail lenient matching and may accept only differences in spacing, script variants, or affix attachment. Translations remain failures.",
-    distinction:
-      "Formatting adjudication is distinct from semantic grading. Agreement with human annotations has not yet been assessed.",
+    distinction: "Formatting adjudication is distinct from semantic grading.",
   },
   strict: {
     title: "Strict recovery",
@@ -55,19 +54,22 @@ export const grader = {
     description:
       "Lenient matching also accepts approved romanizations (e.g., xizao for 洗澡) and katakana or hangul forms. It distinguishes approved changes in script from other failures to match the target.",
   },
+  adjudicator: {
+    title: "Adjudicated recovery",
+    method: "LLM · Claude Haiku 5.5",
+    description:
+      "Claude Haiku 5.5 reviews transcripts that fail lenient matching, following a written rubric. It may accept formatting differences only and must quote the exact substring it accepts. A pass that relies on a spelling variant requires confirmation by Claude Opus 5.5.",
+  },
   semantic: {
     title: "Semantic recovery",
+    method: "LLM · semantic judge",
     description:
-      "Semantic grading assesses whether the transcript preserves the target’s meaning, including through translation. For example, translating mes as “month” would pass semantic grading but fails strict, lenient, and adjudicated recovery. The planned evaluation will apply the semantic judge to all outputs and report agreement with human annotations.",
-    progress: "Development of the judge prompt and assessment of agreement are in progress.",
-    steps: [
-      { label: "Finalize the judge prompt", done: false },
-      { label: "Check agreement against hand-labeled outputs", done: false },
-    ],
-    placeholder: {
-      label: "Judge validation pending",
-      todo: "Judge model, agreement % and κ on N hand-labeled outputs",
-    },
+      "Semantic grading assesses whether the transcript preserves the target’s meaning, including through translation. For example, translating mes as “month” would pass semantic grading but fails strict, lenient, and adjudicated recovery. Semantic grades are not part of the reported results.",
+  },
+  validation: {
+    title: "Grader validation",
+    intro:
+      "Code determines nearly every verdict; the adjudicator only rescues formatting differences. We checked the adjudicator against an independent model and validated the answer keys.",
   },
   examples: [
     { output: "mes", strict: true, lenient: true, adjudicated: true, semantic: true },

@@ -1,16 +1,11 @@
-import {
-  FigureSlot,
-  PlaceholderChip,
-  TranscriptDiff,
-  UnderConstruction,
-} from "@/components/research/research-primitives";
+import { PlaceholderChip, TranscriptDiff } from "@/components/research/research-primitives";
 import {
   benchmarkDataLayout,
   benchmarkLimitations,
   benchmarkLinks,
-  finalBenchmarkFigures,
-  finalBenchmarkSteps,
+  miniFiftyPrompt,
   reproductionCommands,
+  testSets,
 } from "@/content/results";
 import {
   CaseOutputsFigure,
@@ -25,6 +20,8 @@ import {
 } from "./round-one-figures";
 import { modelName } from "@/lib/model-names";
 import { fullCoverageResults, percent, roundOneData } from "@/lib/round-one-data";
+import { finalBenchmarkData } from "@/lib/final-benchmark-data";
+import { MiniFiftyFigure } from "./final-benchmark-figures";
 import roundOneExportUrl from "@/data/round1-figure-data.json?url";
 import "./results-sections.css";
 
@@ -213,26 +210,115 @@ export function CaseStudySection() {
   );
 }
 
+const failureModeLabels = {
+  phonetic: "phonetic",
+  translated: "translated",
+  dropped: "dropped",
+  other: "other",
+  wrong_word: "wrong word",
+  partial: "partial",
+} as const;
+
 export function FinalBenchmarkSection() {
+  const data = finalBenchmarkData?.mini50;
+  const selected = data?.methods.find((method) => method.selected);
+  const baseline = data?.methods.find((method) => !method.selected);
+  const scores = data?.models.map((model) => model.mini50) ?? [];
+  const top = data?.models.find((model) => model.mini50 === Math.max(...scores));
+  const bottom = data?.models.find((model) => model.mini50 === Math.min(...scores));
   return (
     <section className="showcase-section results-section" id="final" aria-labelledby="final-title">
       <h2 id="final-title">8. Final benchmark</h2>
-      <UnderConstruction
-        title="Final results: 50 cases × TTS and human audio"
-        description="Collection of human recordings and selection of final cases are in progress."
-        items={finalBenchmarkSteps.map((label) => ({ label, done: false }))}
-      >
-        <div className="results-figure-stack">
-          {finalBenchmarkFigures.map((figure) => (
-            <FigureSlot key={figure.id} {...figure} />
-          ))}
-        </div>
-        <p className="small-note">
-          Failure-mode labels:{" "}
-          <PlaceholderChip label="Judge labels pending" todo="field name once judge is done" />.{" "}
-          Judge comparison: <PlaceholderChip label="Hand labels pending" todo="file" />.
+      <p>
+        The evaluation uses three test sets. Mini-50 is the submitted test set: a 50-sentence subset
+        of the full benchmark, packaged for the Vals platform, that reproduces the full model
+        ranking.
+      </p>
+      <div className="results-table-scroll" role="region" aria-label="Test sets" tabIndex={0}>
+        <table className="results-data-table results-sets-table">
+          <caption>Table 1. Test sets</caption>
+          <thead>
+            <tr>
+              <th scope="col">Set</th>
+              <th scope="col">Size</th>
+              <th scope="col">Audio</th>
+              <th scope="col">Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            {testSets.map((set) => (
+              <tr key={set.name}>
+                <th scope="row">{set.name}</th>
+                <td data-label="Size">{set.size}</td>
+                <td data-label="Audio">{set.audio}</td>
+                <td data-label="Purpose">{set.purpose}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {data && selected && baseline && top && bottom ? (
+        <>
+          <p>
+            Mini-50 contains {data.per_cell} sentences for each language and pattern, using the
+            ElevenLabs voice. Each check is a regular expression built from the accepted spellings
+            of the switched word or phrase. Models receive the prompt “{miniFiftyPrompt}”
+          </p>
+          <h3>Selection procedure</h3>
+          <ol className="results-steps">
+            <li>
+              Starting from the {data.candidate_pool.toLocaleString("en-US")} sentences of the full
+              benchmark, we removed {data.removed_low_pass} sentences that fewer than{" "}
+              {data.low_pass_threshold_models} models pass. Manual review showed that these are
+              mostly faults in the synthetic audio or the answer key.
+            </li>
+            <li>
+              We compared four selection methods (random, IRT 2PL, greedy rank-preserving and
+              difficulty spread) on {data.splits} random half-splits of the models, selecting
+              sentences with {data.split_models} models and scoring the other {data.split_models}.
+            </li>
+            <li>
+              The {selected.method.toLowerCase()} method gave the best held-out ranking and the
+              lowest error: Kendall τ = {selected.heldout_tau.toFixed(3)}, mean absolute error{" "}
+              {selected.heldout_mae_pp.toFixed(1)} percentage points, compared with τ ={" "}
+              {baseline.heldout_tau.toFixed(3)} and {baseline.heldout_mae_pp.toFixed(1)} points for{" "}
+              {baseline.method.toLowerCase()} selection.
+            </li>
+            <li>
+              We reviewed the selected sentences by hand and replaced {data.hand_swaps} with audio
+              or answer-key faults, for example where the voice mispronounced{" "}
+              <span lang="ja">報連相</span> or read Indonesian <i lang="id">lapar</i> as an English
+              word.
+            </li>
+          </ol>
+          <h3>Agreement with the full benchmark</h3>
+          <p>
+            Across all {data.in_sample.models} full-coverage models, Mini-50 scores range from{" "}
+            {percent(top.mini50, 0)} ({modelName(top.id)}) to {percent(bottom.mini50, 0)} (
+            {modelName(bottom.id)}), in nearly the same order as on the full benchmark. The
+            distribution of failure modes is also similar:{" "}
+            {Object.entries(failureModeLabels)
+              .map(
+                ([key, label]) =>
+                  `${data.failure_modes[key as keyof typeof failureModeLabels]} ${label}`,
+              )
+              .join(", ")}
+            .
+          </p>
+          <MiniFiftyFigure data={data} />
+          <p className="small-note">
+            Mini-50 preserves the ranking of models, not their absolute scores. Top models score
+            about 5 percentage points higher on Mini-50 than on the full benchmark (for example,{" "}
+            {percent(top.mini50, 0)} compared with {percent(top.full)} for {modelName(top.id)}),
+            because sentences that every model fails are excluded.
+          </p>
+        </>
+      ) : (
+        <p role="status">
+          Mini-50 results are unavailable because the supplied export could not be validated. No
+          illustrative results are shown.
         </p>
-      </UnderConstruction>
+      )}
     </section>
   );
 }
