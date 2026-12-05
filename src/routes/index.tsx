@@ -1,6 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ResultsPreview } from "@/components/research/results-preview";
 import { TeamSection } from "@/components/research/team-section";
+import { PairedContextFigure } from "@/components/research/paired-context-figure";
+import { TargetRecoveryFigure } from "@/components/research/target-recovery-figure";
+import { TargetGradingFigure } from "@/components/research/target-grading-figure";
 import { research, site } from "@/content/research";
 
 export const Route = createFileRoute("/")({
@@ -82,7 +85,7 @@ function Index() {
             <p key={paragraph}>{paragraph}</p>
           ))}
           <blockquote className="report-question">{research.question}</blockquote>
-          {/* Paired-recording figure slot: integrate the animated-figures PR here. */}
+          <PairedContextFigure number="1" />
         </section>
 
         <section className="report-section" id="related-work" aria-labelledby="related-title">
@@ -140,10 +143,10 @@ function Index() {
               </div>
             ))}
           </dl>
-          {/* WER-versus-target-recovery explainer slot: integrate the animated-figures PR here. */}
+          <TargetRecoveryFigure number="2" />
           <h3>Accepted representations</h3>
           <p>{research.methodology.recovery}</p>
-          {/* Strict/variant-aware grading figure slot: integrate the animated-figures PR here. */}
+          <TargetGradingFigure number="3" />
           <h3>Paired comparison</h3>
           <p>{research.methodology.comparison}</p>
           <h3>Aggregation and current data</h3>
@@ -153,7 +156,7 @@ function Index() {
         <section className="report-section" id="results" aria-labelledby="results-title">
           <h2 id="results-title">5. Results</h2>
           <p>{research.results.description}</p>
-          <ResultsPreview />
+          <ResultsPreview number="4" />
           <h3>Planned analysis</h3>
           <ul>
             {research.results.planned.map((item) => (

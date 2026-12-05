@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { benchmark, defaultFilters, leaderboard, percentage } from "@/lib/benchmark-data";
 
 // Use the same validated export and aggregation as the interactive results.
-export function ResultsPreview() {
+export function ResultsPreview({ number = "1" }: { number?: string }) {
   const data = benchmark.data;
   if (!data?.metadata.isDemo) return null;
   const availableRows = leaderboard(data, defaultFilters, "wer").filter(
@@ -47,8 +47,8 @@ export function ResultsPreview() {
         <span>{percentage(maximum)}</span>
       </div>
       <figcaption>
-        Figure 1. Synthetic WER preview showing {rows.length} of {availableRows.length} fictional
-        models.{" "}
+        Figure {number}. Synthetic WER preview showing {rows.length} of {availableRows.length}{" "}
+        fictional models.{" "}
         {rows.some((row) => row.basis === "macro") ? "Rate-only macro averages" : "Corpus rates"},
         using the same fixture and scoring adapter as the results explorer. Not measured results or
         a model ranking.{" "}
