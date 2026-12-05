@@ -673,27 +673,34 @@ export function FailureModesFigure({ data }: { data: RoundOneData }) {
       title="How Round 1 outputs fail"
       caption={`Failure labels for ${total.toLocaleString("en-US")} failures across the 21 full-coverage models, main condition. Sound-alike outputs dominate; these labels describe transcripts, not why models behave this way. This is not the final human-audio breakdown.`}
     >
-      <table className="results-data-table results-failures-table">
-        <thead>
-          <tr>
-            <th scope="col">Failure mode</th>
-            <th scope="col">Transcripts</th>
-            <th scope="col">Share</th>
-          </tr>
-        </thead>
-        <tbody>
-          {Object.entries(labels).map(([key, label]) => {
-            const n = modes[key as keyof typeof labels];
-            return (
-              <tr key={key}>
-                <th scope="row">{label}</th>
-                <td>{n.toLocaleString("en-US")}</td>
-                <td>{percent(n / total)}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+      <div
+        className="results-table-scroll"
+        tabIndex={0}
+        role="region"
+        aria-label="Failure-mode transcript counts"
+      >
+        <table className="results-data-table results-failures-table">
+          <thead>
+            <tr>
+              <th scope="col">Failure mode</th>
+              <th scope="col">Transcripts</th>
+              <th scope="col">Share</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Object.entries(labels).map(([key, label]) => {
+              const n = modes[key as keyof typeof labels];
+              return (
+                <tr key={key}>
+                  <th scope="row">{label}</th>
+                  <td>{n.toLocaleString("en-US")}</td>
+                  <td>{percent(n / total)}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </MeasuredFigure>
   );
 }

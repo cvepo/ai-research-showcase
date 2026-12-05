@@ -284,7 +284,7 @@
   text-decoration: underline dotted;
 }
 
-.results-failures-table {
+.results-data-table.results-failures-table {
   min-width: 0;
   font-size: 13px;
 }
