@@ -263,7 +263,6 @@ figcaption,
 .placeholder-chip,
 .outcome-label,
 .problem-stats,
-.pattern-card > p,
 .construction-checklist,
 .team-list,
 .showcase-footer {
@@ -414,42 +413,62 @@ figcaption {
   margin-left: 50%;
   transform: translateX(-50%);
 }
-.pattern-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 30px;
+.pattern-table-wrap {
+  margin-top: 28px;
+  max-width: 100%;
 }
-.pattern-card {
-  grid-column: span 2;
+.pattern-table {
+  table-layout: fixed;
+}
+.pattern-table caption {
+  caption-side: top;
+  padding: 0 0 12px;
+}
+.pattern-table th[scope="col"]:nth-child(1) {
+  width: 7%;
+}
+.pattern-table th[scope="col"]:nth-child(2) {
+  width: 43%;
+}
+.pattern-table th[scope="col"]:nth-child(3) {
+  width: 33%;
+}
+.pattern-table th[scope="col"]:nth-child(4) {
+  width: 17%;
+}
+.pattern-table tbody tr + tr {
   border-top: 1px solid var(--border);
-  padding: 20px 0;
 }
-.pattern-card:nth-last-child(-n + 2) {
-  grid-column: span 3;
+.pattern-table td,
+.pattern-table th {
+  overflow-wrap: break-word;
 }
 .pattern-id {
   font-family: var(--font-mono);
   font-size: 12px;
+  font-weight: 400;
   color: var(--primary);
 }
-.pattern-card h3 {
-  font-size: 16px;
-  margin: 14px 0 12px;
-  line-height: 1.5;
+.pattern-name {
+  display: block;
+  font-weight: 500;
+  color: var(--foreground);
 }
-.pattern-card > p {
-  font-size: 13px;
+.pattern-description {
+  display: block;
+  margin-top: 4px;
   color: var(--muted-foreground);
-  line-height: 1.8;
 }
-.pattern-card blockquote {
-  margin: 24px 0 16px;
-  font-size: 15px;
-  line-height: 1.9;
+.pattern-example {
+  font-family: var(--font-prose);
+  font-size: 14px;
+  line-height: 1.7;
 }
-.pattern-card .small-note {
-  font-size: 10px;
+.pattern-example .target-word {
+  white-space: normal;
+}
+.pattern-source {
+  color: var(--muted-foreground);
 }
 .sentence-comparison {
   display: grid;
@@ -697,14 +716,6 @@ caption {
     margin-left: 0;
     transform: none;
   }
-  .pattern-grid {
-    grid-template-columns: 1fr;
-    gap: 15px;
-  }
-  .pattern-card,
-  .pattern-card:nth-last-child(-n + 2) {
-    grid-column: auto;
-  }
   .sentence-comparison {
     grid-template-columns: 1fr;
     gap: 26px;
@@ -729,6 +740,45 @@ caption {
   .showcase-footer {
     flex-direction: column;
     margin-top: 65px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .pattern-table,
+  .pattern-table tbody,
+  .pattern-table caption {
+    display: block;
+  }
+  .pattern-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pattern-table tbody tr {
+    display: grid;
+    grid-template-columns: 2em minmax(0, 1fr);
+    gap: 8px 12px;
+    padding-block: 14px;
+  }
+  .pattern-table tbody tr:first-child {
+    border-top: 1px solid var(--border);
+  }
+  .pattern-table th,
+  .pattern-table td {
+    display: block;
+    padding: 0;
+    width: auto;
+  }
+  .pattern-table td[data-label="Pattern"] {
+    grid-column: 2;
+  }
+  .pattern-table .pattern-example,
+  .pattern-table .pattern-source {
+    grid-column: 2;
+  }
+  .pattern-table .pattern-source {
+    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -781,7 +831,6 @@ caption {
   }
   figure,
   .construction-block,
-  .pattern-card,
   .grader-card,
   .pg-table-scroll {
     break-inside: avoid;

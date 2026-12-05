@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { TranscriptDiff } from "@/components/research/research-primitives";
 import {
-  PlaceholderChip,
-  FigureSlot,
-  TranscriptDiff,
-} from "@/components/research/research-primitives";
+  BenchmarkCoverageFigure,
+  BenchmarkExampleSource,
+  BenchmarkSentence,
+} from "@/components/research/benchmark-examples";
+import { benchmarkExamples, patternExampleLanguages } from "@/content/benchmark-examples";
 import { site, copy, patterns } from "@/content/research";
 import { teamMembers } from "@/content/team";
 import { PipelineSection } from "@/components/research/pipeline-section";
@@ -39,7 +41,7 @@ export function Showcase() {
   const mesOutputs = roundOneData?.case_mes;
   const mesFailures = mesOutputs?.filter((row) => !row.pass_adjudicated).length;
   return (
-    <main className="showcase-page">
+    <main className="showcase-page" id="top">
       <section className="showcase-hero" aria-labelledby="page-title">
         <p className="eyebrow">Frontier AI Evals · Voice track · Team #42</p>
         <h1 id="page-title">{title}</h1>
@@ -48,9 +50,10 @@ export function Showcase() {
           <h2 className="abstract-title">Abstract</h2>
           <p className="hero-intro">
             CodeSwitch Bench compares speech-to-text models on their ability to recover switched
-            words and phrases, separately from overall transcription accuracy. Round 1 uses
-            synthesized speech, and a 101-sentence set of human recordings tests whether the results
-            hold on real speech. Semantic grading remains in progress.
+            words and phrases, separately from overall transcription accuracy. The full benchmark
+            uses 1,250 synthesized sentences; a 101-sentence human set adds human recordings, and
+            Mini-50, a 50-sentence subset, is the submitted test set. Semantic grading remains in
+            progress.
           </p>
           {topModels.length > 0 && (
             <>
@@ -114,41 +117,55 @@ export function Showcase() {
           Each test consists of one sentence with one language switch. The evaluation covers five
           patterns across five languages: Indonesian, Mandarin, Japanese, Spanish and Korean.
         </p>
-        <div className="pattern-grid wide-content">
-          {patterns.map((pattern) => (
-            <article key={pattern.id} className="pattern-card">
-              <span className="pattern-id">{pattern.id}</span>
-              <h3>{pattern.name}</h3>
-              <p>{pattern.description}</p>
-              <blockquote lang={"sentenceLang" in pattern ? pattern.sentenceLang : "en"}>
-                {pattern.before}
-                {"pending" in pattern ? (
-                  <PlaceholderChip todo={pattern.pending} label={pattern.target} />
-                ) : (
-                  <span className="target-word" lang={pattern.lang}>
-                    {pattern.target}
-                  </span>
-                )}
-                {pattern.after}
-              </blockquote>
-              <span className="small-note">
-                {pattern.real ? "Round 1 test case" : "Illustrative example"}
-              </span>
-            </article>
-          ))}
+        <div className="pattern-table-wrap" role="region" aria-label="Switch patterns">
+          <table role="table" className="pattern-table">
+            <caption>Switch patterns with one example sentence each</caption>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">
+                  ID
+                </th>
+                <th role="columnheader" scope="col">
+                  Pattern
+                </th>
+                <th role="columnheader" scope="col">
+                  Example
+                </th>
+                <th role="columnheader" scope="col">
+                  Source
+                </th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              {patterns.map((pattern) => {
+                const language = patternExampleLanguages[pattern.id];
+                const example = benchmarkExamples[language].examples[pattern.id];
+                return (
+                  <tr role="row" key={pattern.id}>
+                    <th role="rowheader" scope="row" className="pattern-id" data-label="ID">
+                      {pattern.id}
+                    </th>
+                    <td role="cell" data-label="Pattern">
+                      <span className="pattern-name">{pattern.name}</span>
+                      <span className="pattern-description">{pattern.description}</span>
+                    </td>
+                    <td role="cell" className="pattern-example" data-label="Example">
+                      <BenchmarkSentence
+                        example={example}
+                        language={language}
+                        pattern={pattern.id}
+                      />
+                    </td>
+                    <td role="cell" className="pattern-source" data-label="Source">
+                      <BenchmarkExampleSource example={example} language={language} />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
-        <p className="small-note">
-          Examples identified as illustrative will be replaced with cases from the benchmark.{" "}
-          <PlaceholderChip
-            todo="Swap in one real example per pattern from tasks/"
-            label="Dataset examples pending"
-          />
-        </p>
-        <FigureSlot
-          id="FIG-01"
-          title="Coverage across patterns and languages"
-          caption="The evaluation includes each pattern in each language."
-        />
+        <BenchmarkCoverageFigure />
       </section>
       <section className="showcase-section" id="design" aria-labelledby="design-title">
         <h2 id="design-title">3. Test design</h2>
@@ -166,9 +183,10 @@ export function Showcase() {
           <div>
             <h3>Low-predictability</h3>
             <p>
-              <PlaceholderChip
-                todo="Pick one real low-predictability sentence from the dataset"
-                label="Dataset example"
+              <BenchmarkSentence
+                example={benchmarkExamples.ko.examples["1a"]}
+                language="ko"
+                pattern="1a"
               />
             </p>
             <span className="small-note">

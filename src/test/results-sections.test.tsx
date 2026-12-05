@@ -69,7 +69,7 @@ describe("measured results sections", () => {
     );
   });
 
-  it("distinguishes the measured screening figures from unfinished final human results", () => {
+  it("keeps the Round 1 screening figures in the Round 1 section", () => {
     const { container } = render(<ResultsSections />);
     const round = container.querySelector("#round1")!;
     expect(round.textContent).toContain("86.7%");
@@ -79,10 +79,6 @@ describe("measured results sections", () => {
     expect(round.textContent).toContain("26,250");
     expect(round.querySelector('[data-figure-id="FIG-13"]')).not.toBeNull();
     expect(round.querySelector("a[download]")).not.toBeNull();
-    const final = container.querySelector<HTMLElement>("#final")!;
-    expect(within(final).getByText(/^Under construction/)).toBeInTheDocument();
-    expect(final.querySelector(".results-measured-figure")).toBeNull();
-    expect(final.textContent).not.toContain("94%");
     expect(round.textContent).toContain("Human agreement is still pending");
   });
 
@@ -108,5 +104,53 @@ describe("measured results sections", () => {
     expect(container.querySelector("audio")).toBeNull();
     expect(container.querySelector("#case-study")!.textContent).not.toMatch(/coming soon/i);
     expect(container.textContent).not.toMatch(/Human \(coming soon\)|Audio coming soon/);
+  });
+
+  it("reports the submitted Mini-50 set and its agreement with the full benchmark", () => {
+    const { container } = render(<ResultsSections />);
+    const final = container.querySelector<HTMLElement>("#final")!;
+    expect(final.textContent).not.toMatch(/under construction|pending/i);
+    expect(within(final).getByRole("table").querySelectorAll("tbody tr")).toHaveLength(3);
+    expect(final.textContent).toContain("removed 178 sentences that fewer than 3 models pass");
+    expect(final.textContent).toContain(
+      "Kendall τ = 0.849, mean absolute error 4.2 percentage points",
+    );
+    expect(final.textContent).toContain(
+      "range from 92% (ElevenLabs Scribe v3) to 24% (Omnilingual CTC 300M)",
+    );
+    const figure = final.querySelector('[data-figure-id="FIG-14"]')!;
+    const rows = figure.querySelectorAll(".results-chart-row");
+    expect(rows).toHaveLength(20);
+    expect(rows[0]!.querySelector(".results-row-value")).toHaveTextContent(/85\.7%.*→.*92%/);
+    expect(figure.querySelector("figcaption")).toHaveTextContent("Kendall τ = 0.989");
+    expect(final.textContent).toContain(
+      "preserves the ranking of models, not their absolute scores",
+    );
+  });
+});
+
+describe("findings and limitations", () => {
+  it("places each team finding once, next to the results it describes", () => {
+    const { container } = render(<ResultsSections />);
+    const ids = Array.from(container.querySelectorAll("[data-finding]")).map((node) => node.id);
+    expect(ids.sort()).toEqual(Array.from({ length: 11 }, (_, i) => `finding-F${i + 1}`).sort());
+    const round = container.querySelector("#round1")!;
+    const study = container.querySelector("#case-study")!;
+    for (const id of ["F1", "F2", "F5", "F6", "F7", "F8", "F11"]) {
+      expect(round.querySelector(`#finding-${id}`)).not.toBeNull();
+    }
+    for (const id of ["F3", "F4", "F9", "F10"]) {
+      expect(study.querySelector(`#finding-${id}`)).not.toBeNull();
+    }
+    expect(round.querySelector("#finding-F1")).toHaveTextContent("−35 points (CI −39 to −30)");
+  });
+
+  it("lists the final limitations without describing the human set as the 50 cases", () => {
+    const { getByRole } = render(<ResultsSections />);
+    const limitations = getByRole("region", { name: "10. Limitations" });
+    expect(limitations).toHaveTextContent("compared with the OpenAI voice");
+    expect(limitations).toHaveTextContent("not yet in the public repository");
+    expect(limitations).not.toHaveTextContent(/final 50 cases/i);
+    expect(limitations).not.toHaveTextContent(/non-native/i);
   });
 });
