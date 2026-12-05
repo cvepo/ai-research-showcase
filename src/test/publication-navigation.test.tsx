@@ -28,10 +28,14 @@ describe("Publication navigation", () => {
     render(<Showcase />);
     const abstract = screen.getByRole("heading", { name: "Abstract" }).parentElement!;
     expect(abstract).toHaveTextContent("adjudicated pass rates");
-    expect(within(abstract).getAllByRole("listitem").map((item) => item.textContent)).toEqual([
-      "elevenlabs-scribe-v3: 85.68%",
-      "mai-transcribe-2: 85.28%",
-      "gpt-4o-transcribe: 84.88%",
+    expect(
+      within(abstract)
+        .getAllByRole("listitem")
+        .map((item) => item.textContent),
+    ).toEqual([
+      "ElevenLabs Scribe v3: 85.68%",
+      "Azure MAI-Transcribe-2: 85.28%",
+      "OpenAI gpt-4o-transcribe: 84.88%",
     ]);
     expect(abstract).not.toHaveTextContent("86.7%");
   });

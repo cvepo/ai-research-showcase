@@ -23,6 +23,7 @@ import {
   VoiceFigure,
   FailureModesFigure,
 } from "./round-one-figures";
+import { modelName } from "@/lib/model-names";
 import { fullCoverageResults, percent, roundOneData } from "@/lib/round-one-data";
 import roundOneExportUrl from "@/data/round1-figure-data.json?url";
 import "./results-sections.css";
@@ -146,8 +147,8 @@ export function CaseStudySection() {
       </p>
       {scribe && assembly && (
         <p>
-          ElevenLabs Scribe v3 had a higher adjudicated pass rate than AssemblyAI STT 3.7 on the
-          same set of scripts ({percent(scribe.adjudicated, 2)} vs.{" "}
+          ElevenLabs Scribe v3 had a higher adjudicated pass rate than AssemblyAI Universal 3.7 on
+          the same set of scripts ({percent(scribe.adjudicated, 2)} vs.{" "}
           {percent(assembly.adjudicated, 2)}). On this clip, however, Scribe translated the target
           as <strong>“month”</strong>, while AssemblyAI recovered <em lang="es">mes</em>.
         </p>
@@ -156,8 +157,8 @@ export function CaseStudySection() {
         <p>
           {failed} of {total} models failed to recover the target, including one output pending
           adjudication. {soundAlikes} produced the phonetic substitution <strong>“mess”</strong>,{" "}
-          {translated} translated the target as <strong>“month”</strong>, and AssemblyAI STT 3.7 and
-          GPT-4o-transcribe recovered <em lang="es">mes</em>.
+          {translated} translated the target as <strong>“month”</strong>, and AssemblyAI Universal
+          3.7 and OpenAI gpt-4o-transcribe recovered <em lang="es">mes</em>.
         </p>
       ) : (
         <p role="status">
@@ -181,7 +182,7 @@ export function CaseStudySection() {
                 ),
               )
               .map((row) => ({
-                model: row.model,
+                model: modelName(row.model),
                 target: row.pass_adjudicated
                   ? "mes"
                   : row.fail_label === "translated"
