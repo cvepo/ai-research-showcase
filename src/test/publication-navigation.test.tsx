@@ -5,6 +5,52 @@ import { Showcase } from "@/routes/index";
 afterEach(cleanup);
 
 describe("Publication content", () => {
+  it("shows a sourced benchmark example for each switch pattern", () => {
+    render(<Showcase />);
+    const section = within(screen.getByRole("region", { name: "2. Switch patterns" }));
+    for (const id of ["es-1a-048", "id-1b-010", "es-2a-035", "es-2b-011", "zh-3-036"]) {
+      const sourceLink = section.getByRole("link", { name: id });
+      expect(sourceLink).toHaveAttribute(
+        "href",
+        expect.stringMatching(new RegExp(`/tasks/${id.slice(0, 2)}\\.jsonl#L\\d+$`)),
+      );
+    }
+    expect(section.queryByText(/illustrative|dataset examples pending/i)).toBeNull();
+  });
+
+  it("shows 25 references in Figure 1 and preserves the switched clause verbatim", () => {
+    render(<Showcase />);
+    const coverage = within(
+      screen.getByRole("table", { name: "Coverage across patterns and languages" }),
+    );
+    expect(coverage.getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual([
+      "Language",
+      "1a",
+      "1b",
+      "2a",
+      "2b",
+      "3",
+    ]);
+    expect(coverage.getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual([
+      "Indonesian",
+      "Mandarin",
+      "Japanese",
+      "Spanish",
+      "Korean",
+    ]);
+    const references = coverage
+      .getAllByRole("cell")
+      .map((cell) => cell.querySelector("[data-task-id]"));
+    expect(references).toHaveLength(25);
+    expect(
+      new Set(references.map((reference) => reference?.getAttribute("data-task-id"))).size,
+    ).toBe(25);
+    expect(references[14]?.textContent).toBe("Let's take a break, みんな疲れてるから。");
+    const switched = references[14]?.querySelector(".target-word");
+    expect(switched?.textContent).toBe("みんな疲れてるから");
+    expect(switched?.closest("[lang]")).toHaveAttribute("lang", "ja");
+  });
+
   it("keeps recording assignments without classifying speakers by native status", () => {
     render(<Showcase />);
     const assignments = screen.getByRole("table", {

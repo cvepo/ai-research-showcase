@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
+import { TranscriptDiff } from "@/components/research/research-primitives";
 import {
-  PlaceholderChip,
-  FigureSlot,
-  TranscriptDiff,
-} from "@/components/research/research-primitives";
+  BenchmarkCoverageFigure,
+  BenchmarkExampleSource,
+  BenchmarkSentence,
+} from "@/components/research/benchmark-examples";
+import { benchmarkExamples, patternExampleLanguages } from "@/content/benchmark-examples";
 import { site, copy, patterns } from "@/content/research";
 import { teamMembers } from "@/content/team";
 import { PipelineSection } from "@/components/research/pipeline-section";
@@ -138,51 +140,35 @@ export function Showcase() {
               </tr>
             </thead>
             <tbody role="rowgroup">
-              {patterns.map((pattern) => (
-                <tr role="row" key={pattern.id}>
-                  <th role="rowheader" scope="row" className="pattern-id" data-label="ID">
-                    {pattern.id}
-                  </th>
-                  <td role="cell" data-label="Pattern">
-                    <span className="pattern-name">{pattern.name}</span>
-                    <span className="pattern-description">{pattern.description}</span>
-                  </td>
-                  <td
-                    role="cell"
-                    className="pattern-example"
-                    data-label="Example"
-                    lang={"sentenceLang" in pattern ? pattern.sentenceLang : "en"}
-                  >
-                    {pattern.before}
-                    {"pending" in pattern ? (
-                      <PlaceholderChip todo={pattern.pending} label={pattern.target} />
-                    ) : (
-                      <span className="target-word" lang={pattern.lang}>
-                        {pattern.target}
-                      </span>
-                    )}
-                    {pattern.after}
-                  </td>
-                  <td role="cell" className="pattern-source" data-label="Source">
-                    {pattern.real ? "Round 1 test case" : "Illustrative"}
-                  </td>
-                </tr>
-              ))}
+              {patterns.map((pattern) => {
+                const language = patternExampleLanguages[pattern.id];
+                const example = benchmarkExamples[language].examples[pattern.id];
+                return (
+                  <tr role="row" key={pattern.id}>
+                    <th role="rowheader" scope="row" className="pattern-id" data-label="ID">
+                      {pattern.id}
+                    </th>
+                    <td role="cell" data-label="Pattern">
+                      <span className="pattern-name">{pattern.name}</span>
+                      <span className="pattern-description">{pattern.description}</span>
+                    </td>
+                    <td role="cell" className="pattern-example" data-label="Example">
+                      <BenchmarkSentence
+                        example={example}
+                        language={language}
+                        pattern={pattern.id}
+                      />
+                    </td>
+                    <td role="cell" className="pattern-source" data-label="Source">
+                      <BenchmarkExampleSource example={example} language={language} />
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
-        <p className="small-note">
-          Examples identified as illustrative will be replaced with cases from the benchmark.{" "}
-          <PlaceholderChip
-            todo="Swap in one real example per pattern from tasks/"
-            label="Dataset examples pending"
-          />
-        </p>
-        <FigureSlot
-          id="FIG-01"
-          title="Coverage across patterns and languages"
-          caption="The evaluation includes each pattern in each language."
-        />
+        <BenchmarkCoverageFigure />
       </section>
       <section className="showcase-section" id="design" aria-labelledby="design-title">
         <h2 id="design-title">3. Test design</h2>
@@ -200,9 +186,10 @@ export function Showcase() {
           <div>
             <h3>Low-predictability</h3>
             <p>
-              <PlaceholderChip
-                todo="Pick one real low-predictability sentence from the dataset"
-                label="Dataset example"
+              <BenchmarkSentence
+                example={benchmarkExamples.ko.examples["1a"]}
+                language="ko"
+                pattern="1a"
               />
             </p>
             <span className="small-note">
