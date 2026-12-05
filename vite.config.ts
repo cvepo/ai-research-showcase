@@ -9,10 +9,22 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const pagesBase = process.env["GITHUB_PAGES"] === "1" ? "/ai-research-showcase" : undefined;
+
 export default defineConfig({
+  ...(pagesBase && {
+    // The prerender server runs only at build time; Pages serves the client output.
+    nitro: false,
+    vite: { base: `${pagesBase}/` },
+  }),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(pagesBase && {
+      router: { basepath: pagesBase },
+      prerender: { enabled: true, crawlLinks: false, autoStaticPathsDiscovery: false },
+      pages: [{ path: `${pagesBase}/` }],
+    }),
   },
 });
