@@ -116,28 +116,49 @@ export function Showcase() {
           Each test consists of one sentence with one language switch. The evaluation covers five
           patterns across five languages: Indonesian, Mandarin, Japanese, Spanish and Korean.
         </p>
-        <div className="pattern-grid wide-content">
-          {patterns.map((pattern) => (
-            <article key={pattern.id} className="pattern-card">
-              <span className="pattern-id">{pattern.id}</span>
-              <h3>{pattern.name}</h3>
-              <p>{pattern.description}</p>
-              <blockquote lang={"sentenceLang" in pattern ? pattern.sentenceLang : "en"}>
-                {pattern.before}
-                {"pending" in pattern ? (
-                  <PlaceholderChip todo={pattern.pending} label={pattern.target} />
-                ) : (
-                  <span className="target-word" lang={pattern.lang}>
-                    {pattern.target}
-                  </span>
-                )}
-                {pattern.after}
-              </blockquote>
-              <span className="small-note">
-                {pattern.real ? "Round 1 test case" : "Illustrative example"}
-              </span>
-            </article>
-          ))}
+        <div className="pattern-table-wrap" role="region" aria-label="Switch patterns">
+          <table className="pattern-table">
+            <caption>Switch patterns with one example sentence each</caption>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Pattern</th>
+                <th scope="col">Example</th>
+                <th scope="col">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {patterns.map((pattern) => (
+                <tr key={pattern.id}>
+                  <th scope="row" className="pattern-id" data-label="ID">
+                    {pattern.id}
+                  </th>
+                  <td data-label="Pattern">
+                    <span className="pattern-name">{pattern.name}</span>
+                    <span className="pattern-description">{pattern.description}</span>
+                  </td>
+                  <td
+                    className="pattern-example"
+                    data-label="Example"
+                    lang={"sentenceLang" in pattern ? pattern.sentenceLang : "en"}
+                  >
+                    {pattern.before}
+                    {"pending" in pattern ? (
+                      <PlaceholderChip todo={pattern.pending} label={pattern.target} />
+                    ) : (
+                      <span className="target-word" lang={pattern.lang}>
+                        {pattern.target}
+                      </span>
+                    )}
+                    {pattern.after}
+                  </td>
+                  <td className="pattern-source" data-label="Source">
+                    {pattern.real ? "Round 1 test case" : "Illustrative"}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
         <p className="small-note">
           Examples identified as illustrative will be replaced with cases from the benchmark.{" "}
