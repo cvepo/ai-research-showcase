@@ -1,0 +1,45 @@
+{
+  "source": "Team-supplied round1-figure-data.json, December 5, 2026",
+  "scripts": 1250,
+  "models": 23,
+  "gradedTranscripts": 57019,
+  "fullCoverageModels": 21,
+  "mainConditionTranscripts": 26250,
+  "apiModels": [
+    "gpt-transcribe",
+    "gpt-4o-transcribe",
+    "gemini-3.5-transcribe",
+    "assemblyai-stt-3.7",
+    "mai-transcribe-2",
+    "voxtral-mini-transcribe-3",
+    "grok-stt",
+    "elevenlabs-scribe-v3",
+    "deepgram-nova-3"
+  ],
+  "additionalModels": [
+    "soniox-stt-async",
+    "whisper-large-v3",
+    "google-chirp-3",
+    "groq-whisper-large-v3-turbo",
+    "whisper-large-v3-turbo",
+    "gladia-solaria-1",
+    "speechmatics-melia-1",
+    "qwen3-asr-1.7b",
+    "fun-asr-mlt-nano",
+    "qwen3-asr-0.6b",
+    "wispr-flow",
+    "sensevoice-small",
+    "paraformer-zh",
+    "omnilingual-ctc-300m"
+  ],
+  "partialCoverage": [
+    {
+      "model": "soniox-stt-async",
+      "clips": 1104
+    },
+    {
+      "model": "wispr-flow",
+      "clips": 200
+    }
+  ]
+}
