@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Waveform } from "@/components/research/waveform";
+import { ResultsPreview } from "@/components/research/results-preview";
 import { research, site } from "@/content/research";
 
 export const Route = createFileRoute("/")({
@@ -257,6 +258,7 @@ function Index() {
           <Eyebrow number="05" label="Results preview" />
           <h2 className="section-heading">{research.results.title}</h2>
           <p className="editorial-text">{research.results.description}</p>
+          <ResultsPreview />
           <div className="results-pending">
             <FlaskConical className="size-7 text-primary" />
             <div>

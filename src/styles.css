@@ -1293,6 +1293,103 @@
   color: var(--muted-foreground);
   font: 9px var(--font-mono);
 }
+.results-preview {
+  margin: 36px 0;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+.preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.preview-heading h3 {
+  font-size: 20px;
+  letter-spacing: -0.025em;
+}
+.preview-heading .example-label {
+  font-size: 9px;
+}
+.preview-description {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  margin-top: 15px;
+  line-height: 1.8;
+}
+.preview-bars {
+  width: 100%;
+  margin: 26px 0;
+  border-collapse: collapse;
+}
+.preview-bars th {
+  width: 220px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 400;
+  padding: 14px 20px 14px 0;
+}
+.preview-rank {
+  color: var(--muted-foreground);
+  font: 9px var(--font-mono);
+  margin-right: 16px;
+}
+.preview-bars td {
+  padding: 14px 0;
+}
+.preview-track {
+  display: inline-block;
+  vertical-align: middle;
+  width: calc(100% - 70px);
+  height: 18px;
+  background: oklch(0.85 0.16 155 / 0.05);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.preview-track > div {
+  height: 100%;
+  background: var(--primary);
+  opacity: 0.75;
+  border-radius: 3px;
+}
+.preview-bars tr:first-child .preview-track > div {
+  opacity: 1;
+}
+.preview-rate {
+  display: inline-block;
+  width: 70px;
+  text-align: right;
+  font: 11px var(--font-mono);
+  color: var(--primary);
+}
+@media (max-width: 640px) {
+  .results-preview {
+    padding: 22px 18px;
+  }
+  .preview-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .preview-bars th {
+    width: 115px;
+    font-size: 10px;
+    padding-right: 8px;
+  }
+  .preview-rank {
+    display: none;
+  }
+  .preview-track {
+    width: calc(100% - 48px);
+    height: 14px;
+  }
+  .preview-rate {
+    width: 48px;
+    font-size: 10px;
+  }
+}
 @media (min-width: 641px) and (max-width: 1050px) {
   .hero-title {
     font-size: 54px;
