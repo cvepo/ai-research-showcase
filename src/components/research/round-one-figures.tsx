@@ -166,18 +166,19 @@ export function IsolatedMissFigure({ data }: { data: RoundOneData }) {
       caption={
         <>
           When a model misses the switched word, it usually gets every other word right. Spanish and
-          Indonesian only; {result.latin_failures.toLocaleString("en-US")} failed clips across{" "}
-          {result.n_models} full-coverage models. Case and punctuation are normalized.
+          Indonesian only; {result.latin_failures.toLocaleString("en-US")} failed model × clip
+          evaluations across {result.n_models} full-coverage models. A recording can contribute a
+          failure for each model. Case and punctuation are normalized.
         </>
       }
     >
       <div className="results-isolated-miss">
         <p className="results-big-stat">{percent(result.share)}</p>
         <p>
-          of these failures missed <strong>only the switched word</strong>.<br />
+          of these failed transcripts missed <strong>only the switched word</strong>.<br />
           <span className="results-muted">
             {result.latin_failures_only_key_wrong.toLocaleString("en-US")} of{" "}
-            {result.latin_failures.toLocaleString("en-US")} failed clips
+            {result.latin_failures.toLocaleString("en-US")} failed transcripts
           </span>
         </p>
       </div>
@@ -676,7 +677,7 @@ export function FailureModesFigure({ data }: { data: RoundOneData }) {
         <thead>
           <tr>
             <th scope="col">Failure mode</th>
-            <th scope="col">Clips</th>
+            <th scope="col">Transcripts</th>
             <th scope="col">Share</th>
           </tr>
         </thead>

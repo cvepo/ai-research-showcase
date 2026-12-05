@@ -49,7 +49,7 @@ export function RoundOneSection() {
             We screened {data.overview.scripts.toLocaleString("en-US")} scripts across{" "}
             {data.overview.models} models. The {data.full_coverage_models.length} full-coverage
             models kept every switched phrase in {percent(data.overview.pooled_full.adjudicated)} of
-            clips under adjudicated grading; strict code matching passed{" "}
+            their transcripts under adjudicated grading; strict code matching passed{" "}
             {percent(data.overview.pooled_full.strict)}. Mean full-clip MER was{" "}
             {percent(data.overview.pooled_full.mean_mer)}.
           </p>

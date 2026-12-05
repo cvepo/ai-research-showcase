@@ -46,12 +46,12 @@ export function Showcase() {
           <div className="hero-finding">
             <p>
               <strong>{percent(isolatedMisses.share)}</strong> of failed Spanish and Indonesian
-              clips missed only the switched word.
+              transcripts missed only the switched word.
             </p>
             <p className="small-note">
               {count(isolatedMisses.latin_failures_only_key_wrong)} of{" "}
-              {count(isolatedMisses.latin_failures)} failed clips · {isolatedMisses.n_models} models
-              · TTS audio
+              {count(isolatedMisses.latin_failures)} failed transcripts · {isolatedMisses.n_models}{" "}
+              models · TTS audio
             </p>
           </div>
         )}
