@@ -350,6 +350,23 @@
     overflow-wrap: anywhere;
   }
 }
+@media print {
+  .paired-context-figure .example-typed,
+  .paired-context-figure .example-outcome,
+  .paired-context-figure .example-playback {
+    display: none;
+  }
+  .paired-context-figure .example-static-output {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 9px 0;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    white-space: normal;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .example-figure * {
     transition: none;
