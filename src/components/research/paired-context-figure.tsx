@@ -115,7 +115,8 @@ export function PairedContextFigure({ number = "1" }: { number?: string }) {
                   )}
                 </p>
                 <p className="sr-only">
-                  {context.prediction.join(context.separator)}. Target {outcome}.
+                  <span lang={context.lang}>{context.prediction.join(context.separator)}</span>.
+                  {" "}Target {outcome}.
                 </p>
                 <p
                   className={`example-outcome ${targetVisible ? `example-${outcome}-text` : ""}`}
