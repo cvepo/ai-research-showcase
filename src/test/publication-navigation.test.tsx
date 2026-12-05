@@ -24,6 +24,20 @@ describe("Publication navigation", () => {
       expect(document.getElementById(id)?.closest("section")?.id).toBe("round1");
     }
   });
+  it("identifies both GitHub repositories in the footer", () => {
+    render(<Showcase />);
+    const footer = screen.getByRole("link", { name: /Back to top/ }).closest("footer")!;
+    const site = within(footer).getByRole("link", { name: "Project site repository" });
+    const benchmark = within(footer).getByRole("link", { name: "Benchmark repository" });
+
+    expect(site).toHaveAttribute("href", "https://github.com/cvepo/ai-research-showcase");
+    expect(site.closest("li")).toHaveTextContent("Source code for this project site.");
+    expect(benchmark).toHaveAttribute("href", "https://github.com/JoshD94/codeswitch-bench");
+    expect(benchmark.closest("li")).toHaveTextContent(
+      "Complete benchmark code, test files, evaluations, and internal tools.",
+    );
+  });
+
   it("keeps only the project-name link in the header", () => {
     render(
       <>

@@ -10,6 +10,18 @@ export const site = {
 };
 
 export const copy = {
+  repositories: [
+    {
+      label: "Project site repository",
+      href: "https://github.com/cvepo/ai-research-showcase",
+      description: "Source code for this project site.",
+    },
+    {
+      label: "Benchmark repository",
+      href: site.repo,
+      description: "Complete benchmark code, test files, evaluations, and internal tools.",
+    },
+  ],
   problem: [
     "Code-switching is the use of more than one language within an utterance. Examples include naming a dish in another language after ‘I’m craving,’ inserting ‘TLDR’ into a Spanish sentence, and starting an utterance in English and completing it in Mandarin. The switched expression can identify a dish, place, or action central to the utterance’s meaning.",
     "Word error rate (WER) weights word errors equally. In an 11-word sentence with one Spanish word, an error on that word yields 9.09% WER if the rest of the transcript is correct. Although approximately 91% of the words are correct, the error can alter the meaning of the utterance.",
