@@ -256,12 +256,14 @@ export function LeaderboardFigure({ data }: { data: RoundOneData }) {
 
 export function GroupFigures({ data }: { data: RoundOneData }) {
   const n = data.overview.pooled_full.n / 5;
-  const patterns = Object.entries(data.by_category.avg_adjudicated).map(([label, value]) => ({
-    label: `Pattern ${label}`,
-    value,
-    ci: data.by_category.pooled_ci95[label as keyof typeof data.by_category.pooled_ci95],
-    n,
-  }));
+  const patterns = Object.entries(data.by_category.avg_adjudicated)
+    .map(([label, value]) => ({
+      label: `Pattern ${label}`,
+      value,
+      ci: data.by_category.pooled_ci95[label as keyof typeof data.by_category.pooled_ci95],
+      n,
+    }))
+    .sort((a, b) => b.value - a.value);
   const names = { es: "Spanish", id: "Indonesian", ja: "Japanese", ko: "Korean", zh: "Mandarin" };
   const languages = Object.entries(data.by_language.avg_adjudicated)
     .map(([id, value]) => ({

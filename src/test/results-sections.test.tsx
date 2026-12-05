@@ -55,6 +55,19 @@ describe("measured results sections", () => {
     ).toBe("FIGCAPTION");
   });
 
+  it("orders Figure 05 from highest to lowest pass rate in the chart and table", () => {
+    const { getByRole } = render(<ResultsSections />);
+    const figure = getByRole("figure", { name: "Pass rate by switching pattern" });
+    const expected = ["Pattern 2b", "Pattern 3", "Pattern 2a", "Pattern 1b", "Pattern 1a"];
+
+    expect(
+      Array.from(figure.querySelectorAll(".results-row-label"), (label) => label.textContent),
+    ).toEqual(expected);
+    expect(Array.from(figure.querySelectorAll("tbody th"), (label) => label.textContent)).toEqual(
+      expected,
+    );
+  });
+
   it("distinguishes the measured screening figures from unfinished final human results", () => {
     const { container } = render(<ResultsSections />);
     const round = container.querySelector("#round1")!;
