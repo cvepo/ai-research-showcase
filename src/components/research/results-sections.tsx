@@ -26,6 +26,7 @@ import {
 import { modelName } from "@/lib/model-names";
 import { fullCoverageResults, percent, roundOneData } from "@/lib/round-one-data";
 import roundOneExportUrl from "@/data/round1-figure-data.json?url";
+import { HumanSpeechSection } from "./human-speech-section";
 import "./results-sections.css";
 
 export function RoundOneSection() {
@@ -41,7 +42,7 @@ export function RoundOneSection() {
       <h2 id="round1-title">6. Round 1 results</h2>
       <p className="results-screening-note">
         Round 1 uses TTS audio only. The main condition uses ElevenLabs TTS without a language hint.
-        Stage 2 will report results on human recordings.
+        Section 8 reports results on human recordings.
       </p>
       {data ? (
         <>
@@ -155,10 +156,10 @@ export function CaseStudySection() {
       )}
       {data ? (
         <p>
-          {failed} of {total} models failed to recover the target, including one output pending
-          adjudication. {soundAlikes} produced the phonetic substitution <strong>“mess”</strong>,{" "}
-          {translated} translated the target as <strong>“month”</strong>, and AssemblyAI Universal
-          3.7 and OpenAI gpt-4o-transcribe recovered <em lang="es">mes</em>.
+          {failed} of {total} models failed to recover the target. {soundAlikes} produced the
+          phonetic substitution <strong>“mess”</strong>, {translated} translated the target as{" "}
+          <strong>“month”</strong>, and AssemblyAI Universal 3.7 and OpenAI gpt-4o-transcribe
+          recovered <em lang="es">mes</em>.
         </p>
       ) : (
         <p role="status">
@@ -200,15 +201,8 @@ export function CaseStudySection() {
         </>
       )}
       <p className="small-note">
-        Case ID: <code>es-1a-048</code>. Pronunciation review by a Spanish speaker is pending.
+        Case ID: <code>es-1a-048</code>.
       </p>
-      <div className="results-case-audio" aria-labelledby="case-audio-title">
-        <h3 id="case-audio-title">Listen to the case</h3>
-        <p>
-          TTS clip: <PlaceholderChip label="Audio coming soon" todo="audio/tts/es/<id>.mp3 path" />
-        </p>
-        <p className="results-muted">Human (coming soon)</p>
-      </div>
     </section>
   );
 }
@@ -216,7 +210,7 @@ export function CaseStudySection() {
 export function FinalBenchmarkSection() {
   return (
     <section className="showcase-section results-section" id="final" aria-labelledby="final-title">
-      <h2 id="final-title">8. Final benchmark</h2>
+      <h2 id="final-title">9. Final benchmark</h2>
       <UnderConstruction
         title="Final results: 50 cases × TTS and human audio"
         description="Collection of human recordings and selection of final cases are in progress."
@@ -244,7 +238,7 @@ export function LimitationsSection() {
       id="limitations"
       aria-labelledby="limitations-title"
     >
-      <h2 id="limitations-title">9. Limitations</h2>
+      <h2 id="limitations-title">10. Limitations</h2>
       <ul className="results-limitations">
         {benchmarkLimitations.map((limitation) => (
           <li key={limitation.title}>
@@ -263,7 +257,7 @@ export function ReproduceSection() {
       id="reproduce"
       aria-labelledby="reproduce-title"
     >
-      <h2 id="reproduce-title">10. Reproduce</h2>
+      <h2 id="reproduce-title">11. Reproduce</h2>
       <pre className="results-commands" tabIndex={0} aria-label="Reproduction commands">
         <code>{reproductionCommands}</code>
       </pre>
@@ -310,6 +304,7 @@ export function ResultsSections() {
     <>
       <RoundOneSection />
       <CaseStudySection />
+      <HumanSpeechSection />
       <FinalBenchmarkSection />
       <LimitationsSection />
       <ReproduceSection />

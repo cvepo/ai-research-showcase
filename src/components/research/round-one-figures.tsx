@@ -491,7 +491,7 @@ export function VoiceFigure({ data }: { data: RoundOneData }) {
     <MeasuredFigure
       id="FIG-13"
       title="Effect of synthetic voice"
-      caption="Changing only the TTS voice reduced pass rates by 18.6–25.4 percentage points for the eight tested models. Evaluations are paired by clip ID without a language hint, and intervals describe the change in pass rate. Gemini 3.5 Transcribe and Mistral Voxtral Mini Transcribe use smaller matched subsets. ElevenLabs Scribe v3 also scores lower on OpenAI TTS than on ElevenLabs TTS, the main condition. Stage 2 uses human recordings to assess whether these findings extend to human speech."
+      caption="Changing only the TTS voice reduced pass rates by 18.6–25.4 percentage points for the eight tested models. Evaluations are paired by clip ID without a language hint, and intervals describe the change in pass rate. Gemini 3.5 Transcribe and Mistral Voxtral Mini Transcribe use smaller matched subsets. ElevenLabs Scribe v3 also scores lower on OpenAI TTS than on ElevenLabs TTS, the main condition. Section 8 compares both voices with human recordings of the same sentences."
     >
       <PairedRates
         before="ElevenLabs TTS"
@@ -609,7 +609,7 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
           <caption>
             All models received the same ElevenLabs TTS clip (es-1a-048) without a language hint.
             Transcripts preserve original capitalization and punctuation. Soniox stt-async-v6
-            produced “mess”; the output is counted as a failure pending adjudication.
+            produced “mess” and is counted as a failure.
           </caption>
           <thead role="rowgroup">
             <tr role="row">
@@ -632,14 +632,11 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
           </thead>
           <tbody role="rowgroup">
             {rows.map((row) => {
-              const status =
-                row.fail_label === "unadjudicated"
-                  ? "pending"
-                  : row.pass_adjudicated
-                    ? "correct"
-                    : row.fail_label === "translated"
-                      ? "translated"
-                      : "meaning lost";
+              const status = row.pass_adjudicated
+                ? "correct"
+                : row.fail_label === "translated"
+                  ? "translated"
+                  : "meaning lost";
               return (
                 <tr role="row" key={row.model}>
                   <th role="rowheader" scope="row">
@@ -663,11 +660,7 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
                     {row.pass_strict ? "Pass" : "Fail"}
                   </td>
                   <td role="cell" data-label="Adjudicated">
-                    {row.fail_label === "unadjudicated"
-                      ? "Pending (counted as fail)"
-                      : row.pass_adjudicated
-                        ? "Pass"
-                        : "Fail"}
+                    {row.pass_adjudicated ? "Pass" : "Fail"}
                   </td>
                   <td role="cell" data-label="Output">
                     {status}

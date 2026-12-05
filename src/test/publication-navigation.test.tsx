@@ -18,7 +18,7 @@ describe("Publication content", () => {
     ).toEqual(["Language", "Speaker"]);
     expect(within(assignments).getAllByRole("rowheader")).toHaveLength(5);
     expect(screen.queryByText(/recordings by non-native speakers/i)).not.toBeInTheDocument();
-    const limitations = screen.getByRole("region", { name: "9. Limitations" });
+    const limitations = screen.getByRole("region", { name: "10. Limitations" });
     expect(within(limitations).queryByText(/speaker coverage/i)).not.toBeInTheDocument();
   });
 });

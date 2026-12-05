@@ -2,18 +2,12 @@
 // validated round1-figure-data.json export, not in this narrative module.
 
 export const finalBenchmarkSteps = [
-  "Final leaderboard: adjudicated / strict / lenient pass rate per model, TTS vs. human",
+  "Final leaderboard: adjudicated / strict / lenient pass rate per model",
   "Failure-mode breakdown: meaning lost vs. translated vs. omitted, per model",
-  "Comparison of model rankings on TTS and human audio",
   "Agreement between LLM judgments and human annotations",
 ] as const;
 
 export const finalBenchmarkFigures = [
-  {
-    id: "FIG-10",
-    title: "Final leaderboard, TTS vs. human",
-    caption: "Model performance on paired synthetic and human recordings of the same scripts.",
-  },
   {
     id: "FIG-11",
     title: "How models fail",
