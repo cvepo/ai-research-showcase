@@ -6,6 +6,32 @@ import { roundOneData } from "@/lib/round-one-data";
 afterEach(cleanup);
 
 describe("measured results sections", () => {
+  it("leads with the cross-model benchmark and uses one clip to illustrate its aggregate scores", () => {
+    const { container, getByRole } = render(<ResultsSections />);
+    const study = getByRole("region", { name: "7. Cross-model comparison" });
+    const section = within(study);
+    expect(study.querySelector("p")).toHaveTextContent(
+      "The primary goal of CodeSwitch Bench is to compare speech-to-text models on identical code-switched audio.",
+    );
+    expect(study).toHaveTextContent(
+      "Round 1 evaluated 23 models. For the 21 models evaluated on all 1,250 scripts, adjudicated pass rates ranged from 23.36% to 85.68%",
+    );
+    const leaderboard = section.getByRole("link", { name: "model leaderboard (Figure 3)" });
+    expect(leaderboard).toHaveAttribute("href", "#FIG-03-title");
+    expect(container.querySelector("#FIG-03-title")).toHaveTextContent("Model leaderboard");
+    expect(section.getByRole("heading", { name: "Worked example" })).toBeInTheDocument();
+    expect(study).toHaveTextContent(
+      "ElevenLabs Scribe v3 had a higher adjudicated pass rate than AssemblyAI STT 3.7 on the same set of scripts (85.68% vs. 74.32%). On this clip, however, Scribe translated the target as “month”, while AssemblyAI recovered mes.",
+    );
+    expect(study).toHaveTextContent("Both yield a mixed error rate (MER) of 9.09%");
+    expect(
+      section.getByRole("heading", { name: "Model outputs on the same clip" }),
+    ).toBeInTheDocument();
+    expect(section.getByRole("table").querySelector("caption")).toHaveTextContent(
+      "All models received the same ElevenLabs TTS clip (es-1a-048) without a language hint.",
+    );
+  });
+
   it("shows the full raw case, retaining the pending adjudication and exact transcripts", () => {
     const { container } = render(<ResultsSections />);
     const figure = container.querySelector('[data-figure-id="FIG-09"]')!;

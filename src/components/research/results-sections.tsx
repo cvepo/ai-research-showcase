@@ -23,7 +23,7 @@ import {
   VoiceFigure,
   FailureModesFigure,
 } from "./round-one-figures";
-import { percent, roundOneData } from "@/lib/round-one-data";
+import { fullCoverageResults, percent, roundOneData } from "@/lib/round-one-data";
 import roundOneExportUrl from "@/data/round1-figure-data.json?url";
 import "./results-sections.css";
 
@@ -104,43 +104,73 @@ export function RoundOneSection() {
 
 export function CaseStudySection() {
   const data = roundOneData;
+  const fullCoverage = data ? fullCoverageResults(data) : [];
+  const rates = fullCoverage.map((row) => row.adjudicated);
+  const scribe = fullCoverage.find((row) => row.model === "elevenlabs-scribe-v3");
+  const assembly = fullCoverage.find((row) => row.model === "assemblyai-stt-3.7");
   const total = data?.case_mes.length;
   const failed = data?.case_mes.filter((row) => !row.pass_adjudicated).length;
   const translated = data?.case_mes.filter((row) => row.fail_label === "translated").length;
   const soundAlikes = data?.case_mes.filter((row) => /\bmess\b/i.test(row.text)).length;
+  const phoneticExample = data?.case_mes.find((row) => row.model === "deepgram-nova-3");
+  const translationExample = data?.case_mes.find((row) => row.model === "elevenlabs-scribe-v3");
   return (
     <section
       className="showcase-section results-section"
       id="case-study"
       aria-labelledby="case-study-title"
     >
-      <h2 id="case-study-title">7. Case study</h2>
+      <h2 id="case-study-title">7. Cross-model comparison</h2>
       <p>
-        One Round 1 case uses the sentence{" "}
+        The primary goal of CodeSwitch Bench is to compare speech-to-text models on identical
+        code-switched audio. Models can be compared by overall pass rate, performance across switch
+        patterns, and how they fail on individual clips.
+      </p>
+      {data && (
+        <p>
+          Round 1 evaluated {data.overview.models} models. For the {fullCoverage.length} models
+          evaluated on all {data.overview.scripts.toLocaleString("en-US")} scripts, adjudicated pass
+          rates ranged from {percent(Math.min(...rates), 2)} to {percent(Math.max(...rates), 2)}{" "}
+          under the same ElevenLabs TTS condition without a language hint. See the{" "}
+          <a href="#FIG-03-title">model leaderboard (Figure 3)</a>.
+        </p>
+      )}
+      <h3>Worked example</h3>
+      <p>
+        A single clip can show differences that aggregate pass rates do not capture. In this
+        example, the reference sentence is{" "}
         <em>
           “The vendor promised the shipment by the end of the <strong lang="es">mes</strong>”
         </em>
         , where <em lang="es">mes</em> is the Spanish word for “month.”
       </p>
+      {scribe && assembly && (
+        <p>
+          ElevenLabs Scribe v3 had a higher adjudicated pass rate than AssemblyAI STT 3.7 on the
+          same set of scripts ({percent(scribe.adjudicated, 2)} vs.{" "}
+          {percent(assembly.adjudicated, 2)}). On this clip, however, Scribe translated the target
+          as <strong>“month”</strong>, while AssemblyAI recovered <em lang="es">mes</em>.
+        </p>
+      )}
       {data ? (
         <p>
-          {failed} of {total} models failed to recover the target. {soundAlikes} produced{" "}
-          <strong>“mess”</strong>, an English phonetic substitution, while transcribing every
-          English word correctly. {translated} models—ElevenLabs Scribe v3 and Gemini 3.5—produced{" "}
-          <strong>“month”</strong>, preserving the meaning but translating the target rather than
-          transcribing it. AssemblyAI STT 3.7 and GPT-4o-transcribe recovered <em lang="es">mes</em>
-          .
+          {failed} of {total} models failed to recover the target, including one output pending
+          adjudication. {soundAlikes} produced the phonetic substitution <strong>“mess”</strong>,{" "}
+          {translated} translated the target as <strong>“month”</strong>, and AssemblyAI STT 3.7 and
+          GPT-4o-transcribe recovered <em lang="es">mes</em>.
         </p>
       ) : (
         <p role="status">
           Model outputs are unavailable until the supplied export can be validated.
         </p>
       )}
-      <p>
-        In the 11-word sentence, each substitution contributes one word-level error, yielding 9.09%
-        MER in both cases. MER does not distinguish between the translation and the phonetic
-        substitution.
-      </p>
+      {phoneticExample && translationExample && phoneticExample.mer === translationExample.mer && (
+        <p>
+          The phonetic substitution and the translation each contribute one word-level error. Both
+          yield a mixed error rate (MER) of {percent(translationExample.mer, 2)}, although only the
+          translation preserves the meaning.
+        </p>
+      )}
       {data && (
         <>
           <TranscriptDiff
