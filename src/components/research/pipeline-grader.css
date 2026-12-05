@@ -377,3 +377,38 @@
     padding: 1.1rem;
   }
 }
+
+.grader-validation {
+  margin-top: 2.5rem;
+}
+
+.grader-validation > h3 {
+  margin-bottom: 0.75rem;
+}
+
+.grader-layers-table th:first-child {
+  width: 26%;
+}
+
+.grader-layers-table th:last-child,
+.grader-layers-table td:last-child {
+  width: 16%;
+  text-align: right;
+  padding-right: 0;
+}
+
+.grader-layers-table tbody th small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.grader-validation-list {
+  list-style-type: disc;
+  padding-left: 1.25rem;
+}
+
+.grader-validation-list li + li {
+  margin-top: 10px;
+}

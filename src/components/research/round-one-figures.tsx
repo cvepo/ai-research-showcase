@@ -16,7 +16,7 @@ type FigureProps = {
   featured?: boolean;
 };
 
-function MeasuredFigure({ id, title, caption, children, featured = false }: FigureProps) {
+export function MeasuredFigure({ id, title, caption, children, featured = false }: FigureProps) {
   return (
     <figure
       className={`results-measured-figure${featured ? " figure-featured" : ""}`}
@@ -326,9 +326,9 @@ export function FinalLeaderboardFigure({ data }: { data: RoundOneData }) {
       caption={
         <>
           Models are ordered by adjudicated pass rates on the {overview.human_scripts} human
-          benchmark recordings, with 95% confidence intervals. Synthetic scores are from the
-          separate {overview.scripts.toLocaleString("en-US")}-sentence benchmark and are not paired
-          with the human scores. † Soniox used fewer OpenAI clips.{" "}
+          recordings used for the leaderboard, with 95% confidence intervals. Synthetic scores are
+          from the separate {overview.scripts.toLocaleString("en-US")}-sentence benchmark and are
+          not paired with the human scores. † Soniox used fewer OpenAI clips.{" "}
           {wispr?.human_rate !== undefined && wispr.human_clips !== undefined && (
             <>
               Wispr Flow scored {percent(wispr.human_rate, 0)} on its {wispr.human_clips}-clip human
@@ -440,7 +440,7 @@ export function VoiceFigure({ data }: { data: RoundOneData }) {
   );
 }
 
-function RateAxis() {
+export function RateAxis() {
   return (
     <div className="results-rate-axis" aria-hidden="true">
       {[0, 0.25, 0.5, 0.75, 1].map((tick) => (

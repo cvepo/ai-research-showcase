@@ -1,9 +1,10 @@
-import { FigureSlot, TranscriptDiff } from "@/components/research/research-primitives";
+import { TranscriptDiff } from "@/components/research/research-primitives";
 import {
   benchmarkDataLayout,
   benchmarkLimitations,
   benchmarkLinks,
-  finalBenchmarkFigures,
+  miniFiftyPrompt,
+  testSets,
   reproductionCommands,
 } from "@/content/results";
 import {
@@ -24,12 +25,15 @@ import { modelName } from "@/lib/model-names";
 import roundOneExportUrl from "@/data/final-figure-data.json?url";
 import leaderboardExportUrl from "@/data/leaderboard-combined.json?url";
 import screeningExportUrl from "@/data/round-one-screening.json?url";
+import { finalBenchmarkData } from "@/lib/final-benchmark-data";
+import { MiniFiftyFigure } from "./final-benchmark-figures";
+import { findings, findingsScope } from "@/content/findings";
+import { Finding } from "./finding";
 import "./results-sections.css";
 
 export function RoundOneSection() {
   const data = roundOneData;
   const overview = data?.figures.overview;
-  const languageGaps = data?.figures.language_gaps;
   return (
     <section
       className="showcase-section results-section"
@@ -42,7 +46,8 @@ export function RoundOneSection() {
       <p className="results-screening-note">
         The main condition uses the ElevenLabs synthetic voice without a language hint. The
         leaderboard also reports results for the OpenAI synthetic voice, human recordings, and
-        Mini-50 where available.
+        Mini-50 where available. <a href="#finding-F3">Finding F3</a> compares both voices with
+        human recordings.
       </p>
       {data && overview ? (
         <>
@@ -67,6 +72,7 @@ export function RoundOneSection() {
             </a>
             .
           </p>
+          <p className="small-note">{findingsScope}</p>
           <LeaderboardFigure data={data} />
           {screeningData && (
             <>
@@ -81,19 +87,18 @@ export function RoundOneSection() {
               </section>
             </>
           )}
+          <Finding finding={findings.direction} />
+          <Finding finding={findings.untranslatable} />
+          <Finding finding={findings.loanword} />
+          <Finding finding={findings.position} />
           <PatternFigure data={data} screening={screeningData} />
           {screeningData && <LanguageFigure data={screeningData} />}
-          {languageGaps && (
-            <p className="small-note">
-              In the final benchmark, Pattern 1a was harder than Pattern 2a in all five languages.
-              The largest gap was in {languageGaps[0].language} (
-              {Math.round(languageGaps[0].gap * 100)} percentage points), and the smallest was in{" "}
-              {languageGaps[1].language} ({Math.round(languageGaps[1].gap * 100)} points).
-            </p>
-          )}
+          <Finding finding={findings.script} />
           <GradingGapFigure data={data} />
+          <Finding finding={findings.hint} />
           <HintFigure data={data} />
           <VoiceFigure data={data} />
+          <Finding finding={findings.phonetic} />
           <p className="small-note">
             The failure distribution is shown in <a href="#FIG-11-title">Figure 11</a>.
           </p>
@@ -152,6 +157,11 @@ export function CaseStudySection() {
           language hint. See the <a href="#FIG-03-title">model leaderboard (Figure 3)</a>.
         </p>
       )}
+      <h3>Model comparisons</h3>
+      <Finding finding={findings.open} />
+      <Finding finding={findings.voice} />
+      <Finding finding={findings.human} />
+      <Finding finding={findings.wispr} />
       <h3>Worked example</h3>
       <p className="small-note">
         Round 1 screening results. The single-clip example uses the earlier model panel.
@@ -225,22 +235,138 @@ export function CaseStudySection() {
   );
 }
 
+const failureModeLabels = {
+  phonetic: "phonetic",
+  translated: "translated",
+  dropped: "dropped",
+  other: "other",
+  wrong_word: "wrong word",
+  partial: "partial",
+} as const;
+
 export function FinalBenchmarkSection() {
-  const data = roundOneData;
+  const data = finalBenchmarkData?.mini50;
+  const benchmark = roundOneData;
+  const selected = data?.methods.find((method) => method.selected);
+  const baseline = data?.methods.find((method) => !method.selected);
+  const scores = data?.models.map((model) => model.mini50) ?? [];
+  const top = data?.models.find((model) => model.mini50 === Math.max(...scores));
+  const bottom = data?.models.find((model) => model.mini50 === Math.min(...scores));
   return (
     <section className="showcase-section results-section" id="final" aria-labelledby="final-title">
       <h2 id="final-title">8. Final benchmark</h2>
-      {data ? (
+      {benchmark && (
         <>
-          <FinalLeaderboardFigure data={data} />
-          <FailureModesFigure data={data} />
+          <FinalLeaderboardFigure data={benchmark} />
+          <FailureModesFigure data={benchmark} />
+        </>
+      )}
+      <p>
+        The evaluation uses three test sets. Mini-50 is the submitted test set: a 50-sentence subset
+        of the full benchmark, packaged for the Vals platform, that reproduces the full model
+        ranking.
+      </p>
+      <div className="results-table-scroll" role="region" aria-label="Test sets" tabIndex={0}>
+        <table role="table" className="results-data-table results-sets-table">
+          <caption>Table 1. Test sets</caption>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">
+                Set
+              </th>
+              <th role="columnheader" scope="col">
+                Size
+              </th>
+              <th role="columnheader" scope="col">
+                Audio
+              </th>
+              <th role="columnheader" scope="col">
+                Purpose
+              </th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            {testSets.map((set) => (
+              <tr role="row" key={set.name}>
+                <th role="rowheader" scope="row">
+                  {set.name}
+                </th>
+                <td role="cell" data-label="Size">
+                  {set.size}
+                </td>
+                <td role="cell" data-label="Audio">
+                  {set.audio}
+                </td>
+                <td role="cell" data-label="Purpose">
+                  {set.purpose}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {data && selected && baseline && top && bottom ? (
+        <>
+          <p>
+            Mini-50 contains {data.per_cell} sentences for each language and pattern, using the
+            ElevenLabs voice. Each check is a regular expression built from the accepted spellings
+            of the switched word or phrase. Models receive the prompt “{miniFiftyPrompt}”
+          </p>
+          <h3>Selection procedure</h3>
+          <ol className="results-steps">
+            <li>
+              Starting from the {data.candidate_pool.toLocaleString("en-US")} sentences of the full
+              benchmark, we removed {data.removed_low_pass} sentences that fewer than{" "}
+              {data.low_pass_threshold_models} models pass. Manual review showed that these are
+              mostly faults in the synthetic audio or the answer key.
+            </li>
+            <li>
+              We compared four selection methods (random, IRT 2PL, greedy rank-preserving and
+              difficulty spread) on {data.splits} random half-splits of the models, selecting
+              sentences with {data.split_models} models and scoring the other {data.split_models}.
+            </li>
+            <li>
+              The {selected.method.toLowerCase()} method gave the best held-out ranking and the
+              lowest error: Kendall τ = {selected.heldout_tau.toFixed(3)}, mean absolute error{" "}
+              {selected.heldout_mae_pp.toFixed(1)} percentage points, compared with τ ={" "}
+              {baseline.heldout_tau.toFixed(3)} and {baseline.heldout_mae_pp.toFixed(1)} points for{" "}
+              {baseline.method.toLowerCase()} selection.
+            </li>
+            <li>
+              We reviewed the selected sentences by hand and replaced {data.hand_swaps} with audio
+              or answer-key faults, for example where the voice mispronounced{" "}
+              <span lang="ja">報連相</span> or read Indonesian <i lang="id">lapar</i> as an English
+              word.
+            </li>
+          </ol>
+          <h3>Agreement with the full benchmark</h3>
+          <p>
+            Across all {data.in_sample.models} full-coverage models, Mini-50 scores range from{" "}
+            {percent(top.mini50, 0)} ({modelName(top.id)}) to {percent(bottom.mini50, 0)} (
+            {modelName(bottom.id)}), in nearly the same order as on the full benchmark. The
+            distribution of failure modes is also similar:{" "}
+            {Object.entries(failureModeLabels)
+              .map(
+                ([key, label]) =>
+                  `${data.failure_modes[key as keyof typeof failureModeLabels]} ${label}`,
+              )
+              .join(", ")}
+            .
+          </p>
+          <MiniFiftyFigure data={data} />
+          <p className="small-note">
+            Mini-50 preserves the ranking of models, not their absolute scores. Top models score
+            about 5 percentage points higher on Mini-50 than on the full benchmark (for example,{" "}
+            {percent(top.mini50, 0)} compared with {percent(top.full)} for {modelName(top.id)}),
+            because sentences that every model fails are excluded.
+          </p>
         </>
       ) : (
-        <p role="status">The supplied results could not be validated.</p>
+        <p role="status">
+          Mini-50 results are unavailable because the supplied export could not be validated. No
+          illustrative results are shown.
+        </p>
       )}
-      {finalBenchmarkFigures.map((figure) => (
-        <FigureSlot key={figure.id} {...figure} />
-      ))}
     </section>
   );
 }

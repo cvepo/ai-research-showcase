@@ -70,12 +70,13 @@ function PipelineFigure({
             <small>Stage 2</small>Final benchmark
             <StatusBadge status="in-progress" />
           </h3>
-          <p className="pipeline-pending-node">
-            50 curated cases<small>5 languages × 5 patterns × 2</small>
-          </p>
-          <div className="pipeline-audio-pair" aria-label="Two recordings of each script">
-            <p className="pipeline-pending-node">TTS audio</p>
-            <p className="pipeline-pending-node">Human audio</p>
+          <div className="pipeline-audio-pair" aria-label="Two subsets of the full benchmark">
+            <p className="pipeline-pending-node">
+              Human set<small>101 sentences · human and both synthetic voices</small>
+            </p>
+            <p className="pipeline-pending-node">
+              Mini-50<small>50 sentences · ElevenLabs voice</small>
+            </p>
           </div>
           <p className="pipeline-pending-node">Same models, same grader</p>
         </div>
@@ -98,6 +99,29 @@ export function PipelineSection() {
         <h2 id="pipeline-title">4. Pipeline</h2>
       </div>
       <p>{pipeline.intro}</p>
+      <div className="pg-table-scroll" role="region" aria-label="Test sets" tabIndex={0}>
+        <table className="pg-table">
+          <caption>Test sets</caption>
+          <thead>
+            <tr>
+              <th scope="col">Set</th>
+              <th scope="col">Size</th>
+              <th scope="col">Audio</th>
+              <th scope="col">Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pipeline.testSets.map((set) => (
+              <tr key={set.name}>
+                <th scope="row">{set.name}</th>
+                <td>{set.size}</td>
+                <td>{set.audio}</td>
+                <td>{set.purpose}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <PipelineFigure overview={overview} />
 
       <div className="pg-subsection">
