@@ -129,10 +129,8 @@ function ModelFigure({ data }: { data: HumanSpeechData }) {
           Adjudicated pass rate on the human set, without a language hint, for the {rows.length}{" "}
           models with human runs. Whiskers show 95% bootstrap confidence intervals; models marked
           “open” have open weights. The final column gives each model’s rank on the full benchmark
-          with the ElevenLabs voice. Kendall’s τ between the two orderings is{" "}
-          {data.kendall_tau.human_vs_elevenlabs.toFixed(2)}. Wispr Flow, evaluated on subsets of the
-          synthetic audio, passed {pct(data.wispr_flow.human)} of the {data.wispr_flow.clips} human
-          clips and is not shown.
+          with the ElevenLabs voice. Wispr Flow, evaluated on subsets of the synthetic audio, passed{" "}
+          {pct(data.wispr_flow.human)} of the {data.wispr_flow.clips} human clips and is not shown.
         </>
       }
     >
@@ -214,21 +212,33 @@ function DifficultyFigure({ data }: { data: HumanSpeechData }) {
         aria-label="Paired differences"
         tabIndex={0}
       >
-        <table className="results-data-table human-difference-table">
+        <table role="table" className="results-data-table human-difference-table">
           <caption>Paired differences in pass rate, percentage points (95% CI)</caption>
-          <thead>
-            <tr>
-              <th scope="col">Sentences</th>
-              <th scope="col">Human − ElevenLabs</th>
-              <th scope="col">Human − OpenAI</th>
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">
+                Sentences
+              </th>
+              <th role="columnheader" scope="col">
+                Human − ElevenLabs
+              </th>
+              <th role="columnheader" scope="col">
+                Human − OpenAI
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {data.by_difficulty.map((row) => (
-              <tr key={row.label}>
-                <th scope="row">{row.label}</th>
-                <td data-label="Human − ElevenLabs">{difference(row.human_minus_elevenlabs)}</td>
-                <td data-label="Human − OpenAI">{difference(row.human_minus_openai)}</td>
+              <tr role="row" key={row.label}>
+                <th role="rowheader" scope="row">
+                  {row.label}
+                </th>
+                <td role="cell" data-label="Human − ElevenLabs">
+                  {difference(row.human_minus_elevenlabs)}
+                </td>
+                <td role="cell" data-label="Human − OpenAI">
+                  {difference(row.human_minus_openai)}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -257,28 +267,34 @@ function ExamplesFigure({ data }: { data: HumanSpeechData }) {
         aria-label="Example sentences"
         tabIndex={0}
       >
-        <table className="results-data-table human-examples-table">
-          <thead>
-            <tr>
-              <th scope="col">Sentence</th>
-              <th scope="col">Human recording</th>
-              <th scope="col">ElevenLabs voice</th>
+        <table role="table" className="results-data-table human-examples-table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th role="columnheader" scope="col">
+                Sentence
+              </th>
+              <th role="columnheader" scope="col">
+                Human recording
+              </th>
+              <th role="columnheader" scope="col">
+                ElevenLabs voice
+              </th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {data.examples.rows.map((row) => (
-              <tr key={row.target}>
-                <th scope="row" lang={row.sentence_lang ?? "en"}>
+              <tr role="row" key={row.target}>
+                <th role="rowheader" scope="row" lang={row.sentence_lang ?? "en"}>
                   {row.before}
                   <strong className="human-target" lang={row.lang}>
                     {row.target}
                   </strong>
                   {row.after}
                 </th>
-                <td data-label="Human recording">
+                <td role="cell" data-label="Human recording">
                   {row.human}/{data.examples.models}
                 </td>
-                <td data-label="ElevenLabs voice">
+                <td role="cell" data-label="ElevenLabs voice">
                   {row.elevenlabs}/{data.examples.models}
                 </td>
               </tr>
