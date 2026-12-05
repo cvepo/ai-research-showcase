@@ -10,6 +10,8 @@ import {
   LabelList,
 } from "recharts";
 import { ArrowDown } from "lucide-react";
+import { useRef } from "react";
+import { ViewportTooltip } from "@/components/benchmark/viewport-tooltip";
 import {
   eligibleSamples,
   leaderboard,
@@ -31,6 +33,7 @@ export function ChartPanel({
   filters: Filters;
   chart: string;
 }) {
+  const chartViewport = useRef<HTMLDivElement>(null);
   const metric: Metric = chart === "cer" ? "cer" : "wer";
   const rows = leaderboard(data, filters, metric);
   const measuredRows = rows.filter((row) => row.value !== null);
@@ -106,6 +109,7 @@ export function ChartPanel({
           )}
           <div
             className="error-chart-scroll"
+            ref={chartViewport}
             tabIndex={0}
             role="region"
             aria-label="Error-rate chart; scroll vertically to compare every model"
@@ -152,11 +156,15 @@ export function ChartPanel({
                   />
                   <Tooltip
                     cursor={{ fill: "var(--card)" }}
-                    content={({ active, payload, label: tooltipLabel }) => {
+                    content={({ active, payload, label: tooltipLabel, coordinate }) => {
                       if (!active || !payload?.length) return null;
                       const row = measuredRows.find((item) => item.name === tooltipLabel);
                       return (
-                        <div className="chart-tooltip">
+                        <ViewportTooltip
+                          key={`${tooltipLabel}:${coordinate?.x}:${coordinate?.y}`}
+                          viewport={chartViewport}
+                          coordinate={coordinate}
+                        >
                           <strong>{String(tooltipLabel)}</strong>
                           <p>
                             {row?.provider ?? "Provider unspecified"} ·{" "}
@@ -180,7 +188,7 @@ export function ChartPanel({
                             </>
                           )}
                           {data.metadata.isDemo && <p>Illustrative demo — not measured results</p>}
-                        </div>
+                        </ViewportTooltip>
                       );
                     }}
                   />
