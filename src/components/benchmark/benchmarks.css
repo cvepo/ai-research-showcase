@@ -223,39 +223,30 @@
   margin: 28px 0 18px;
 }
 .accuracy-plot {
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
   margin-bottom: 24px;
 }
-.accuracy-axis {
-  position: relative;
-  height: 420px;
+.accuracy-scale {
   font: 10px var(--font-mono);
   color: var(--muted-foreground);
+  padding: 0 22px 12px 122px;
 }
-.accuracy-axis-title {
-  position: absolute;
-  top: -10px;
-  left: 0;
-  font: 10px var(--font-sans);
-}
-.accuracy-axis > div {
-  position: absolute;
-  top: 14px;
-  bottom: 94px;
-  right: 8px;
+.accuracy-scale > div {
   display: flex;
-  flex-direction: column;
   justify-content: space-between;
+  margin-top: 12px;
 }
-.accuracy-scroller,
+.accuracy-scroller {
+  max-height: 620px;
+  overflow-y: auto;
+  overscroll-behavior-block: contain;
+  scrollbar-gutter: stable;
+}
 .accuracy-table-scroll {
   overflow-x: auto;
   overscroll-behavior-inline: contain;
 }
 .accuracy-canvas {
   width: 100%;
-  height: 420px;
 }
 .accuracy-table-scroll {
   margin-top: 16px;

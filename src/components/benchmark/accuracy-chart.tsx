@@ -29,7 +29,7 @@ export function AccuracyChart({
         <div>
           <h2 id="accuracy-heading">Accuracy by input idea</h2>
           <p>
-            Each cluster is one speech-to-text model; each color is an input idea. Higher is better.
+            Each row is one speech-to-text model; each color is an input idea. Higher is better.
           </p>
         </div>
         <div className="accuracy-sort">
@@ -77,14 +77,14 @@ export function AccuracyChart({
       ) : (
         <>
           <p className="accuracy-scroll-hint">
-            {rows.length} models · Scroll horizontally to compare every cluster. Exact values are
-            available below.
+            {rows.length} models · Scroll down to compare every model. Exact values are available
+            below.
           </p>
           <div className="accuracy-plot">
-            <div className="accuracy-axis" aria-hidden="true">
-              <span className="accuracy-axis-title">Accuracy</span>
+            <div className="accuracy-scale" aria-hidden="true">
+              <span>Accuracy</span>
               <div>
-                {[100, 75, 50, 25, 0].map((tick) => (
+                {[0, 25, 50, 75, 100].map((tick) => (
                   <span key={tick}>{tick}%</span>
                 ))}
               </div>
@@ -94,31 +94,37 @@ export function AccuracyChart({
               ref={chartViewport}
               tabIndex={0}
               role="region"
-              aria-label="Clustered accuracy chart; use left and right arrows to scroll models"
+              aria-label="Grouped accuracy chart; use up and down arrows to scroll models"
             >
               <div
                 className="accuracy-canvas"
-                style={{ minWidth: Math.max(560, rows.length * 154) }}
+                style={{
+                  height: Math.max(320, rows.length * Math.max(64, ideas.length * 16 + 28)),
+                }}
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
                     data={rows}
-                    margin={{ top: 20, right: 20, bottom: 20, left: 4 }}
-                    barCategoryGap="20%"
+                    layout="vertical"
+                    margin={{ top: 12, right: 22, bottom: 12, left: 4 }}
+                    barCategoryGap="24%"
                     barGap={2}
                   >
-                    <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="2 5" />
-                    <XAxis
+                    <CartesianGrid
+                      horizontal={false}
+                      stroke="var(--border)"
+                      strokeDasharray="2 5"
+                    />
+                    <XAxis type="number" hide domain={[0, 1]} ticks={[0, 0.25, 0.5, 0.75, 1]} />
+                    <YAxis
+                      type="category"
                       dataKey="name"
                       axisLine={false}
                       tickLine={false}
                       interval={0}
-                      height={80}
-                      angle={-30}
-                      textAnchor="end"
+                      width={118}
                       tick={{ fill: "var(--foreground)", fontSize: 11 }}
                     />
-                    <YAxis hide domain={[0, 1]} ticks={[0, 0.25, 0.5, 0.75, 1]} />
                     <Tooltip
                       cursor={{ fill: "var(--muted)" }}
                       content={({ active, payload, label, coordinate }) => {
@@ -157,8 +163,8 @@ export function AccuracyChart({
                         dataKey={(row) => row.values[idea.id]}
                         name={`${idea.id} · ${idea.label}`}
                         fill={idea.color}
-                        maxBarSize={24}
-                        radius={[2, 2, 0, 0]}
+                        maxBarSize={12}
+                        radius={[0, 2, 2, 0]}
                         isAnimationActive={false}
                       />
                     ))}

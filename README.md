@@ -30,7 +30,7 @@ link. Git-connected pull-request branches also get preview deployments, which ma
 ## Site structure
 
 - `/`: a long-form report with an abstract, contents, six numbered sections, a synthetic WER figure and transcript example. Edit the title and prose in `src/content/research.ts`; figures use the separate validated export.
-- `/benchmarks`: a horizontally scrollable clustered accuracy chart sized for 30 STT models, plus WER/CER, language and switch-pattern comparisons, searchable model filters, sample inspection and filtered JSON download. Model, access, input-idea and cohort filters, sort order and selected samples are shareable in URL search parameters.
+- `/benchmarks`: a vertically scrollable horizontal grouped accuracy chart sized for 30 STT models, with model names on the left and five input-idea bars per row, plus WER/CER, language and switch-pattern comparisons, searchable model filters, sample inspection and filtered JSON download. Model, access, input-idea and cohort filters, sort order and selected samples are shareable in URL search parameters.
 - `/dataset`: honest collection and publication status.
 
 ## Replace illustrative data
