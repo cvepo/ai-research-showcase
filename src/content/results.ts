@@ -4,60 +4,61 @@
 export const finalBenchmarkSteps = [
   "Final leaderboard: adjudicated / strict / lenient pass rate per model, TTS vs. human",
   "Failure-mode breakdown: meaning lost vs. translated vs. omitted, per model",
-  "Whether human audio changes which models win",
-  "LLM judge agreement with our hand labels",
+  "Comparison of model rankings on TTS and human audio",
+  "Agreement between LLM judgments and human annotations",
 ] as const;
 
 export const finalBenchmarkFigures = [
   {
     id: "FIG-10",
     title: "Final leaderboard, TTS vs. human",
-    caption: "Same scripts, same models: synthetic vs. human voice.",
+    caption: "Model performance on paired synthetic and human recordings of the same scripts.",
   },
   {
     id: "FIG-11",
     title: "How models fail",
-    caption: "WER counts these the same. They aren't.",
+    caption:
+      "Failure modes distinguish changes in target recovery that receive the same WER penalty.",
   },
   {
     id: "FIG-12",
     title: "Judge vs. human agreement",
-    caption: "How often the LLM judge agrees with us.",
+    caption: "Agreement between LLM judgments and human annotations.",
   },
 ] as const;
 
 export const benchmarkLimitations = [
   {
-    title: "Curated, not random.",
-    body: "The final 50 cases are picked using Round 1 model behavior. They show where models break; they don't estimate everyday accuracy.",
+    title: "Case selection.",
+    body: "The final 50 cases are selected based on Round 1 model performance. These cases illustrate observed failures but do not provide a representative estimate of accuracy in everyday speech.",
   },
   {
     title: "Read speech.",
-    body: "Human recordings are read aloud from scripts, not spontaneous conversation.",
+    body: "Human recordings consist of read speech rather than spontaneous conversation.",
   },
   {
-    title: "Speakers.",
-    body: "Three of five languages are recorded by non-native speakers, and one speaker covers three languages. These recordings are labeled.",
+    title: "Speaker coverage.",
+    body: "Non-native speakers record three of five languages, and one speaker records three languages. These recordings are labeled.",
   },
   {
-    title: "Round 1 is TTS only.",
-    body: "Some screening failures may come from the synthetic voice; Stage 2's human recordings are there to check this.",
+    title: "Round 1 audio source.",
+    body: "Some screening failures may reflect properties of the synthetic voice. Stage 2 uses human recordings to assess this possibility.",
   },
   {
     title: "No monolingual baseline.",
-    body: "A failure shows the model missed the switched word. It doesn't prove the switch itself caused the miss; the model might also miss that word in a fully foreign-language sentence.",
+    body: "Failure to recover a switched word does not establish that the language switch caused the error. The model may also fail to recover the word in a monolingual sentence in the target language.",
   },
   {
-    title: "LLM adjudication can make mistakes.",
-    body: "It rescues formatting differences, not translations. Independent LLM agreement is not human agreement; human labels are still pending. We publish raw outputs and code grades so anyone can check.",
+    title: "Adjudicator validation.",
+    body: "The adjudicator accepts formatting differences but not translations. Agreement between LLMs does not establish agreement with human annotations, which are pending. Raw outputs and deterministic grades are available for inspection.",
   },
   {
-    title: "Synthetic voices change the scores.",
-    body: "The main condition uses ElevenLabs audio, and the highest-scoring model is ElevenLabs Scribe. Matched runs on OpenAI TTS lower every tested model's score, including Scribe's. Round 1 is not a measure of accuracy on real speakers.",
+    title: "Sensitivity to TTS voice.",
+    body: "The main condition uses ElevenLabs audio, and ElevenLabs Scribe has the highest observed score. In matched runs using OpenAI TTS, scores are lower for every tested model, including ElevenLabs Scribe. Round 1 does not estimate accuracy on human speech.",
   },
   {
-    title: "Script review is unfinished.",
-    body: "The scripts were written by an LLM. Not every script flagged for review has been checked by a native speaker.",
+    title: "Incomplete script review.",
+    body: "An LLM generated the scripts. Native-speaker review of the flagged scripts is incomplete.",
   },
 ] as const;
 

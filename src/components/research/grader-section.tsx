@@ -62,7 +62,7 @@ export function GraderSection() {
       </div>
       <div className="pg-table-scroll" role="region" aria-label="Grading example" tabIndex={0}>
         <table className="pg-table" aria-describedby="grading-example-note">
-          <caption>Grading example</caption>
+          <caption>Illustrative grades for transcript variants of the same target</caption>
           <thead>
             <tr>
               <th scope="col">Target</th>
@@ -98,8 +98,9 @@ export function GraderSection() {
         </table>
       </div>
       <p className="pg-table-note" id="grading-example-note">
-        Illustrative grading rules, not model results. Semantic outcomes show the intended rule;
-        judge validation is in progress.
+        These examples illustrate the grading rules and do not represent measured model results.
+        Semantic outcomes reflect the intended rule; validation of the semantic judge is in
+        progress.
       </p>
       <p>{grader.secondary}</p>
     </section>

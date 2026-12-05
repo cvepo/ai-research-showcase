@@ -39,16 +39,17 @@ export function RoundOneSection() {
       <span id="findings" className="anchor-alias" aria-hidden="true" />
       <h2 id="round1-title">6. Round 1 results</h2>
       <p className="results-screening-note">
-        Round 1 uses TTS audio only. The main condition is ElevenLabs TTS, with no language hint.
-        Final results on human audio are coming in Stage 2.
+        Round 1 uses TTS audio only. The main condition uses ElevenLabs TTS without a language hint.
+        Stage 2 will report results on human recordings.
       </p>
       {data ? (
         <>
           <p>
-            We screened {data.overview.scripts.toLocaleString("en-US")} scripts across{" "}
-            {data.overview.models} models. The {data.full_coverage_models.length} full-coverage
-            models kept every switched phrase in {percent(data.overview.pooled_full.adjudicated)} of
-            their transcripts under adjudicated grading; strict code matching passed{" "}
+            Round 1 evaluated {data.overview.models} models on{" "}
+            {data.overview.scripts.toLocaleString("en-US")} scripts. Across the{" "}
+            {data.full_coverage_models.length} full-coverage models,{" "}
+            {percent(data.overview.pooled_full.adjudicated)} of transcripts recovered every switched
+            phrase under adjudicated grading. The strict pass rate was{" "}
             {percent(data.overview.pooled_full.strict)}. Mean full-clip MER was{" "}
             {percent(data.overview.pooled_full.mean_mer)}.
           </p>
@@ -56,8 +57,8 @@ export function RoundOneSection() {
             Pooled main-condition denominator: {data.overview.pooled_full.n.toLocaleString("en-US")}{" "}
             model × clip evaluations. The screening run produced{" "}
             {data.overview.graded_rows.toLocaleString("en-US")} transcripts across voices and hint
-            conditions. A pass requires every switched phrase in an accepted spelling; adjudication
-            only rescues formatting differences. Translations still fail.{" "}
+            conditions. A pass requires an accepted form of every switched phrase. Adjudication
+            accepts formatting differences but not translations.{" "}
             <a href={roundOneExportUrl} download="codeswitch-bench-round1-figure-data.json">
               Download figure data (JSON)
             </a>
@@ -68,10 +69,12 @@ export function RoundOneSection() {
           <ul className="results-takeaways">
             <li>The top four models have overlapping confidence intervals.</li>
             <li>
-              Pattern 1a is hardest: {percent(data.by_category.avg_adjudicated["1a"])} pass on
-              average.
+              Pattern 1a had the lowest mean pass rate:{" "}
+              {percent(data.by_category.avg_adjudicated["1a"])}.
             </li>
-            <li>These are synthetic-voice results, not accuracy estimates for real speakers.</li>
+            <li>
+              These results apply to synthetic speech and do not estimate accuracy on human speech.
+            </li>
           </ul>
           <LeaderboardFigure data={data} />
           <ErrorScatterFigure data={data} />
@@ -81,11 +84,11 @@ export function RoundOneSection() {
           <VoiceFigure data={data} />
           <FailureModesFigure data={data} />
           <p className="small-note">
-            Independent LLM check:{" "}
+            Independent comparison of LLM judgments:{" "}
             {percent(data.agreement.haiku_vs_opus.verdict_after_guard.agreement, 0)} pass/fail
-            agreement after code guardrails (κ ={" "}
+            agreement after applying deterministic checks (κ ={" "}
             {data.agreement.haiku_vs_opus.verdict_after_guard.kappa.toFixed(2)}, n ={" "}
-            {data.agreement.sample.n}). This compares Haiku with Opus, not people. Human agreement
+            {data.agreement.sample.n}). This comparison is between Haiku and Opus. Human agreement
             is still pending.
           </p>
         </>
@@ -113,19 +116,20 @@ export function CaseStudySection() {
     >
       <h2 id="case-study-title">7. Case study</h2>
       <p>
-        In one Round 1 case, the sentence is{" "}
+        One Round 1 case uses the sentence{" "}
         <em>
           “The vendor promised the shipment by the end of the <strong lang="es">mes</strong>”
         </em>
-        , with <em lang="es">mes</em> being Spanish for “month.”
+        , where <em lang="es">mes</em> is the Spanish word for “month.”
       </p>
       {data ? (
         <p>
-          {failed} of {total} models failed. {soundAlikes} wrote <strong>“mess”</strong>: every
-          English word correct, the Spanish word replaced by an English sound-alike. {translated}{" "}
-          models—ElevenLabs Scribe v3 and Gemini 3.5—wrote <strong>“month”</strong>: they kept the
-          meaning but translated instead of transcribing. AssemblyAI STT 3.7 and GPT-4o-transcribe
-          got <em lang="es">mes</em> right.
+          {failed} of {total} models failed to recover the target. {soundAlikes} produced{" "}
+          <strong>“mess”</strong>, an English phonetic substitution, while transcribing every
+          English word correctly. {translated} models—ElevenLabs Scribe v3 and Gemini 3.5—produced{" "}
+          <strong>“month”</strong>, preserving the meaning but translating the target rather than
+          transcribing it. AssemblyAI STT 3.7 and GPT-4o-transcribe recovered <em lang="es">mes</em>
+          .
         </p>
       ) : (
         <p role="status">
@@ -133,8 +137,9 @@ export function CaseStudySection() {
         </p>
       )}
       <p>
-        Both substitutions are a single error out of 11 words, so both score 9.09% MER (word-level
-        here). MER treats them as the same mistake. They aren’t.
+        In the 11-word sentence, each substitution contributes one word-level error, yielding 9.09%
+        MER in both cases. MER does not distinguish between the translation and the phonetic
+        substitution.
       </p>
       {data && (
         <>
@@ -158,13 +163,13 @@ export function CaseStudySection() {
                     ? ("translated" as const)
                     : ("meaning lost" as const),
               }))}
-            caption="A sound-alike loses meaning. A translation keeps meaning, but is not a transcription."
+            caption="The phonetic substitution changes the target’s meaning. The translation preserves the meaning but not the spoken word."
           />
           <CaseOutputsFigure data={data} />
         </>
       )}
       <p className="small-note">
-        Case ID: <code>es-1a-048</code>. A Spanish-speaker pronunciation check is still pending.
+        Case ID: <code>es-1a-048</code>. Pronunciation review by a Spanish speaker is pending.
       </p>
       <div className="results-case-audio" aria-labelledby="case-audio-title">
         <h3 id="case-audio-title">Listen to the case</h3>
@@ -183,7 +188,7 @@ export function FinalBenchmarkSection() {
       <h2 id="final-title">8. Final benchmark</h2>
       <UnderConstruction
         title="Final results: 50 cases × TTS and human audio"
-        description="Recording human audio and selecting final cases."
+        description="Collection of human recordings and selection of final cases are in progress."
         items={finalBenchmarkSteps.map((label) => ({ label, done: false }))}
       >
         <div className="results-figure-stack">
@@ -238,7 +243,7 @@ export function ReproduceSection() {
         tabIndex={0}
       >
         <table className="results-data-table">
-          <caption>Data layout</caption>
+          <caption>Benchmark files and their contents</caption>
           <thead>
             <tr>
               <th scope="col">Path</th>
