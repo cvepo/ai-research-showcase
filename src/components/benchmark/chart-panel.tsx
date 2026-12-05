@@ -226,7 +226,12 @@ export function ChartPanel({
       </p>
       <details className="mt-3 text-xs text-muted-foreground">
         <summary className="cursor-pointer">Coverage & values</summary>
-        <div className="mt-3 overflow-x-auto">
+        <div
+          className="mt-3 overflow-x-auto"
+          tabIndex={0}
+          role="region"
+          aria-label="Coverage and values table; scroll horizontally for more columns"
+        >
           <table className="research-table">
             <thead>
               <tr>
