@@ -55,14 +55,15 @@ export function RoundOneSection() {
           </p>
           <p className="small-note">
             Pooled main-condition denominator: {data.overview.pooled_full.n.toLocaleString("en-US")}{" "}
-            model × clip evaluations. The full export has{" "}
+            model × clip evaluations. The screening run produced{" "}
             {data.overview.graded_rows.toLocaleString("en-US")} transcripts across voices and hint
             conditions. A pass requires every switched phrase in an accepted spelling; adjudication
             only rescues formatting differences. Translations still fail.{" "}
-            <a href={roundOneExportUrl} download="codeswitch-bench-round1.json">
-              Download the supplied data
+            <a href={roundOneExportUrl} download="codeswitch-bench-round1-figure-data.json">
+              Download figure data (JSON)
             </a>
-            .
+            . This download contains aggregate figure data and {data.case_mes.length}{" "}
+            <em lang="es">mes</em> case transcripts, not the full transcript corpus.
           </p>
           <IsolatedMissFigure data={data} />
           <ul className="results-takeaways">
