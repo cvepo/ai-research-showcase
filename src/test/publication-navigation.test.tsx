@@ -91,18 +91,18 @@ describe("Publication navigation", () => {
       expect(document.getElementById(id)?.closest("section")?.id).toBe("round1");
     }
   });
-  it("identifies both GitHub repositories in the footer", () => {
+  it("links to the benchmark repository once and uses it for benchmark source citations", () => {
     render(<Showcase />);
-    const footer = screen.getByRole("link", { name: /Back to top/ }).closest("footer")!;
-    const site = within(footer).getByRole("link", { name: "Project site repository" });
-    const benchmark = within(footer).getByRole("link", { name: "Benchmark repository" });
-
-    expect(site).toHaveAttribute("href", "https://github.com/cvepo/ai-research-showcase");
-    expect(site.closest("li")).toHaveTextContent("Source code for this project site.");
-    expect(benchmark).toHaveAttribute("href", "https://github.com/JoshD94/codeswitch-bench");
-    expect(benchmark.closest("li")).toHaveTextContent(
-      "Complete benchmark code, test files, evaluations, and internal tools.",
+    const repo = "https://github.com/JoshD94/codeswitch-bench";
+    const githubLinks = screen
+      .getAllByRole("link")
+      .map((link) => (link as HTMLAnchorElement).href)
+      .filter((href) => new URL(href).hostname === "github.com");
+    expect(githubLinks.filter((href) => href === repo)).toHaveLength(1);
+    expect(githubLinks.every((href) => href === repo || href.startsWith(`${repo}/blob/`))).toBe(
+      true,
     );
+    expect(screen.getByRole("link", { name: "GitHub repo" })).toHaveAttribute("href", repo);
   });
 
   it("returns footer navigation to the report start", () => {

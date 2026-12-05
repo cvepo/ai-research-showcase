@@ -210,16 +210,7 @@ export function Showcase() {
         </ul>
       </section>
       <footer className="showcase-footer">
-        <div>
-          <p>CodeSwitch Bench · Work in progress</p>
-          <ul className="footer-repositories" role="list">
-            {copy.repositories.map(({ label, href, description }) => (
-              <li key={href}>
-                <a href={href}>{label}</a>: {description}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <p>CodeSwitch Bench · Work in progress</p>
         <a href="#top">Back to top ↑</a>
       </footer>
     </main>
