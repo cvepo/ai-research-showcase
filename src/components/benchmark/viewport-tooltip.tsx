@@ -9,7 +9,7 @@ export function ViewportTooltip({
   children,
 }: {
   viewport: RefObject<HTMLDivElement | null>;
-  coordinate?: { x?: number; y?: number };
+  coordinate?: { x?: number; y?: number } | undefined;
   children: ReactNode;
 }) {
   const [dismissed, setDismissed] = useState(false);
