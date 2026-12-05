@@ -37,8 +37,7 @@ export function RoundOneSection() {
     >
       <span id="results" className="anchor-alias" aria-hidden="true" />
       <span id="findings" className="anchor-alias" aria-hidden="true" />
-      <p className="section-index">06 / Round 1</p>
-      <h2 id="round1-title">Round 1: what screening found</h2>
+      <h2 id="round1-title">6. Round 1 results</h2>
       <p className="results-screening-note">
         Round 1 uses TTS audio only. The main condition is ElevenLabs TTS, with no language hint.
         Final results on human audio are coming in Stage 2.
@@ -112,8 +111,7 @@ export function CaseStudySection() {
       id="case-study"
       aria-labelledby="case-study-title"
     >
-      <p className="section-index">07 / Case study</p>
-      <h2 id="case-study-title">One word, {total ?? "—"} models</h2>
+      <h2 id="case-study-title">7. Case study</h2>
       <p>
         In one Round 1 case, the sentence is{" "}
         <em>
@@ -182,8 +180,7 @@ export function CaseStudySection() {
 export function FinalBenchmarkSection() {
   return (
     <section className="showcase-section results-section" id="final" aria-labelledby="final-title">
-      <p className="section-index">08 / Final benchmark</p>
-      <h2 id="final-title">Final results</h2>
+      <h2 id="final-title">8. Final benchmark</h2>
       <UnderConstruction
         title="Final results: 50 cases × TTS and human audio"
         description="Recording human audio and selecting final cases."
@@ -211,8 +208,7 @@ export function LimitationsSection() {
       id="limitations"
       aria-labelledby="limitations-title"
     >
-      <p className="section-index">09 / Limitations</p>
-      <h2 id="limitations-title">What this does and doesn’t show</h2>
+      <h2 id="limitations-title">9. Limitations</h2>
       <ul className="results-limitations">
         {benchmarkLimitations.map((limitation) => (
           <li key={limitation.title}>
@@ -231,8 +227,7 @@ export function ReproduceSection() {
       id="reproduce"
       aria-labelledby="reproduce-title"
     >
-      <p className="section-index">10 / Reproduce</p>
-      <h2 id="reproduce-title">Run it yourself</h2>
+      <h2 id="reproduce-title">10. Reproduce</h2>
       <pre className="results-commands" tabIndex={0} aria-label="Reproduction commands">
         <code>{reproductionCommands}</code>
       </pre>
