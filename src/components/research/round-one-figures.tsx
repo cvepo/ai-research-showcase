@@ -351,6 +351,12 @@ function PairedRates({
                 <span className="sr-only">{after}: </span>
                 {percent(row.after)}
               </span>
+              {!row.ci && (
+                <span className="results-print-change">
+                  {" "}
+                  · Δ {percentagePoints(row.diff ?? row.after - row.before)}
+                </span>
+              )}
               {row.diff !== undefined && row.ci && (
                 <small>
                   Δ {percentagePoints(row.diff)}

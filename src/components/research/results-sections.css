@@ -138,6 +138,10 @@
   color: var(--muted-foreground);
 }
 
+.results-print-change {
+  display: none;
+}
+
 .results-row-count,
 .results-chart-columns > :last-child {
   text-align: right;
@@ -578,6 +582,17 @@
   .results-chart-columns,
   .results-chart-row {
     column-gap: 10px;
+  }
+
+  .results-paired-rows .results-chart-columns,
+  .results-paired-rows .results-chart-row {
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 2.7fr) 180px 42px;
+  }
+
+  .results-print-change {
+    display: inline;
+    white-space: nowrap;
+    font-size: 10px;
   }
 
   .results-bar {
