@@ -35,9 +35,12 @@ export function AccuracyChart({
         <div className="accuracy-sort">
           <FilterSelect
             label="Sort models by"
-            value={effectiveSort}
+            value={sort}
             onChange={onSortChange}
             options={[
+              ...(effectiveSort !== sort
+                ? [{ value: sort, label: "Overall accuracy (temporary fallback)" }]
+                : []),
               { value: "accuracy", label: "Overall accuracy" },
               { value: "name", label: "Model name" },
               { value: "access", label: "Open / closed source" },
