@@ -29,16 +29,36 @@ export const finalBenchmarkFigures = [
 
 export const benchmarkLimitations = [
   {
-    title: "Case selection.",
-    body: "The final 50 cases are selected based on Round 1 model performance. These cases illustrate observed failures but do not provide a representative estimate of accuracy in everyday speech.",
+    title: "Synthetic audio.",
+    body: "Most graded audio is synthetic. Human audio consists of one speaker per language reading 101 sentences, so language, speaker, accent and recording conditions cannot be separated. Languages should not be ranked from the human results.",
   },
   {
     title: "Read speech.",
     body: "Human recordings consist of read speech rather than spontaneous conversation.",
   },
   {
-    title: "Round 1 audio source.",
-    body: "Some screening failures may reflect properties of the synthetic voice. Stage 2 uses human recordings to assess this possibility.",
+    title: "Exposure to the synthetic voice.",
+    body: "The recording tool allowed speakers to play the synthetic clip before recording, so some human recordings may reproduce its pronunciation.",
+  },
+  {
+    title: "Selection of the human set.",
+    body: "The hard half of the human set was selected from failures on the ElevenLabs voice, which biases that comparison by construction. Human results should be compared with the OpenAI voice, which played no part in selection.",
+  },
+  {
+    title: "Sentences failed by every model.",
+    body: "Forty-nine sentences fail on every model; most reflect TTS or answer-key artifacts. They remain in the full benchmark score and are excluded from the human set and Mini-50.",
+  },
+  {
+    title: "Language hints.",
+    body: "APIs accept different types of language hint, so hint effects are reported per model.",
+  },
+  {
+    title: "Partial coverage.",
+    body: "Soniox and Wispr Flow were evaluated on subsets of the clips and should be compared with other models only on shared clips. The Groq Whisper endpoint was dropped because of rate limits.",
+  },
+  {
+    title: "Spanish.",
+    body: "Spanish is the easiest language in the benchmark and separates models least.",
   },
   {
     title: "No monolingual baseline.",
@@ -46,15 +66,15 @@ export const benchmarkLimitations = [
   },
   {
     title: "Adjudicator validation.",
-    body: "The adjudicator accepts formatting differences but not translations. Agreement between LLMs does not establish agreement with human annotations, which are pending. Raw outputs and deterministic grades are available for inspection.",
+    body: "The adjudicator accepts formatting differences but not translations. Its agreement with human annotations has not been measured; reported agreement is between two LLMs.",
   },
   {
-    title: "Sensitivity to TTS voice.",
-    body: "The main condition uses ElevenLabs audio, and ElevenLabs Scribe v3 has the highest observed score. In matched runs using OpenAI TTS, scores are lower for every tested model, including ElevenLabs Scribe v3. Round 1 does not estimate accuracy on human speech.",
+    title: "Script review.",
+    body: "An LLM generated the scripts. Automated validation flagged 46 sentences for native-speaker review.",
   },
   {
-    title: "Incomplete script review.",
-    body: "An LLM generated the scripts. Native-speaker review of the flagged scripts is incomplete.",
+    title: "Availability of human audio.",
+    body: "The human recordings are not yet in the public repository, so the human-speech results cannot be reproduced independently.",
   },
 ] as const;
 

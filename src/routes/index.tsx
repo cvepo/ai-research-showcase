@@ -48,8 +48,9 @@ export function Showcase() {
           <h2 className="abstract-title">Abstract</h2>
           <p className="hero-intro">
             CodeSwitch Bench compares speech-to-text models on their ability to recover switched
-            words and phrases, separately from overall transcription accuracy. Round 1 uses
-            synthesized speech; evaluation on human recordings and semantic grading remain in
+            words and phrases, separately from overall transcription accuracy. The full benchmark
+            uses 1,250 synthesized sentences; a 101-sentence human set adds human recordings, and
+            Mini-50, a 50-sentence subset, is the submitted test set. Semantic grading remains in
             progress.
           </p>
           {topModels.length > 0 && (
