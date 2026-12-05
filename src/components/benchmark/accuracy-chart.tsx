@@ -1,4 +1,6 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { useRef } from "react";
+import { createPortal } from "react-dom";
 import { inputIdeaLabel } from "@/content/input-ideas";
 import { accuracyComparisons } from "@/lib/accuracy-comparisons";
 import { percentage, type BenchmarkData, type Filters } from "@/lib/benchmark-data";
@@ -16,6 +18,7 @@ export function AccuracyChart({
   onSortChange: (sort: string) => void;
 }) {
   const { ideas, rows, effectiveSort } = accuracyComparisons(data, filters, sort);
+  const chartViewport = useRef<HTMLDivElement>(null);
   const hasValues = rows.some((row) => Object.values(row.values).some((value) => value !== null));
   const definition =
     data.metadata.metricDefinitions?.["accuracy"] ??
@@ -88,6 +91,7 @@ export function AccuracyChart({
             </div>
             <div
               className="accuracy-scroller"
+              ref={chartViewport}
               tabIndex={0}
               role="region"
               aria-label="Clustered accuracy chart; use left and right arrows to scroll models"
@@ -117,11 +121,33 @@ export function AccuracyChart({
                     <YAxis hide domain={[0, 1]} ticks={[0, 0.25, 0.5, 0.75, 1]} />
                     <Tooltip
                       cursor={{ fill: "var(--muted)" }}
-                      content={({ active, payload, label }) => {
-                        if (!active || !payload?.length) return null;
+                      content={({ active, payload, label, coordinate }) => {
+                        if (!active || !payload?.length || typeof document === "undefined")
+                          return null;
                         const row = rows.find((item) => item.name === label);
-                        return (
-                          <div className="chart-tooltip">
+                        const viewport = chartViewport.current;
+                        const rect = viewport?.getBoundingClientRect();
+                        const x =
+                          (rect?.left ?? 0) + (coordinate?.x ?? 0) - (viewport?.scrollLeft ?? 0);
+                        const y = (rect?.top ?? 0) + (coordinate?.y ?? 0);
+                        const width = Math.min(340, window.innerWidth - 24);
+                        const left = Math.max(12, Math.min(x + 16, window.innerWidth - width - 12));
+                        const top = Math.max(12, Math.min(y + 16, window.innerHeight - 380));
+                        return createPortal(
+                          <div
+                            className="chart-tooltip"
+                            role="tooltip"
+                            style={{
+                              position: "fixed",
+                              left,
+                              top,
+                              width,
+                              zIndex: 80,
+                              pointerEvents: "none",
+                              maxHeight: "calc(100dvh - 24px)",
+                              overflowY: "auto",
+                            }}
+                          >
                             <strong>{String(label)}</strong>
                             {payload.map((item) => (
                               <p key={String(item.name)}>
@@ -138,7 +164,8 @@ export function AccuracyChart({
                             {data.metadata.isDemo && (
                               <p>Synthetic fixture · not measured results</p>
                             )}
-                          </div>
+                          </div>,
+                          document.body,
                         );
                       }}
                     />
