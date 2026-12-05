@@ -36,29 +36,31 @@ export function Showcase() {
   return (
     <main className="showcase-page" id="top">
       <section className="showcase-hero" aria-labelledby="page-title">
+        <p className="eyebrow">Frontier AI Evals · Voice track · Team #42</p>
         <h1 id="page-title">{title}</h1>
         <p className="paper-authors">{teamMembers.map((member) => member.name).join(", ")}</p>
-        <p className="eyebrow">Frontier AI Evals · Voice track · Team #42</p>
-        <h2 className="abstract-title">Abstract</h2>
-        <p className="hero-intro">
-          CodeSwitch Bench evaluates switched-word recovery in multilingual speech-to-text systems.
-          The benchmark distinguishes target-word recovery from overall transcription accuracy.
-          Round 1 uses synthesized audio; human-recorded audio and semantic grading remain in
-          progress.
-        </p>
-        {isolatedMisses && (
-          <div className="hero-finding">
-            <p>
-              <strong>{percent(isolatedMisses.share)}</strong> of failed Spanish and Indonesian
-              transcripts missed only the switched word.
-            </p>
-            <p className="small-note">
-              {count(isolatedMisses.latin_failures_only_key_wrong)} of{" "}
-              {count(isolatedMisses.latin_failures)} failed transcripts · {isolatedMisses.n_models}{" "}
-              models · TTS audio
-            </p>
-          </div>
-        )}
+        <div className="paper-abstract">
+          <h2 className="abstract-title">Abstract</h2>
+          <p className="hero-intro">
+            CodeSwitch Bench evaluates switched-word recovery in multilingual speech-to-text
+            systems. The benchmark distinguishes target-word recovery from overall transcription
+            accuracy. Round 1 uses synthesized audio; human-recorded audio and semantic grading
+            remain in progress.
+          </p>
+          {isolatedMisses && (
+            <div className="hero-finding">
+              <p>
+                <strong>{percent(isolatedMisses.share)}</strong> of failed Spanish and Indonesian
+                transcripts missed only the switched word.
+              </p>
+              <p className="small-note">
+                {count(isolatedMisses.latin_failures_only_key_wrong)} of{" "}
+                {count(isolatedMisses.latin_failures)} failed transcripts ·{" "}
+                {isolatedMisses.n_models} models · TTS audio
+              </p>
+            </div>
+          )}
+        </div>
         <div className="text-links">
           <a href={site.repo}>
             GitHub repo <ArrowUpRight size={15} aria-hidden="true" />
