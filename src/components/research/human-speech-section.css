@@ -77,6 +77,12 @@
   .human-voice-chart .results-chart-row {
     grid-template-columns: minmax(0, 1fr) 126px;
   }
+
+  .human-difference-table caption,
+  .human-examples-table caption {
+    display: block;
+    width: auto;
+  }
 }
 
 @media print {
