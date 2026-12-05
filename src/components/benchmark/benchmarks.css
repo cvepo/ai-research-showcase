@@ -260,6 +260,15 @@
 .accuracy-table-scroll {
   margin-top: 16px;
 }
+.error-chart-scroll {
+  max-height: 480px;
+  overflow-y: auto;
+  overscroll-behavior-block: contain;
+  margin-top: 24px;
+}
+.benchmarks-report .error-chart-scroll .chart-canvas {
+  margin-top: 0;
+}
 .benchmarks-report .dashboard-footer {
   align-items: flex-start;
 }
