@@ -421,6 +421,10 @@
 }
 
 @media (max-width: 600px) {
+  .results-rate-axis > span:nth-child(even) {
+    display: none;
+  }
+
   .results-chart-columns,
   .results-chart-row,
   .results-count-chart .results-chart-columns,
