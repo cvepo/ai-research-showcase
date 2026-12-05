@@ -41,6 +41,10 @@
   margin-top: 28px;
 }
 
+#case-study > p a {
+  text-decoration: underline;
+}
+
 .results-muted {
   color: var(--muted-foreground);
 }
@@ -509,6 +513,10 @@
 
   .results-measured-figure .results-data-table,
   .results-measured-figure .results-data-table tbody {
+    display: block;
+  }
+
+  .results-case-table caption {
     display: block;
   }
 

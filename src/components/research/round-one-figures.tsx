@@ -594,18 +594,18 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
       Number(b.pass_adjudicated) - Number(a.pass_adjudicated) || a.model.localeCompare(b.model),
   );
   return (
-    <MeasuredFigure id="FIG-09" title="Model outputs for the mes case" caption={null}>
+    <MeasuredFigure id="FIG-09" title="Model outputs on the same clip" caption={null}>
       <div
         className="results-table-scroll"
         tabIndex={0}
         role="region"
-        aria-label="All mes case transcripts"
+        aria-label="Transcripts by model for the worked example"
       >
         <table role="table" className="results-data-table results-case-table">
           <caption>
-            Raw transcripts for case es-1a-048 under the ElevenLabs TTS condition without a language
-            hint. Original case and punctuation are preserved. Soniox produced “mess”; the output is
-            counted as a failure pending adjudication.
+            All models received the same ElevenLabs TTS clip (es-1a-048) without a language hint.
+            Transcripts preserve original capitalization and punctuation. Soniox produced “mess”;
+            the output is counted as a failure pending adjudication.
           </caption>
           <thead role="rowgroup">
             <tr role="row">
