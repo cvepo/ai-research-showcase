@@ -1,6 +1,5 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { SiteHeader } from "@/components/site-header";
 import { Showcase } from "@/routes/index";
 
 afterEach(cleanup);
@@ -60,24 +59,11 @@ describe("Publication navigation", () => {
     );
   });
 
-  it("keeps only the project-name link in the header", () => {
-    render(
-      <>
-        <SiteHeader />
-        <Showcase />
-      </>,
-    );
-    const projectLink = screen.getByRole("link", { name: "CodeSwitch Bench" });
-    const header = projectLink.closest("header")!;
-    const links = within(header).getAllByRole("link");
-    expect(links).toHaveLength(1);
-    expect(links[0]).toHaveTextContent("CodeSwitch Bench");
-    expect(links[0]).toHaveAttribute("href", "/#top");
-    expect(within(header).queryByRole("navigation")).toBeNull();
+  it("returns footer navigation to the report start", () => {
+    render(<Showcase />);
     const backToTop = screen.getByRole("link", { name: /Back to top/ });
-    for (const link of [projectLink, backToTop]) {
-      const target = new URL(link.getAttribute("href")!, window.location.href).hash.slice(1);
-      expect(document.getElementById(target)).toBe(header);
-    }
+    const target = new URL(backToTop.getAttribute("href")!, window.location.href).hash.slice(1);
+    expect(document.getElementById(target)).toBe(screen.getByRole("main"));
+    expect(within(screen.getByRole("main")).getByRole("heading", { level: 1 })).toBeVisible();
   });
 });
