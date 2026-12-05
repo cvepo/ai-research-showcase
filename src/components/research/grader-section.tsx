@@ -70,6 +70,7 @@ export function GraderSection() {
               <th scope="col">Model output</th>
               <th scope="col">Strict</th>
               <th scope="col">Lenient</th>
+              <th scope="col">Adjudicated</th>
               <th scope="col">Semantic</th>
             </tr>
           </thead>
@@ -85,6 +86,9 @@ export function GraderSection() {
                 </td>
                 <td>
                   <GradeResult pass={example.lenient} />
+                </td>
+                <td>
+                  <GradeResult pass={example.adjudicated} />
                 </td>
                 <td>
                   <GradeResult pass={example.semantic} />

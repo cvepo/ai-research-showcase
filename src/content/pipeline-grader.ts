@@ -70,10 +70,10 @@ export const grader = {
     },
   },
   examples: [
-    { output: "mes", strict: true, lenient: true, semantic: true },
-    { output: "month", strict: false, lenient: false, semantic: true },
-    { output: "mess", strict: false, lenient: false, semantic: false },
-    { output: null, strict: false, lenient: false, semantic: false },
+    { output: "mes", strict: true, lenient: true, adjudicated: true, semantic: true },
+    { output: "month", strict: false, lenient: false, adjudicated: false, semantic: true },
+    { output: "mess", strict: false, lenient: false, adjudicated: false, semantic: false },
+    { output: null, strict: false, lenient: false, adjudicated: false, semantic: false },
   ],
   secondary:
     "We also report full-clip WER and MER, to show how much the aggregate number hides. All pass rates come with 95% bootstrap confidence intervals.",
