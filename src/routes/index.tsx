@@ -160,6 +160,8 @@ export function Showcase() {
         <p className="small-note">Section update in progress.</p>
       </section>
       <section className="showcase-section" id="round1">
+        <span id="results" className="anchor-alias" aria-hidden="true" />
+        <span id="findings" className="anchor-alias" aria-hidden="true" />
         <h2>Screening results</h2>
         <UnderConstruction
           title="Results and case study"

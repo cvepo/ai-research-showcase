@@ -6,6 +6,12 @@ import { Showcase } from "@/routes/index";
 afterEach(cleanup);
 
 describe("Publication navigation", () => {
+  it("preserves shared results bookmarks", () => {
+    render(<Showcase />);
+    for (const id of ["results", "findings"]) {
+      expect(document.getElementById(id)?.closest("section")?.id).toBe("round1");
+    }
+  });
   it("gives every header link a destination in the published page", () => {
     render(
       <>
