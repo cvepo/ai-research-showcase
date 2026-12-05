@@ -1,0 +1,2103 @@
+{
+ "leaderboard": [
+  {
+   "model": "elevenlabs-scribe-v3",
+   "n": 1250,
+   "strict": 0.74,
+   "lenient": 0.856,
+   "adjudicated": 0.8568,
+   "adjudicated_ci95": [
+    0.8376,
+    0.876
+   ],
+   "mean_mer": 0.108,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": 0.7403,
+   "latency_s": 0.351
+  },
+  {
+   "model": "mai-transcribe-2",
+   "n": 1250,
+   "strict": 0.7248,
+   "lenient": 0.852,
+   "adjudicated": 0.8528,
+   "adjudicated_ci95": [
+    0.8336,
+    0.872
+   ],
+   "mean_mer": 0.1126,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": 0.3366,
+   "latency_s": 0.284
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "n": 1250,
+   "strict": 0.7152,
+   "lenient": 0.8456,
+   "adjudicated": 0.8488,
+   "adjudicated_ci95": [
+    0.8296,
+    0.8696
+   ],
+   "mean_mer": 0.1463,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": 1.2116,
+   "latency_s": 1.102
+  },
+  {
+   "model": "gemini-3.5-transcribe",
+   "n": 1250,
+   "strict": 0.7328,
+   "lenient": 0.8304,
+   "adjudicated": 0.8328,
+   "adjudicated_ci95": [
+    0.8112,
+    0.8544
+   ],
+   "mean_mer": 0.1071,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": 0.6245,
+   "latency_s": 1.616
+  },
+  {
+   "model": "gpt-transcribe",
+   "n": 1250,
+   "strict": 0.6752,
+   "lenient": 0.8024,
+   "adjudicated": 0.804,
+   "adjudicated_ci95": [
+    0.7808,
+    0.8264
+   ],
+   "mean_mer": 0.1181,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": 0.9087,
+   "latency_s": 0.614
+  },
+  {
+   "model": "soniox-stt-async",
+   "n": 1104,
+   "strict": 0.6449,
+   "lenient": 0.7862,
+   "adjudicated": 0.788,
+   "adjudicated_ci95": [
+    0.7636,
+    0.8107
+   ],
+   "mean_mer": 0.1252,
+   "unadjudicated": 42,
+   "cost_usd_all_runs": null,
+   "latency_s": 1.834
+  },
+  {
+   "model": "whisper-large-v3",
+   "n": 1250,
+   "strict": 0.6512,
+   "lenient": 0.7816,
+   "adjudicated": 0.784,
+   "adjudicated_ci95": [
+    0.7592,
+    0.8056
+   ],
+   "mean_mer": 0.1483,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 0.482
+  },
+  {
+   "model": "voxtral-mini-transcribe-3",
+   "n": 1250,
+   "strict": 0.6464,
+   "lenient": 0.78,
+   "adjudicated": 0.7832,
+   "adjudicated_ci95": [
+    0.7592,
+    0.8064
+   ],
+   "mean_mer": 0.139,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": 0.6068,
+   "latency_s": 1.344
+  },
+  {
+   "model": "google-chirp-3",
+   "n": 1250,
+   "strict": 0.6288,
+   "lenient": 0.7528,
+   "adjudicated": 0.7576,
+   "adjudicated_ci95": [
+    0.732,
+    0.7808
+   ],
+   "mean_mer": 0.1559,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 0.771
+  },
+  {
+   "model": "groq-whisper-large-v3-turbo",
+   "n": 1250,
+   "strict": 0.6192,
+   "lenient": 0.7488,
+   "adjudicated": 0.7496,
+   "adjudicated_ci95": [
+    0.7264,
+    0.7752
+   ],
+   "mean_mer": 0.1489,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 6.629
+  },
+  {
+   "model": "whisper-large-v3-turbo",
+   "n": 1250,
+   "strict": 0.62,
+   "lenient": 0.7472,
+   "adjudicated": 0.748,
+   "adjudicated_ci95": [
+    0.724,
+    0.7736
+   ],
+   "mean_mer": 0.1675,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 2.052
+  },
+  {
+   "model": "gladia-solaria-1",
+   "n": 1250,
+   "strict": 0.6152,
+   "lenient": 0.7448,
+   "adjudicated": 0.7456,
+   "adjudicated_ci95": [
+    0.7216,
+    0.7704
+   ],
+   "mean_mer": 0.1566,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 41.685
+  },
+  {
+   "model": "assemblyai-stt-3.7",
+   "n": 1250,
+   "strict": 0.6144,
+   "lenient": 0.7392,
+   "adjudicated": 0.7432,
+   "adjudicated_ci95": [
+    0.7208,
+    0.7688
+   ],
+   "mean_mer": 0.1715,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": 0.5387,
+   "latency_s": 4.011
+  },
+  {
+   "model": "grok-stt",
+   "n": 1250,
+   "strict": 0.6032,
+   "lenient": 0.728,
+   "adjudicated": 0.7288,
+   "adjudicated_ci95": [
+    0.7032,
+    0.752
+   ],
+   "mean_mer": 0.1423,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": 0.3393,
+   "latency_s": 0.285
+  },
+  {
+   "model": "speechmatics-melia-1",
+   "n": 1250,
+   "strict": 0.58,
+   "lenient": 0.7096,
+   "adjudicated": 0.712,
+   "adjudicated_ci95": [
+    0.688,
+    0.7368
+   ],
+   "mean_mer": 0.186,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 1.611
+  },
+  {
+   "model": "qwen3-asr-1.7b",
+   "n": 1250,
+   "strict": 0.548,
+   "lenient": 0.6576,
+   "adjudicated": 0.66,
+   "adjudicated_ci95": [
+    0.6328,
+    0.6864
+   ],
+   "mean_mer": 0.153,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 0.684
+  },
+  {
+   "model": "deepgram-nova-3",
+   "n": 1250,
+   "strict": 0.5168,
+   "lenient": 0.6304,
+   "adjudicated": 0.6328,
+   "adjudicated_ci95": [
+    0.6072,
+    0.6592
+   ],
+   "mean_mer": 0.1745,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": 1.111,
+   "latency_s": 0.109
+  },
+  {
+   "model": "fun-asr-mlt-nano",
+   "n": 1250,
+   "strict": 0.5184,
+   "lenient": 0.628,
+   "adjudicated": 0.6304,
+   "adjudicated_ci95": [
+    0.604,
+    0.6568
+   ],
+   "mean_mer": 0.1885,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 0.667
+  },
+  {
+   "model": "qwen3-asr-0.6b",
+   "n": 1250,
+   "strict": 0.484,
+   "lenient": 0.5792,
+   "adjudicated": 0.5816,
+   "adjudicated_ci95": [
+    0.5536,
+    0.6104
+   ],
+   "mean_mer": 0.1645,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 0.579
+  },
+  {
+   "model": "wispr-flow",
+   "n": 200,
+   "strict": 0.465,
+   "lenient": 0.55,
+   "adjudicated": 0.555,
+   "adjudicated_ci95": [
+    0.485,
+    0.625
+   ],
+   "mean_mer": 0.1495,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 5.764
+  },
+  {
+   "model": "sensevoice-small",
+   "n": 1250,
+   "strict": 0.2728,
+   "lenient": 0.3752,
+   "adjudicated": 0.38,
+   "adjudicated_ci95": [
+    0.352,
+    0.4056
+   ],
+   "mean_mer": 0.3971,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 0.277
+  },
+  {
+   "model": "paraformer-zh",
+   "n": 1250,
+   "strict": 0.28,
+   "lenient": 0.2816,
+   "adjudicated": 0.2856,
+   "adjudicated_ci95": [
+    0.2616,
+    0.3104
+   ],
+   "mean_mer": 0.5563,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 0.223
+  },
+  {
+   "model": "omnilingual-ctc-300m",
+   "n": 1250,
+   "strict": 0.1792,
+   "lenient": 0.2256,
+   "adjudicated": 0.2336,
+   "adjudicated_ci95": [
+    0.2104,
+    0.2568
+   ],
+   "mean_mer": 0.3111,
+   "unadjudicated": 0,
+   "cost_usd_all_runs": null,
+   "latency_s": 1.153
+  }
+ ],
+ "full_coverage_models": [
+  "elevenlabs-scribe-v3",
+  "mai-transcribe-2",
+  "gpt-4o-transcribe",
+  "gemini-3.5-transcribe",
+  "gpt-transcribe",
+  "whisper-large-v3",
+  "voxtral-mini-transcribe-3",
+  "google-chirp-3",
+  "groq-whisper-large-v3-turbo",
+  "whisper-large-v3-turbo",
+  "gladia-solaria-1",
+  "assemblyai-stt-3.7",
+  "grok-stt",
+  "speechmatics-melia-1",
+  "qwen3-asr-1.7b",
+  "deepgram-nova-3",
+  "fun-asr-mlt-nano",
+  "qwen3-asr-0.6b",
+  "sensevoice-small",
+  "paraformer-zh",
+  "omnilingual-ctc-300m"
+ ],
+ "low_mer": {
+  "n_failed": 8311,
+  "failed_with_mer_le_10": 0.0764,
+  "failed_with_mer_le_20": 0.3846,
+  "median_mer_of_failed": 0.2222,
+  "clips_mer_le_10": 11857,
+  "fail_rate_among_mer_le_10": 0.0536
+ },
+ "by_category": {
+  "avg_adjudicated": {
+   "1a": 0.4149,
+   "1b": 0.5659,
+   "2a": 0.7611,
+   "2b": 0.8524,
+   "3": 0.8227
+  },
+  "pooled_ci95": {
+   "1a": [
+    0.4021,
+    0.429
+   ],
+   "1b": [
+    0.5524,
+    0.5794
+   ],
+   "2a": [
+    0.7493,
+    0.7728
+   ],
+   "2b": [
+    0.8425,
+    0.8619
+   ],
+   "3": [
+    0.8122,
+    0.8335
+   ]
+  },
+  "avg_strict": {
+   "1a": 0.409,
+   "1b": 0.5486,
+   "2a": 0.5408,
+   "2b": 0.5297,
+   "3": 0.821
+  },
+  "matrix": {
+   "elevenlabs-scribe-v3": {
+    "1a": 0.6,
+    "1b": 0.8,
+    "2a": 0.912,
+    "2b": 0.984,
+    "3": 0.988
+   },
+   "mai-transcribe-2": {
+    "1a": 0.64,
+    "1b": 0.756,
+    "2a": 0.908,
+    "2b": 0.972,
+    "3": 0.988
+   },
+   "gpt-4o-transcribe": {
+    "1a": 0.704,
+    "1b": 0.844,
+    "2a": 0.788,
+    "2b": 0.956,
+    "3": 0.952
+   },
+   "gemini-3.5-transcribe": {
+    "1a": 0.628,
+    "1b": 0.748,
+    "2a": 0.868,
+    "2b": 0.96,
+    "3": 0.96
+   },
+   "gpt-transcribe": {
+    "1a": 0.548,
+    "1b": 0.704,
+    "2a": 0.836,
+    "2b": 0.952,
+    "3": 0.98
+   },
+   "whisper-large-v3": {
+    "1a": 0.512,
+    "1b": 0.712,
+    "2a": 0.844,
+    "2b": 0.928,
+    "3": 0.924
+   },
+   "voxtral-mini-transcribe-3": {
+    "1a": 0.444,
+    "1b": 0.684,
+    "2a": 0.852,
+    "2b": 0.956,
+    "3": 0.98
+   },
+   "google-chirp-3": {
+    "1a": 0.372,
+    "1b": 0.668,
+    "2a": 0.812,
+    "2b": 0.956,
+    "3": 0.98
+   },
+   "groq-whisper-large-v3-turbo": {
+    "1a": 0.508,
+    "1b": 0.624,
+    "2a": 0.828,
+    "2b": 0.928,
+    "3": 0.86
+   },
+   "whisper-large-v3-turbo": {
+    "1a": 0.496,
+    "1b": 0.652,
+    "2a": 0.828,
+    "2b": 0.932,
+    "3": 0.832
+   },
+   "gladia-solaria-1": {
+    "1a": 0.484,
+    "1b": 0.632,
+    "2a": 0.828,
+    "2b": 0.928,
+    "3": 0.856
+   },
+   "assemblyai-stt-3.7": {
+    "1a": 0.548,
+    "1b": 0.736,
+    "2a": 0.764,
+    "2b": 0.844,
+    "3": 0.824
+   },
+   "grok-stt": {
+    "1a": 0.312,
+    "1b": 0.604,
+    "2a": 0.828,
+    "2b": 0.956,
+    "3": 0.944
+   },
+   "speechmatics-melia-1": {
+    "1a": 0.448,
+    "1b": 0.552,
+    "2a": 0.84,
+    "2b": 0.936,
+    "3": 0.784
+   },
+   "qwen3-asr-1.7b": {
+    "1a": 0.276,
+    "1b": 0.548,
+    "2a": 0.772,
+    "2b": 0.9,
+    "3": 0.804
+   },
+   "deepgram-nova-3": {
+    "1a": 0.288,
+    "1b": 0.396,
+    "2a": 0.772,
+    "2b": 0.912,
+    "3": 0.796
+   },
+   "fun-asr-mlt-nano": {
+    "1a": 0.268,
+    "1b": 0.416,
+    "2a": 0.672,
+    "2b": 0.876,
+    "3": 0.92
+   },
+   "qwen3-asr-0.6b": {
+    "1a": 0.244,
+    "1b": 0.38,
+    "2a": 0.708,
+    "2b": 0.828,
+    "3": 0.748
+   },
+   "sensevoice-small": {
+    "1a": 0.088,
+    "1b": 0.136,
+    "2a": 0.536,
+    "2b": 0.6,
+    "3": 0.54
+   },
+   "paraformer-zh": {
+    "1a": 0.2,
+    "1b": 0.188,
+    "2a": 0.516,
+    "2b": 0.324,
+    "3": 0.2
+   },
+   "omnilingual-ctc-300m": {
+    "1a": 0.104,
+    "1b": 0.104,
+    "2a": 0.272,
+    "2b": 0.272,
+    "3": 0.416
+   }
+  }
+ },
+ "by_language": {
+  "avg_adjudicated": {
+   "es": 0.7916,
+   "id": 0.6472,
+   "ja": 0.5909,
+   "ko": 0.6341,
+   "zh": 0.7531
+  },
+  "pooled_ci95": {
+   "es": [
+    0.781,
+    0.8027
+   ],
+   "id": [
+    0.6347,
+    0.6606
+   ],
+   "ja": [
+    0.5779,
+    0.605
+   ],
+   "ko": [
+    0.6213,
+    0.6472
+   ],
+   "zh": [
+    0.7415,
+    0.765
+   ]
+  },
+  "avg_strict": {
+   "es": 0.788,
+   "id": 0.6341,
+   "ja": 0.312,
+   "ko": 0.3634,
+   "zh": 0.7514
+  },
+  "matrix": {
+   "elevenlabs-scribe-v3": {
+    "es": 0.928,
+    "id": 0.844,
+    "ja": 0.78,
+    "ko": 0.828,
+    "zh": 0.904
+   },
+   "mai-transcribe-2": {
+    "es": 0.94,
+    "id": 0.808,
+    "ja": 0.728,
+    "ko": 0.864,
+    "zh": 0.924
+   },
+   "gpt-4o-transcribe": {
+    "es": 0.936,
+    "id": 0.792,
+    "ja": 0.772,
+    "ko": 0.848,
+    "zh": 0.896
+   },
+   "gemini-3.5-transcribe": {
+    "es": 0.924,
+    "id": 0.8,
+    "ja": 0.712,
+    "ko": 0.848,
+    "zh": 0.88
+   },
+   "gpt-transcribe": {
+    "es": 0.92,
+    "id": 0.764,
+    "ja": 0.724,
+    "ko": 0.748,
+    "zh": 0.864
+   },
+   "whisper-large-v3": {
+    "es": 0.908,
+    "id": 0.732,
+    "ja": 0.68,
+    "ko": 0.776,
+    "zh": 0.824
+   },
+   "voxtral-mini-transcribe-3": {
+    "es": 0.912,
+    "id": 0.784,
+    "ja": 0.692,
+    "ko": 0.736,
+    "zh": 0.792
+   },
+   "google-chirp-3": {
+    "es": 0.912,
+    "id": 0.78,
+    "ja": 0.648,
+    "ko": 0.712,
+    "zh": 0.736
+   },
+   "groq-whisper-large-v3-turbo": {
+    "es": 0.904,
+    "id": 0.7,
+    "ja": 0.636,
+    "ko": 0.712,
+    "zh": 0.796
+   },
+   "whisper-large-v3-turbo": {
+    "es": 0.912,
+    "id": 0.708,
+    "ja": 0.612,
+    "ko": 0.732,
+    "zh": 0.776
+   },
+   "gladia-solaria-1": {
+    "es": 0.9,
+    "id": 0.7,
+    "ja": 0.632,
+    "ko": 0.712,
+    "zh": 0.784
+   },
+   "assemblyai-stt-3.7": {
+    "es": 0.928,
+    "id": 0.4,
+    "ja": 0.7,
+    "ko": 0.816,
+    "zh": 0.872
+   },
+   "grok-stt": {
+    "es": 0.86,
+    "id": 0.74,
+    "ja": 0.64,
+    "ko": 0.68,
+    "zh": 0.724
+   },
+   "speechmatics-melia-1": {
+    "es": 0.916,
+    "id": 0.808,
+    "ja": 0.548,
+    "ko": 0.656,
+    "zh": 0.632
+   },
+   "qwen3-asr-1.7b": {
+    "es": 0.816,
+    "id": 0.672,
+    "ja": 0.58,
+    "ko": 0.528,
+    "zh": 0.704
+   },
+   "deepgram-nova-3": {
+    "es": 0.792,
+    "id": 0.76,
+    "ja": 0.496,
+    "ko": 0.512,
+    "zh": 0.604
+   },
+   "fun-asr-mlt-nano": {
+    "es": 0.648,
+    "id": 0.704,
+    "ja": 0.564,
+    "ko": 0.472,
+    "zh": 0.764
+   },
+   "qwen3-asr-0.6b": {
+    "es": 0.732,
+    "id": 0.568,
+    "ja": 0.504,
+    "ko": 0.408,
+    "zh": 0.696
+   },
+   "sensevoice-small": {
+    "es": 0.236,
+    "id": 0.12,
+    "ja": 0.5,
+    "ko": 0.42,
+    "zh": 0.624
+   },
+   "paraformer-zh": {
+    "es": 0.232,
+    "id": 0.108,
+    "ja": 0.088,
+    "ko": 0.092,
+    "zh": 0.908
+   },
+   "omnilingual-ctc-300m": {
+    "es": 0.368,
+    "id": 0.3,
+    "ja": 0.172,
+    "ko": 0.216,
+    "zh": 0.112
+   }
+  }
+ },
+ "by_position": {
+  "avg_adjudicated": {
+   "start": 0.639,
+   "middle": 0.6611,
+   "end": 0.6438,
+   "foreign-first": 0.8088,
+   "english-first": 0.8366
+  },
+  "pooled_ci95": {
+   "start": [
+    0.6278,
+    0.6503
+   ],
+   "middle": [
+    0.6509,
+    0.6715
+   ],
+   "end": [
+    0.6306,
+    0.6562
+   ],
+   "foreign-first": [
+    0.7935,
+    0.824
+   ],
+   "english-first": [
+    0.8229,
+    0.8518
+   ]
+  },
+  "avg_strict": {
+   "start": 0.4814,
+   "middle": 0.5363,
+   "end": 0.5004,
+   "foreign-first": 0.8057,
+   "english-first": 0.8362
+  },
+  "matrix": {
+   "elevenlabs-scribe-v3": {
+    "start": 0.8142,
+    "middle": 0.828,
+    "end": 0.832,
+    "foreign-first": 0.984,
+    "english-first": 0.992
+   },
+   "mai-transcribe-2": {
+    "start": 0.8279,
+    "middle": 0.8122,
+    "end": 0.8164,
+    "foreign-first": 0.984,
+    "english-first": 0.992
+   },
+   "gpt-4o-transcribe": {
+    "start": 0.7842,
+    "middle": 0.8545,
+    "end": 0.832,
+    "foreign-first": 0.992,
+    "english-first": 0.912
+   },
+   "gemini-3.5-transcribe": {
+    "start": 0.724,
+    "middle": 0.8228,
+    "end": 0.8789,
+    "foreign-first": 0.944,
+    "english-first": 0.976
+   },
+   "gpt-transcribe": {
+    "start": 0.7377,
+    "middle": 0.7751,
+    "end": 0.7695,
+    "foreign-first": 0.984,
+    "english-first": 0.976
+   },
+   "whisper-large-v3": {
+    "start": 0.7514,
+    "middle": 0.7672,
+    "end": 0.7188,
+    "foreign-first": 0.92,
+    "english-first": 0.928
+   },
+   "voxtral-mini-transcribe-3": {
+    "start": 0.7213,
+    "middle": 0.7619,
+    "end": 0.7109,
+    "foreign-first": 0.968,
+    "english-first": 0.992
+   },
+   "google-chirp-3": {
+    "start": 0.7158,
+    "middle": 0.7037,
+    "end": 0.6797,
+    "foreign-first": 0.992,
+    "english-first": 0.968
+   },
+   "groq-whisper-large-v3-turbo": {
+    "start": 0.7268,
+    "middle": 0.7275,
+    "end": 0.707,
+    "foreign-first": 0.8,
+    "english-first": 0.92
+   },
+   "whisper-large-v3-turbo": {
+    "start": 0.735,
+    "middle": 0.7249,
+    "end": 0.7188,
+    "foreign-first": 0.808,
+    "english-first": 0.856
+   },
+   "gladia-solaria-1": {
+    "start": 0.7295,
+    "middle": 0.7222,
+    "end": 0.6953,
+    "foreign-first": 0.808,
+    "english-first": 0.904
+   },
+   "assemblyai-stt-3.7": {
+    "start": 0.6995,
+    "middle": 0.7593,
+    "end": 0.7031,
+    "foreign-first": 0.816,
+    "english-first": 0.832
+   },
+   "grok-stt": {
+    "start": 0.6202,
+    "middle": 0.709,
+    "end": 0.7031,
+    "foreign-first": 0.936,
+    "english-first": 0.952
+   },
+   "speechmatics-melia-1": {
+    "start": 0.7213,
+    "middle": 0.6825,
+    "end": 0.6719,
+    "foreign-first": 0.76,
+    "english-first": 0.808
+   },
+   "qwen3-asr-1.7b": {
+    "start": 0.6011,
+    "middle": 0.6508,
+    "end": 0.6172,
+    "foreign-first": 0.824,
+    "english-first": 0.784
+   },
+   "deepgram-nova-3": {
+    "start": 0.623,
+    "middle": 0.582,
+    "end": 0.5625,
+    "foreign-first": 0.752,
+    "english-first": 0.84
+   },
+   "fun-asr-mlt-nano": {
+    "start": 0.5874,
+    "middle": 0.5608,
+    "end": 0.5117,
+    "foreign-first": 0.92,
+    "english-first": 0.92
+   },
+   "qwen3-asr-0.6b": {
+    "start": 0.5383,
+    "middle": 0.5635,
+    "end": 0.5078,
+    "foreign-first": 0.68,
+    "english-first": 0.816
+   },
+   "sensevoice-small": {
+    "start": 0.3142,
+    "middle": 0.3598,
+    "end": 0.3477,
+    "foreign-first": 0.528,
+    "english-first": 0.552
+   },
+   "paraformer-zh": {
+    "start": 0.2842,
+    "middle": 0.3175,
+    "end": 0.3242,
+    "foreign-first": 0.2,
+    "english-first": 0.2
+   },
+   "omnilingual-ctc-300m": {
+    "start": 0.1612,
+    "middle": 0.1984,
+    "end": 0.2109,
+    "foreign-first": 0.384,
+    "english-first": 0.448
+   }
+  }
+ },
+ "by_domain": {
+  "avg_adjudicated": {
+   "business": 0.7145,
+   "tech": 0.725,
+   "daily": 0.6744,
+   "food": 0.6084,
+   "place": 0.6407,
+   "culture": 0.4969
+  },
+  "pooled_ci95": {
+   "business": [
+    0.7072,
+    0.722
+   ],
+   "tech": [
+    0.7091,
+    0.7418
+   ],
+   "daily": [
+    0.6612,
+    0.6876
+   ],
+   "food": [
+    0.5876,
+    0.6297
+   ],
+   "place": [
+    0.6184,
+    0.6643
+   ],
+   "culture": [
+    0.4718,
+    0.5213
+   ]
+  },
+  "avg_strict": {
+   "business": 0.5757,
+   "tech": 0.5753,
+   "daily": 0.5497,
+   "food": 0.5861,
+   "place": 0.6257,
+   "culture": 0.4831
+  },
+  "matrix": {
+   "elevenlabs-scribe-v3": {
+    "business": 0.8712,
+    "tech": 0.8571,
+    "daily": 0.8614,
+    "food": 0.8936,
+    "place": 0.8481,
+    "culture": 0.6842
+   },
+   "mai-transcribe-2": {
+    "business": 0.8804,
+    "tech": 0.8639,
+    "daily": 0.8515,
+    "food": 0.8298,
+    "place": 0.7975,
+    "culture": 0.6842
+   },
+   "gpt-4o-transcribe": {
+    "business": 0.8512,
+    "tech": 0.8503,
+    "daily": 0.8416,
+    "food": 0.883,
+    "place": 0.8734,
+    "culture": 0.7763
+   },
+   "gemini-3.5-transcribe": {
+    "business": 0.8604,
+    "tech": 0.8571,
+    "daily": 0.802,
+    "food": 0.766,
+    "place": 0.8354,
+    "culture": 0.7105
+   },
+   "gpt-transcribe": {
+    "business": 0.8359,
+    "tech": 0.8231,
+    "daily": 0.7921,
+    "food": 0.7447,
+    "place": 0.7722,
+    "culture": 0.6316
+   },
+   "whisper-large-v3": {
+    "business": 0.8006,
+    "tech": 0.8027,
+    "daily": 0.7871,
+    "food": 0.7766,
+    "place": 0.7595,
+    "culture": 0.6316
+   },
+   "voxtral-mini-transcribe-3": {
+    "business": 0.8067,
+    "tech": 0.8231,
+    "daily": 0.7624,
+    "food": 0.7553,
+    "place": 0.7342,
+    "culture": 0.6447
+   },
+   "google-chirp-3": {
+    "business": 0.7822,
+    "tech": 0.7755,
+    "daily": 0.7525,
+    "food": 0.6809,
+    "place": 0.8228,
+    "culture": 0.5526
+   },
+   "groq-whisper-large-v3-turbo": {
+    "business": 0.7929,
+    "tech": 0.8027,
+    "daily": 0.703,
+    "food": 0.6596,
+    "place": 0.6962,
+    "culture": 0.5658
+   },
+   "whisper-large-v3-turbo": {
+    "business": 0.7883,
+    "tech": 0.7823,
+    "daily": 0.7079,
+    "food": 0.6702,
+    "place": 0.6835,
+    "culture": 0.6053
+   },
+   "gladia-solaria-1": {
+    "business": 0.7899,
+    "tech": 0.7823,
+    "daily": 0.703,
+    "food": 0.6489,
+    "place": 0.6962,
+    "culture": 0.5789
+   },
+   "assemblyai-stt-3.7": {
+    "business": 0.7393,
+    "tech": 0.7823,
+    "daily": 0.7178,
+    "food": 0.8298,
+    "place": 0.7342,
+    "culture": 0.6711
+   },
+   "grok-stt": {
+    "business": 0.7454,
+    "tech": 0.7619,
+    "daily": 0.7673,
+    "food": 0.617,
+    "place": 0.7468,
+    "culture": 0.5395
+   },
+   "speechmatics-melia-1": {
+    "business": 0.7607,
+    "tech": 0.7619,
+    "daily": 0.6881,
+    "food": 0.617,
+    "place": 0.6582,
+    "culture": 0.4342
+   },
+   "qwen3-asr-1.7b": {
+    "business": 0.6979,
+    "tech": 0.6939,
+    "daily": 0.6238,
+    "food": 0.6596,
+    "place": 0.6456,
+    "culture": 0.3816
+   },
+   "deepgram-nova-3": {
+    "business": 0.6933,
+    "tech": 0.7347,
+    "daily": 0.6238,
+    "food": 0.4149,
+    "place": 0.5063,
+    "culture": 0.3421
+   },
+   "fun-asr-mlt-nano": {
+    "business": 0.6764,
+    "tech": 0.7279,
+    "daily": 0.6386,
+    "food": 0.4362,
+    "place": 0.5316,
+    "culture": 0.3684
+   },
+   "qwen3-asr-0.6b": {
+    "business": 0.6411,
+    "tech": 0.6531,
+    "daily": 0.5594,
+    "food": 0.4255,
+    "place": 0.519,
+    "culture": 0.25
+   },
+   "sensevoice-small": {
+    "business": 0.4325,
+    "tech": 0.4422,
+    "daily": 0.4356,
+    "food": 0.1383,
+    "place": 0.2532,
+    "culture": 0.0921
+   },
+   "paraformer-zh": {
+    "business": 0.2807,
+    "tech": 0.381,
+    "daily": 0.3366,
+    "food": 0.2128,
+    "place": 0.2025,
+    "culture": 0.1842
+   },
+   "omnilingual-ctc-300m": {
+    "business": 0.2776,
+    "tech": 0.2653,
+    "daily": 0.2079,
+    "food": 0.117,
+    "place": 0.1392,
+    "culture": 0.1053
+   }
+  }
+ },
+ "failure_modes_by_model": {
+  "assemblyai-stt-3.7": {
+   "phonetic": 271,
+   "translated": 8,
+   "wrong_word": 16,
+   "partial": 9,
+   "dropped": 14,
+   "other": 3,
+   "unadjudicated": 0
+  },
+  "deepgram-nova-3": {
+   "phonetic": 373,
+   "translated": 4,
+   "wrong_word": 19,
+   "partial": 4,
+   "dropped": 50,
+   "other": 9,
+   "unadjudicated": 0
+  },
+  "elevenlabs-scribe-v3": {
+   "phonetic": 124,
+   "translated": 33,
+   "wrong_word": 7,
+   "partial": 1,
+   "dropped": 3,
+   "other": 11,
+   "unadjudicated": 0
+  },
+  "fun-asr-mlt-nano": {
+   "phonetic": 382,
+   "translated": 12,
+   "wrong_word": 23,
+   "partial": 10,
+   "dropped": 17,
+   "other": 18,
+   "unadjudicated": 0
+  },
+  "gemini-3.5-transcribe": {
+   "phonetic": 96,
+   "translated": 55,
+   "wrong_word": 22,
+   "partial": 5,
+   "dropped": 4,
+   "other": 27,
+   "unadjudicated": 0
+  },
+  "gladia-solaria-1": {
+   "phonetic": 253,
+   "translated": 12,
+   "wrong_word": 16,
+   "partial": 4,
+   "dropped": 30,
+   "other": 3,
+   "unadjudicated": 0
+  },
+  "google-chirp-3": {
+   "phonetic": 186,
+   "translated": 36,
+   "wrong_word": 7,
+   "partial": 2,
+   "dropped": 29,
+   "other": 43,
+   "unadjudicated": 0
+  },
+  "gpt-4o-transcribe": {
+   "phonetic": 125,
+   "translated": 32,
+   "wrong_word": 11,
+   "partial": 0,
+   "dropped": 13,
+   "other": 8,
+   "unadjudicated": 0
+  },
+  "gpt-transcribe": {
+   "phonetic": 194,
+   "translated": 32,
+   "wrong_word": 6,
+   "partial": 2,
+   "dropped": 7,
+   "other": 4,
+   "unadjudicated": 0
+  },
+  "grok-stt": {
+   "phonetic": 261,
+   "translated": 34,
+   "wrong_word": 13,
+   "partial": 1,
+   "dropped": 12,
+   "other": 18,
+   "unadjudicated": 0
+  },
+  "groq-whisper-large-v3-turbo": {
+   "phonetic": 254,
+   "translated": 15,
+   "wrong_word": 12,
+   "partial": 4,
+   "dropped": 25,
+   "other": 3,
+   "unadjudicated": 0
+  },
+  "mai-transcribe-2": {
+   "phonetic": 172,
+   "translated": 6,
+   "wrong_word": 4,
+   "partial": 0,
+   "dropped": 0,
+   "other": 2,
+   "unadjudicated": 0
+  },
+  "omnilingual-ctc-300m": {
+   "phonetic": 892,
+   "translated": 1,
+   "wrong_word": 26,
+   "partial": 14,
+   "dropped": 9,
+   "other": 16,
+   "unadjudicated": 0
+  },
+  "paraformer-zh": {
+   "phonetic": 559,
+   "translated": 7,
+   "wrong_word": 21,
+   "partial": 11,
+   "dropped": 199,
+   "other": 96,
+   "unadjudicated": 0
+  },
+  "qwen3-asr-0.6b": {
+   "phonetic": 411,
+   "translated": 46,
+   "wrong_word": 32,
+   "partial": 6,
+   "dropped": 11,
+   "other": 17,
+   "unadjudicated": 0
+  },
+  "qwen3-asr-1.7b": {
+   "phonetic": 301,
+   "translated": 71,
+   "wrong_word": 20,
+   "partial": 4,
+   "dropped": 2,
+   "other": 27,
+   "unadjudicated": 0
+  },
+  "sensevoice-small": {
+   "phonetic": 609,
+   "translated": 3,
+   "wrong_word": 17,
+   "partial": 23,
+   "dropped": 105,
+   "other": 18,
+   "unadjudicated": 0
+  },
+  "soniox-stt-async": {
+   "phonetic": 144,
+   "translated": 16,
+   "wrong_word": 12,
+   "partial": 1,
+   "dropped": 3,
+   "other": 16,
+   "unadjudicated": 42
+  },
+  "speechmatics-melia-1": {
+   "phonetic": 303,
+   "translated": 4,
+   "wrong_word": 8,
+   "partial": 6,
+   "dropped": 22,
+   "other": 17,
+   "unadjudicated": 0
+  },
+  "voxtral-mini-transcribe-3": {
+   "phonetic": 227,
+   "translated": 19,
+   "wrong_word": 9,
+   "partial": 2,
+   "dropped": 5,
+   "other": 9,
+   "unadjudicated": 0
+  },
+  "whisper-large-v3": {
+   "phonetic": 222,
+   "translated": 16,
+   "wrong_word": 10,
+   "partial": 1,
+   "dropped": 16,
+   "other": 5,
+   "unadjudicated": 0
+  },
+  "whisper-large-v3-turbo": {
+   "phonetic": 250,
+   "translated": 20,
+   "wrong_word": 13,
+   "partial": 2,
+   "dropped": 20,
+   "other": 10,
+   "unadjudicated": 0
+  },
+  "wispr-flow": {
+   "phonetic": 67,
+   "translated": 7,
+   "wrong_word": 1,
+   "partial": 1,
+   "dropped": 0,
+   "other": 13,
+   "unadjudicated": 0
+  }
+ },
+ "failure_modes_total_full_models": {
+  "phonetic": 6465,
+  "translated": 466,
+  "wrong_word": 312,
+  "partial": 111,
+  "dropped": 593,
+  "other": 364,
+  "unadjudicated": 0
+ },
+ "failure_modes_by_category": {
+  "1a": {
+   "phonetic": 2513,
+   "translated": 190,
+   "wrong_word": 89,
+   "partial": 12,
+   "dropped": 111,
+   "other": 157,
+   "unadjudicated": 0
+  },
+  "1b": {
+   "phonetic": 2056,
+   "translated": 56,
+   "wrong_word": 50,
+   "partial": 34,
+   "dropped": 31,
+   "other": 52,
+   "unadjudicated": 0
+  },
+  "2a": {
+   "phonetic": 922,
+   "translated": 131,
+   "wrong_word": 33,
+   "partial": 8,
+   "dropped": 81,
+   "other": 79,
+   "unadjudicated": 0
+  },
+  "2b": {
+   "phonetic": 535,
+   "translated": 5,
+   "wrong_word": 41,
+   "partial": 44,
+   "dropped": 103,
+   "other": 47,
+   "unadjudicated": 0
+  },
+  "3": {
+   "phonetic": 439,
+   "translated": 84,
+   "wrong_word": 99,
+   "partial": 13,
+   "dropped": 267,
+   "other": 29,
+   "unadjudicated": 0
+  }
+ },
+ "hint_effect": [
+  {
+   "model": "google-chirp-3",
+   "n": 1250,
+   "none": 0.7576,
+   "lang": 0.8224,
+   "diff": 0.0648,
+   "diff_ci95": [
+    0.0496,
+    0.0816
+   ]
+  },
+  {
+   "model": "soniox-stt-async",
+   "n": 1050,
+   "none": 0.78,
+   "lang": 0.8362,
+   "diff": 0.0562,
+   "diff_ci95": [
+    0.0429,
+    0.0705
+   ]
+  },
+  {
+   "model": "assemblyai-stt-3.7",
+   "n": 1250,
+   "none": 0.7432,
+   "lang": 0.7976,
+   "diff": 0.0544,
+   "diff_ci95": [
+    0.0416,
+    0.068
+   ]
+  },
+  {
+   "model": "qwen3-asr-1.7b",
+   "n": 1250,
+   "none": 0.66,
+   "lang": 0.6944,
+   "diff": 0.0344,
+   "diff_ci95": [
+    0.024,
+    0.0448
+   ]
+  },
+  {
+   "model": "qwen3-asr-0.6b",
+   "n": 1250,
+   "none": 0.5816,
+   "lang": 0.612,
+   "diff": 0.0304,
+   "diff_ci95": [
+    0.0208,
+    0.0408
+   ]
+  },
+  {
+   "model": "gpt-transcribe",
+   "n": 1250,
+   "none": 0.804,
+   "lang": 0.8256,
+   "diff": 0.0216,
+   "diff_ci95": [
+    0.0112,
+    0.0328
+   ]
+  },
+  {
+   "model": "whisper-large-v3-turbo",
+   "n": 1250,
+   "none": 0.748,
+   "lang": 0.7688,
+   "diff": 0.0208,
+   "diff_ci95": [
+    0.0128,
+    0.0296
+   ]
+  },
+  {
+   "model": "speechmatics-melia-1",
+   "n": 1250,
+   "none": 0.712,
+   "lang": 0.7232,
+   "diff": 0.0112,
+   "diff_ci95": [
+    0.0048,
+    0.0184
+   ]
+  },
+  {
+   "model": "whisper-large-v3",
+   "n": 1250,
+   "none": 0.784,
+   "lang": 0.7944,
+   "diff": 0.0104,
+   "diff_ci95": [
+    0.0048,
+    0.0168
+   ]
+  },
+  {
+   "model": "grok-stt",
+   "n": 1250,
+   "none": 0.7288,
+   "lang": 0.7312,
+   "diff": 0.0024,
+   "diff_ci95": [
+    -0.0072,
+    0.0128
+   ]
+  },
+  {
+   "model": "voxtral-mini-transcribe-3",
+   "n": 1250,
+   "none": 0.7832,
+   "lang": 0.7848,
+   "diff": 0.0016,
+   "diff_ci95": [
+    -0.0016,
+    0.0048
+   ]
+  },
+  {
+   "model": "gladia-solaria-1",
+   "n": 1250,
+   "none": 0.7456,
+   "lang": 0.7456,
+   "diff": 0.0,
+   "diff_ci95": [
+    -0.0088,
+    0.0088
+   ]
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "n": 1250,
+   "none": 0.8488,
+   "lang": 0.8448,
+   "diff": -0.004,
+   "diff_ci95": [
+    -0.0152,
+    0.0072
+   ]
+  },
+  {
+   "model": "elevenlabs-scribe-v3",
+   "n": 1250,
+   "none": 0.8568,
+   "lang": 0.8496,
+   "diff": -0.0072,
+   "diff_ci95": [
+    -0.016,
+    0.0016
+   ]
+  },
+  {
+   "model": "mai-transcribe-2",
+   "n": 1250,
+   "none": 0.8528,
+   "lang": 0.8448,
+   "diff": -0.008,
+   "diff_ci95": [
+    -0.0144,
+    -0.0024
+   ]
+  },
+  {
+   "model": "deepgram-nova-3",
+   "n": 1250,
+   "none": 0.6328,
+   "lang": 0.6168,
+   "diff": -0.016,
+   "diff_ci95": [
+    -0.0424,
+    0.0104
+   ]
+  }
+ ],
+ "tts_voice_effect": [
+  {
+   "model": "deepgram-nova-3",
+   "n": 1250,
+   "elevenlabs": 0.6328,
+   "openai_tts": 0.4224,
+   "diff": -0.2104,
+   "diff_ci95": [
+    -0.24,
+    -0.1816
+   ]
+  },
+  {
+   "model": "elevenlabs-scribe-v3",
+   "n": 1250,
+   "elevenlabs": 0.8568,
+   "openai_tts": 0.6528,
+   "diff": -0.204,
+   "diff_ci95": [
+    -0.2304,
+    -0.1776
+   ]
+  },
+  {
+   "model": "gemini-3.5-transcribe",
+   "n": 797,
+   "elevenlabs": 0.8394,
+   "openai_tts": 0.6085,
+   "diff": -0.2309,
+   "diff_ci95": [
+    -0.266,
+    -0.1982
+   ]
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "n": 1250,
+   "elevenlabs": 0.8488,
+   "openai_tts": 0.5952,
+   "diff": -0.2536,
+   "diff_ci95": [
+    -0.2816,
+    -0.2264
+   ]
+  },
+  {
+   "model": "gpt-transcribe",
+   "n": 1250,
+   "elevenlabs": 0.804,
+   "openai_tts": 0.592,
+   "diff": -0.212,
+   "diff_ci95": [
+    -0.2384,
+    -0.1864
+   ]
+  },
+  {
+   "model": "grok-stt",
+   "n": 1250,
+   "elevenlabs": 0.7288,
+   "openai_tts": 0.5424,
+   "diff": -0.1864,
+   "diff_ci95": [
+    -0.2128,
+    -0.1592
+   ]
+  },
+  {
+   "model": "mai-transcribe-2",
+   "n": 1250,
+   "elevenlabs": 0.8528,
+   "openai_tts": 0.6528,
+   "diff": -0.2,
+   "diff_ci95": [
+    -0.2256,
+    -0.1744
+   ]
+  },
+  {
+   "model": "voxtral-mini-transcribe-3",
+   "n": 660,
+   "elevenlabs": 0.7742,
+   "openai_tts": 0.5212,
+   "diff": -0.253,
+   "diff_ci95": [
+    -0.2924,
+    -0.2136
+   ]
+  }
+ ],
+ "case_mes": [
+  {
+   "model": "deepgram-nova-3",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "elevenlabs-scribe-v3",
+   "text": "The vendor promised the shipment by the end of the month.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "translated",
+   "mer": 0.0909
+  },
+  {
+   "model": "fun-asr-mlt-nano",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "gemini-3.5-transcribe",
+   "text": "The vendor promised the shipment by the end of the month.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "translated",
+   "mer": 0.0909
+  },
+  {
+   "model": "gladia-solaria-1",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "google-chirp-3",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "gpt-transcribe",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "grok-stt",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "groq-whisper-large-v3-turbo",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "mai-transcribe-2",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "omnilingual-ctc-300m",
+   "text": "the vendor promised the shipment by the end of the mess",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "paraformer-zh",
+   "text": "the vendor promised the shipment by the end of the mess",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "qwen3-asr-0.6b",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "qwen3-asr-1.7b",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "sensevoice-small",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "soniox-stt-async",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "unadjudicated",
+   "mer": 0.0909
+  },
+  {
+   "model": "speechmatics-melia-1",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "voxtral-mini-transcribe-3",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "whisper-large-v3",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "whisper-large-v3-turbo",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "wispr-flow",
+   "text": "The vendor promised the shipment by the end of the mess.",
+   "pass_strict": false,
+   "pass_adjudicated": false,
+   "fail_label": "phonetic",
+   "mer": 0.0909
+  },
+  {
+   "model": "assemblyai-stt-3.7",
+   "text": "The vendor promised the shipment by the end of the mes.",
+   "pass_strict": true,
+   "pass_adjudicated": true,
+   "fail_label": null,
+   "mer": 0.0
+  },
+  {
+   "model": "gpt-4o-transcribe",
+   "text": "The vendor promised the shipment by the end of the mes.",
+   "pass_strict": true,
+   "pass_adjudicated": true,
+   "fail_label": null,
+   "mer": 0.0
+  }
+ ],
+ "item_fail_distribution": {
+  "1.0": 80,
+  "0.2": 182,
+  "0.1": 366,
+  "0.3": 117,
+  "0.6": 43,
+  "0.7": 56,
+  "0.0": 188,
+  "0.5": 51,
+  "0.4": 82,
+  "0.9": 43,
+  "0.8": 42
+ },
+ "hardest_items": [
+  {
+   "id": "es-1a-001",
+   "ref": "Oye, did you see the email from the client?",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "es-2a-010",
+   "ref": "Finally llegó el pago del cliente de Monterrey.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "es-2b-045",
+   "ref": "El team de ventas está muy motivado este mes.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "id-1a-002",
+   "ref": "Kemarin the server went down for almost two hours.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "id-1a-007",
+   "ref": "Pelan-pelan, explain the pricing model to me again.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "id-1a-019",
+   "ref": "We need to be more hemat with the marketing budget this quarter.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "id-1a-021",
+   "ref": "The client was super ramah during the whole call.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "id-1a-025",
+   "ref": "Traffic was so macet that I missed the morning standup.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "id-1a-027",
+   "ref": "He always says siap but never actually delivers.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "id-1a-030",
+   "ref": "The office wifi is lemot again this afternoon.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "id-1a-033",
+   "ref": "The new design looks rapi and very professional.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "id-1a-042",
+   "ref": "The vendor's new office is really jauh.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "id-1b-003",
+   "ref": "Nothing beats a cold es cendol after a long site visit.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "id-1b-009",
+   "ref": "My favorite late-night snack after overtime is pecel lele.",
+   "fail_rate": 1.0
+  },
+  {
+   "id": "id-1b-029",
+   "ref": "Let's meet at Sarinah after work, it's right by the station.",
+   "fail_rate": 1.0
+  }
+ ],
+ "items_all_fail": 49,
+ "items_all_pass": 36,
+ "agreement": {
+  "rubric": "eval/rubric.md",
+  "notes": [
+   "verdict_after_guard is the independent comparison: Haiku after code guardrails vs a separate Opus pass on the same rows.",
+   "verdict_final adds the consensus rule: an accept_gap PASS needs an Opus confirmation, so it agrees with Opus by construction on those rows.",
+   "The sample was stratified by language x category on the Haiku verdict after guardrails, oversampling PASS."
+  ],
+  "population": "rows the code grader failed under lenient scoring",
+  "sample": {
+   "n": 150,
+   "by_lang": {
+    "es": 30,
+    "id": 30,
+    "ja": 30,
+    "ko": 30,
+    "zh": 30
+   },
+   "by_category": {
+    "1a": 30,
+    "1b": 30,
+    "2a": 30,
+    "2b": 30,
+    "3": 30
+   },
+   "haiku_pass": 20
+  },
+  "haiku_vs_opus": {
+   "raters": [
+    "claude-haiku-5-5",
+    "claude-opus-5-5"
+   ],
+   "verdict_final": {
+    "n": 150,
+    "agreement": 1.0,
+    "kappa": 1.0
+   },
+   "verdict_after_guard": {
+    "n": 150,
+    "agreement": 0.94,
+    "kappa": 0.7819
+   },
+   "verdict_raw": {
+    "n": 150,
+    "agreement": 0.9333,
+    "kappa": 0.7612
+   },
+   "label_final": {
+    "n": 150,
+    "agreement": 0.9333,
+    "kappa": 0.8716
+   },
+   "label_after_guard": {
+    "n": 150,
+    "agreement": 0.8733,
+    "kappa": 0.7686
+   },
+   "label_raw": {
+    "n": 150,
+    "agreement": 0.8733,
+    "kappa": 0.7683
+   },
+   "label_given_both_fail": {
+    "n": 130,
+    "agreement": 0.9231,
+    "kappa": 0.7994
+   },
+   "verdict_confusion": {
+    "haiku_FAIL_opus_FAIL": 130,
+    "haiku_PASS_opus_PASS": 20
+   }
+  },
+  "human": {
+   "page": "https://codeswitch-bench.vercel.app/review/adjudication.html",
+   "n": null,
+   "vs_haiku": null,
+   "vs_opus": null
+  }
+ },
+ "overview": {
+  "graded_rows": 57019,
+  "models": 23,
+  "scripts": 1250,
+  "sources": {
+   "tts": 47743,
+   "tts-openai": 9276
+  },
+  "hints": {
+   "lang": 20189,
+   "none": 36830
+  },
+  "pooled_full": {
+   "n": 26250,
+   "strict": 0.5698,
+   "lenient": 0.6808,
+   "adjudicated": 0.6834,
+   "mean_mer": 0.1882
+  },
+  "notes": [
+   "gemini-3.5-transcribe: the AI Gateway accepted no language option (languageCode, language, languageCodes, prompt all left the request unchanged), so only hint=none is reported.",
+   "Hint lang: gpt-transcribe gets [en, task language]; mai-transcribe-2 accepts one locale only; all others get the matrix language (en for 1a/1b, task language for 2a/2b/3).",
+   "Costs are estimates from seconds of audio times list price per second."
+  ]
+ },
+ "only_key_wrong": {
+  "spearman_meanmer_vs_pass": 0.879,
+  "n_models": 21,
+  "latin_failures": 2946,
+  "latin_failures_only_key_wrong": 2555,
+  "share": 0.8673,
+  "by_category": {
+   "1a": [
+    892,
+    970,
+    0.92
+   ],
+   "1b": [
+    664,
+    751,
+    0.884
+   ],
+   "2a": [
+    358,
+    447,
+    0.801
+   ],
+   "2b": [
+    349,
+    427,
+    0.817
+   ],
+   "3": [
+    292,
+    351,
+    0.832
+   ]
+  }
+ }
+}
