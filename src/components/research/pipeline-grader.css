@@ -30,6 +30,7 @@
 
 .pipeline-figure {
   margin: 2rem 0 2.5rem;
+  font-family: var(--font-sans);
 }
 
 .pipeline-figure-title {
@@ -197,6 +198,7 @@
   border-collapse: collapse;
   text-align: left;
   font-size: 0.85rem;
+  font-family: var(--font-sans);
 }
 
 .pg-table caption {
@@ -226,8 +228,8 @@
   font-weight: 500;
 }
 
-.pg-table tbody tr:nth-child(even) {
-  background: var(--muted);
+.pg-table tbody tr + tr {
+  border-top: 1px solid var(--border);
 }
 
 @media (max-width: 600px) {

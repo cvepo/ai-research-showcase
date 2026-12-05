@@ -22,7 +22,7 @@ function MeasuredFigure({ id, title, caption, children, featured = false }: Figu
       aria-labelledby={`${id}-title`}
     >
       <header>
-        <span className="results-figure-id">{id}</span>
+        <span className="results-figure-id">Figure {id.replace("FIG-", "")}.</span>
         <h3 id={`${id}-title`}>{title}</h3>
       </header>
       {children}

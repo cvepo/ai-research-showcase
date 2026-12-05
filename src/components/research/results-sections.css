@@ -46,30 +46,39 @@
 }
 
 .results-measured-figure {
-  margin-top: 54px;
-  margin-bottom: 48px;
+  margin-block: 36px;
+  padding-block: 20px;
+  border-block: 1px solid var(--border);
   min-width: 0;
 }
 
 .results-measured-figure > header {
-  margin-bottom: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-bottom: 20px;
+  font-family: var(--font-sans);
 }
 
 .results-measured-figure > header h3 {
-  margin: 6px 0 0;
-  font-size: 16px;
+  margin: 0;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .results-figure-id {
   color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-size: 11px;
+  white-space: nowrap;
 }
 
 .results-measured-figure figcaption {
   margin-top: 20px;
-  max-width: 760px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font: 12px/1.7 var(--font-sans);
 }
 
 .results-table-scroll:focus-visible,
@@ -80,8 +89,15 @@
 
 .results-row-chart,
 .results-error-comparison {
-  font: 11px/1.6 var(--font-mono);
+  font: 12px/1.6 var(--font-sans);
   font-variant-numeric: tabular-nums;
+}
+
+.results-row-value,
+.results-row-count,
+.results-error-cell > :last-child {
+  font-family: var(--font-mono);
+  font-size: 11px;
 }
 
 .results-chart-columns,
@@ -157,19 +173,19 @@
 }
 
 .results-bar-track {
-  fill: #f0f1ed;
+  fill: var(--muted);
 }
 
 .results-bar {
-  fill: #778e75;
+  fill: var(--primary);
 }
 
 .results-bar-partial {
-  fill: #b8beb3;
+  fill: #9aa9a7;
 }
 
 .results-ci {
-  stroke: #26352a;
+  stroke: var(--foreground);
   stroke-width: 1;
 }
 
@@ -193,7 +209,7 @@
   position: absolute;
   top: 8px;
   height: 2px;
-  background: #8a9487;
+  background: #929e9c;
 }
 
 .results-error-columns,
@@ -235,6 +251,7 @@
   margin-bottom: 16px;
   color: var(--muted-foreground);
   font-size: 12px;
+  font-family: var(--font-sans);
 }
 
 .results-chart-legend > span {
@@ -249,19 +266,20 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  border: 1.5px solid #687363;
+  border: 1.5px solid #62716f;
   background: #fff;
 }
 
 .results-dot-after {
-  background: #36553c;
-  border-color: #36553c;
+  background: var(--primary);
+  border-color: var(--primary);
 }
 
 .results-data-details {
   margin-top: 18px;
   font-size: 12px;
   color: var(--muted-foreground);
+  font-family: var(--font-sans);
 }
 
 .results-data-details summary {
@@ -319,7 +337,7 @@
 }
 
 .results-target-correct {
-  background: #e3ecd9;
+  background: #e4efeb;
 }
 
 .results-target-pending {
@@ -362,6 +380,7 @@
   text-align: left;
   font-size: 14px;
   line-height: 1.65;
+  font-family: var(--font-sans);
 }
 
 .results-data-table caption {
@@ -395,6 +414,10 @@
 .results-commands code {
   font-family: var(--font-mono, ui-monospace, monospace);
   font-size: inherit;
+}
+
+.results-case-table th code {
+  font: inherit;
 }
 
 .results-resource-links {
