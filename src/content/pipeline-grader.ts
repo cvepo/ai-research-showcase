@@ -1,19 +1,21 @@
 export const pipeline = {
   title: "Two AI-assisted stages",
-  intro: "We used AI to search broadly, then humans to check what we found.",
+  intro:
+    "The evaluation uses synthetic speech for initial screening and human recordings for follow-up comparisons.",
   figureCaption:
-    "Stage 1 finds where models break at scale. Stage 2 checks those failures on real human speech.",
+    "Stage 1 screens model performance on synthetic speech. Stage 2 compares performance on matched synthetic and human recordings.",
   screeningFinding:
-    "Screening showed which patterns separate models. Both a translation and a phonetic substitution fail target recovery; the failure labels distinguish how each output changed the switched word.",
+    "Screening identified patterns for which model performance differed. Translations and phonetic substitutions both fail target recovery but receive distinct failure labels.",
   finalStage: {
     title: "50 curated cases, each in TTS and human audio",
-    description: "Selecting the final cases from Round 1 and recording human versions.",
+    description:
+      "Selection of final cases from Round 1 and collection of human recordings are in progress.",
     steps: [
       { label: "Five patterns × five languages defined", done: true },
       { label: "Round 1 screening complete", done: true },
       {
         label:
-          "Select 2 cases per pattern per language (favor cases that split models, not ones every model fails)",
+          "Select 2 cases per pattern per language, prioritizing cases on which models differ over cases that all models fail",
         done: false,
       },
       { label: "Record human audio for all 50", done: false },
@@ -29,37 +31,37 @@ export const pipeline = {
     { language: "Spanish", speaker: "Chimdi", native: "No (L2)" },
   ],
   recordingCaption:
-    "Human recordings are read aloud from the same scripts as the TTS clips. Non-native recordings are labeled so results can be read with that in mind.",
+    "The human and TTS recordings use the same scripts. Recordings by non-native speakers are labeled for interpretation of the results.",
   pairing:
-    "Every case gets two recordings of the same script: one TTS, one human. If a model only fails on the TTS version, the problem may be the synthetic voice, not the model. Pairing the two keeps us from blaming models for TTS artifacts.",
+    "Each case is assigned two recordings of the same script: one TTS recording and one human recording. A failure confined to the TTS version may reflect an effect of the synthetic voice. Pairing the two recordings permits comparison while holding the script constant.",
 } as const;
 
 export const grader = {
   title: "How we grade",
   intro:
-    "Code checks accepted spellings first. Round 1 adds a formatting-only adjudication pass. A separate semantic judge is still under construction.",
+    "Deterministic matching checks for accepted spellings. Round 1 adds an adjudication step limited to formatting differences. A separate semantic judge is in development.",
   adjudicated: {
     title: "Round 1 primary metric: adjudicated pass rate",
     description:
-      "A clip passes when every switched word or phrase is recovered. Code checks first; outputs that fail lenient matching go to an LLM adjudicator that only rescues formatting differences: spacing, script variants, or attached affixes. Translations still fail.",
+      "A clip passes when the transcript recovers every switched word or phrase. An LLM reviews transcripts that fail lenient matching and may accept only differences in spacing, script variants, or affix attachment. Translations remain failures.",
     distinction:
-      "The formatting adjudicator is not the semantic judge below. Agreement with human hand labels is still pending.",
+      "Formatting adjudication is distinct from semantic grading. Agreement with human annotations has not yet been assessed.",
   },
   strict: {
     title: "Strict recovery",
     description:
-      "A clip passes only if every switched word or phrase appears in an accepted spelling. Before matching we normalize text: Unicode NFKC, case folding, punctuation removed, traditional → simplified Chinese.",
+      "A clip passes only if every switched word or phrase appears in an accepted spelling. Before matching, the scorer applies Unicode NFKC normalization, folds case, removes punctuation, and converts traditional Chinese to simplified Chinese.",
   },
   lenient: {
     title: "Lenient recovery",
     description:
-      'Same check, but also accepts approved romanizations (e.g. xizao for 洗澡) and katakana/hangul forms. Separates "didn’t hear the word" from "heard it, wrote it in a different script."',
+      "Lenient matching also accepts approved romanizations (e.g., xizao for 洗澡) and katakana or hangul forms. It distinguishes approved changes in script from other failures to match the target.",
   },
   semantic: {
     title: "Semantic recovery",
     description:
-      'Did the model keep the meaning, even by translating? mes → "month" would pass here and fails strict, lenient, and adjudicated recovery. The semantic judge will run on every output, passes and fails alike, and we will report how often it agrees with our own hand labels.',
-    progress: "Judge prompt and agreement check in progress.",
+      "Semantic grading assesses whether the transcript preserves the target’s meaning, including through translation. For example, translating mes as “month” would pass semantic grading but fails strict, lenient, and adjudicated recovery. The planned evaluation will apply the semantic judge to all outputs and report agreement with human annotations.",
+    progress: "Development of the judge prompt and assessment of agreement are in progress.",
     steps: [
       { label: "Finalize the judge prompt", done: false },
       { label: "Check agreement against hand-labeled outputs", done: false },
@@ -76,5 +78,5 @@ export const grader = {
     { output: null, strict: false, lenient: false, adjudicated: false, semantic: false },
   ],
   secondary:
-    "We also report full-clip WER and MER, to show how much the aggregate number hides. All pass rates come with 95% bootstrap confidence intervals.",
+    "Full-clip WER and MER provide a comparison between aggregate transcription error and target recovery. Pass rates are reported with 95% bootstrap confidence intervals.",
 } as const;

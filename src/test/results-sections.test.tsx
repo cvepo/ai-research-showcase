@@ -21,6 +21,11 @@ describe("measured results sections", () => {
     expect(pending.textContent).toContain("Pending (counted as fail)");
     expect(pending.querySelector("mark")?.className).toContain("pending");
     expect(container.querySelector("#case-study")?.textContent).toContain("21 of 23 models failed");
+    expect(
+      within(container.querySelector<HTMLElement>("#case-study")!).getByText(
+        "The phonetic substitution changes the target’s meaning. The translation preserves the meaning but not the spoken word.",
+      ).tagName,
+    ).toBe("FIGCAPTION");
   });
 
   it("distinguishes the measured screening figures from unfinished final human results", () => {
