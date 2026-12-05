@@ -103,10 +103,7 @@ export function Showcase() {
                 </dd>
               </div>
             </dl>
-            <p className="small-note">
-              Round 1 uses TTS audio only. For the <em lang="es">mes</em> case, the failure count
-              includes one output pending adjudication.
-            </p>
+            <p className="small-note">Round 1 uses TTS audio only.</p>
           </>
         ) : (
           <p className="small-note">
@@ -202,7 +199,7 @@ export function Showcase() {
       <GraderSection />
       <ResultsSections />
       <section className="showcase-section team-section" id="team" aria-labelledby="team-title">
-        <h2 id="team-title">11. Team</h2>
+        <h2 id="team-title">12. Team</h2>
         <ul className="team-list">
           {teamMembers.map(({ name }) => (
             <li key={name}>{name}</li>

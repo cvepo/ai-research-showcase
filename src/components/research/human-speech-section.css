@@ -1,0 +1,96 @@
+/* The global CJK subset lacks the human-set examples; this subset adds only 新宿 and 予算. */
+@font-face {
+  font-family: "Showcase CJK";
+  src: url("/fonts/noto-sans-sc-human.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+65B0, U+5BBF, U+4E88, U+7B97;
+}
+
+.human-voice-chart .results-chart-columns,
+.human-voice-chart .results-chart-row {
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 2.7fr) 150px;
+}
+
+.human-voice-chart .results-chart-columns > :last-child {
+  text-align: left;
+}
+
+.human-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.human-dot-human {
+  background: var(--primary);
+  border: 1.5px solid var(--primary);
+}
+
+.human-dot-elevenlabs {
+  background: #fff;
+  border: 1.5px solid #62716f;
+}
+
+.human-dot-openai {
+  background: #9aa9a7;
+  border: 1.5px solid #9aa9a7;
+  border-radius: 1px;
+}
+
+.human-voice-chart .human-dot-human {
+  z-index: 1;
+}
+
+.human-bar-open {
+  fill: #b8673d;
+}
+
+.human-open-label {
+  color: var(--muted-foreground);
+}
+
+.human-difference-table,
+.human-examples-table {
+  font-size: 13px;
+}
+
+.human-difference-table th:first-child {
+  width: 30%;
+}
+
+.human-examples-table th:first-child {
+  width: 60%;
+}
+
+.human-examples-table tbody th {
+  font-family: var(--font-sans);
+}
+
+.human-target {
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .human-voice-chart .results-chart-columns,
+  .human-voice-chart .results-chart-row {
+    grid-template-columns: minmax(0, 1fr) 126px;
+  }
+}
+
+@media print {
+  .human-voice-chart .results-chart-columns,
+  .human-voice-chart .results-chart-row {
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 2.7fr) 150px;
+  }
+
+  .human-dot-human,
+  .human-bar-open {
+    print-color-adjust: exact;
+  }
+}
+
+.human-model-chart .results-row-count {
+  text-align: right;
+}

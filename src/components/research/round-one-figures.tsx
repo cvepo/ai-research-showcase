@@ -609,7 +609,7 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
           <caption>
             All models received the same ElevenLabs TTS clip (es-1a-048) without a language hint.
             Transcripts preserve original capitalization and punctuation. Soniox stt-async-v6
-            produced “mess”; the output is counted as a failure pending adjudication.
+            produced “mess” and is counted as a failure.
           </caption>
           <thead role="rowgroup">
             <tr role="row">
@@ -632,14 +632,11 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
           </thead>
           <tbody role="rowgroup">
             {rows.map((row) => {
-              const status =
-                row.fail_label === "unadjudicated"
-                  ? "pending"
-                  : row.pass_adjudicated
-                    ? "correct"
-                    : row.fail_label === "translated"
-                      ? "translated"
-                      : "meaning lost";
+              const status = row.pass_adjudicated
+                ? "correct"
+                : row.fail_label === "translated"
+                  ? "translated"
+                  : "meaning lost";
               return (
                 <tr role="row" key={row.model}>
                   <th role="rowheader" scope="row">
@@ -663,11 +660,7 @@ export function CaseOutputsFigure({ data }: { data: RoundOneData }) {
                     {row.pass_strict ? "Pass" : "Fail"}
                   </td>
                   <td role="cell" data-label="Adjudicated">
-                    {row.fail_label === "unadjudicated"
-                      ? "Pending (counted as fail)"
-                      : row.pass_adjudicated
-                        ? "Pass"
-                        : "Fail"}
+                    {row.pass_adjudicated ? "Pass" : "Fail"}
                   </td>
                   <td role="cell" data-label="Output">
                     {status}

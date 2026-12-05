@@ -33,7 +33,7 @@ describe("measured results sections", () => {
     );
   });
 
-  it("shows the full raw case, retaining the pending adjudication and exact transcripts", () => {
+  it("shows the full raw case, counting Soniox’s “mess” as a plain failure", () => {
     const { container } = render(<ResultsSections />);
     const figure = container.querySelector('[data-figure-id="FIG-09"]')!;
     const rows = Array.from(figure.querySelectorAll("tbody tr"));
@@ -44,9 +44,10 @@ describe("measured results sections", () => {
       )!;
       expect(row.querySelectorAll("td")[0]!.textContent).toBe(output.text);
     }
-    const pending = rows.find((row) => row.textContent?.includes("Soniox stt-async-v6"))!;
-    expect(pending.textContent).toContain("Pending (counted as fail)");
-    expect(pending.querySelector("mark")?.className).toContain("pending");
+    const soniox = rows.find((row) => row.textContent?.includes("Soniox stt-async-v6"))!;
+    expect(soniox.querySelectorAll("td")[2]).toHaveTextContent("Fail");
+    expect(soniox.querySelector("mark")?.className).toContain("meaning-lost");
+    expect(container.querySelector("#case-study")!.textContent).not.toMatch(/pending/i);
     expect(container.querySelector("#case-study")?.textContent).toContain("21 of 23 models failed");
     expect(
       within(container.querySelector<HTMLElement>("#case-study")!).getByText(
@@ -79,6 +80,30 @@ describe("measured results sections", () => {
     expect(round.querySelector('[data-figure-id="FIG-13"]')).not.toBeNull();
     expect(round.querySelector("a[download]")).not.toBeNull();
     expect(round.textContent).toContain("Human agreement is still pending");
+  });
+
+  it("reports human recordings against both synthetic voices as text, without audio", () => {
+    const { container, getByRole } = render(<ResultsSections />);
+    const human = getByRole("region", { name: "8. Human speech and synthetic voices" });
+    expect(human).toHaveTextContent(
+      "The mean pass rate was 58% on human recordings, 68% on the ElevenLabs voice and 45% on the OpenAI voice.",
+    );
+    expect(human).toHaveTextContent(
+      "human recordings were +13 percentage points easier (95% CI +7 to +19)",
+    );
+    expect(human).toHaveTextContent("Kendall’s τ was 0.83");
+    expect(human).toHaveTextContent("should not be used to rank languages");
+    const models = human.querySelector('[data-figure-id="FIG-10b"]')!;
+    expect(models.querySelectorAll(".results-chart-row")).toHaveLength(21);
+    expect(models).toHaveTextContent(
+      "ElevenLabs Scribe v375%95% CI [67%, 83%]Rank on the ElevenLabs voice: 1",
+    );
+    const examples = human.querySelector('[data-figure-id="FIG-10d"]')!;
+    expect(examples).toHaveTextContent("新宿 station is a maze during rush hour.18/217/21");
+    expect(examples).toHaveTextContent("Angry banget dia pas klien batalin kontraknya.19/2111/21");
+    expect(container.querySelector("audio")).toBeNull();
+    expect(container.querySelector("#case-study")!.textContent).not.toMatch(/coming soon/i);
+    expect(container.textContent).not.toMatch(/Human \(coming soon\)|Audio coming soon/);
   });
 
   it("reports the submitted Mini-50 set and its agreement with the full benchmark", () => {
@@ -122,7 +147,7 @@ describe("findings and limitations", () => {
 
   it("lists the final limitations without describing the human set as the 50 cases", () => {
     const { getByRole } = render(<ResultsSections />);
-    const limitations = getByRole("region", { name: "9. Limitations" });
+    const limitations = getByRole("region", { name: "10. Limitations" });
     expect(limitations).toHaveTextContent("compared with the OpenAI voice");
     expect(limitations).toHaveTextContent("not yet in the public repository");
     expect(limitations).not.toHaveTextContent(/final 50 cases/i);
