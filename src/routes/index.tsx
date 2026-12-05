@@ -117,27 +117,36 @@ export function Showcase() {
           patterns across five languages: Indonesian, Mandarin, Japanese, Spanish and Korean.
         </p>
         <div className="pattern-table-wrap" role="region" aria-label="Switch patterns">
-          <table className="pattern-table">
+          <table role="table" className="pattern-table">
             <caption>Switch patterns with one example sentence each</caption>
-            <thead>
-              <tr>
-                <th scope="col">ID</th>
-                <th scope="col">Pattern</th>
-                <th scope="col">Example</th>
-                <th scope="col">Source</th>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">
+                  ID
+                </th>
+                <th role="columnheader" scope="col">
+                  Pattern
+                </th>
+                <th role="columnheader" scope="col">
+                  Example
+                </th>
+                <th role="columnheader" scope="col">
+                  Source
+                </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {patterns.map((pattern) => (
-                <tr key={pattern.id}>
-                  <th scope="row" className="pattern-id" data-label="ID">
+                <tr role="row" key={pattern.id}>
+                  <th role="rowheader" scope="row" className="pattern-id" data-label="ID">
                     {pattern.id}
                   </th>
-                  <td data-label="Pattern">
+                  <td role="cell" data-label="Pattern">
                     <span className="pattern-name">{pattern.name}</span>
                     <span className="pattern-description">{pattern.description}</span>
                   </td>
                   <td
+                    role="cell"
                     className="pattern-example"
                     data-label="Example"
                     lang={"sentenceLang" in pattern ? pattern.sentenceLang : "en"}
@@ -152,7 +161,7 @@ export function Showcase() {
                     )}
                     {pattern.after}
                   </td>
-                  <td className="pattern-source" data-label="Source">
+                  <td role="cell" className="pattern-source" data-label="Source">
                     {pattern.real ? "Round 1 test case" : "Illustrative"}
                   </td>
                 </tr>
